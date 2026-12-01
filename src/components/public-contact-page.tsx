@@ -1,8 +1,10 @@
 import { Link } from "@tanstack/react-router";
 import { Mail, MessageCircle } from "lucide-react";
 import {
+  BOOKING_WHATSAPP_DISPLAY,
+  MANAGEMENT_WHATSAPP_DISPLAY,
+  MANAGEMENT_WHATSAPP_E164,
   OPERATIONAL_EMAIL,
-  WHATSAPP_DISPLAY,
   operationalWhatsAppUrl,
 } from "../platform/public-business-config";
 import { emitPublicCtaClick } from "../platform/public-cta-events";
@@ -17,8 +19,9 @@ const copy = {
     body: "يمكنك إرسال طلب التقييم من صفحة الحجز أو التواصل عبر واتساب. إرسال الطلب لا يعني أن الموعد أصبح مؤكدًا.",
     nonMedical:
       "المعلومات العامة لا تمثل تشخيصًا أو علاجًا طبيًا، والحالات الطارئة يجب توجيهها إلى خدمات الطوارئ المختصة.",
-    whatsapp: "واتساب",
-    email: "البريد التشغيلي",
+    whatsapp: "واتساب الحجز",
+    management: "رقم الإدارة",
+    email: "البريد الرسمي",
     bookingCta: "انتقل إلى نموذج طلب التقييم",
     homeHref: "/" as const,
     bookingHref: "/#book" as const,
@@ -30,8 +33,9 @@ const copy = {
     body: "Submit an assessment request from the booking form or contact us on WhatsApp. Submitting a request does not confirm an appointment.",
     nonMedical:
       "General information is not medical diagnosis or treatment; emergencies should go to qualified emergency services.",
-    whatsapp: "WhatsApp",
-    email: "Operational email",
+    whatsapp: "Booking WhatsApp",
+    management: "Management",
+    email: "Official email",
     bookingCta: "Go to the assessment request form",
     homeHref: "/en" as const,
     bookingHref: "/en#book" as const,
@@ -72,7 +76,15 @@ export function PublicContactPage({ language }: { language: PublicContactLanguag
         >
           <MessageCircle className="h-6 w-6 text-emerald-600" aria-hidden="true" />
           <span>
-            {text.whatsapp}: <span dir="ltr">{WHATSAPP_DISPLAY}</span>
+            {text.whatsapp}: <span dir="ltr">{BOOKING_WHATSAPP_DISPLAY}</span>
+          </span>
+        </a>
+        <a
+          href={`tel:${MANAGEMENT_WHATSAPP_E164}`}
+          className="flex items-center gap-4 rounded-2xl border border-border bg-card p-5 font-black"
+        >
+          <span>
+            {text.management}: <span dir="ltr">{MANAGEMENT_WHATSAPP_DISPLAY}</span>
           </span>
         </a>
         <a

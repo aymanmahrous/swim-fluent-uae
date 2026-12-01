@@ -6,7 +6,7 @@ import { SITE_URL } from "../platform/public-seo";
 const PAGE_URL = `${SITE_URL}/swimming-lessons-abu-dhabi`;
 const TITLE = "Swimming Lessons Abu Dhabi | Kids & Beginners | Relax Fix UAE";
 const DESCRIPTION =
-  "Swimming lessons in Abu Dhabi with Coach Ayman for kids, beginners and water-confidence learners. Private coaching and small groups up to 4 across four Abu Dhabi locations.";
+  "Swimming lessons in Abu Dhabi with Coach Ayman for kids, beginners and water-confidence learners. Private coaching and small groups of up to 4 at ICS Al Mushrif.";
 
 export const Route = createFileRoute("/swimming-lessons-abu-dhabi")({
   head: () => {
@@ -68,7 +68,7 @@ export const Route = createFileRoute("/swimming-lessons-abu-dhabi")({
 
 function SwimmingLessonsAbuDhabiPage() {
   const whatsapp = operationalWhatsAppUrl(
-    "Hello, I would like to know more about swimming lessons in Abu Dhabi.",
+    "Hello, I would like to book a free initial assessment for swimming lessons in Abu Dhabi.",
   );
 
   return (
@@ -83,11 +83,11 @@ function SwimmingLessonsAbuDhabiPage() {
         <p className="text-sm font-bold text-primary">Coach Ayman · Abu Dhabi · Arabic & English</p>
         <h1 className="mt-3 text-4xl font-black tracking-tight sm:text-5xl">Swimming Lessons in Abu Dhabi for Kids, Beginners & Water Confidence</h1>
         <p className="mt-6 text-lg leading-8 text-muted-foreground">
-          Relax Fix UAE provides swimming coaching in Abu Dhabi with Coach Ayman, who has more than 15 years of swimming-coaching experience. Coaching is available as private lessons or small groups of up to 4 learners, with a clear starting-point assessment and availability check before a booking is confirmed.
+          Relax Fix UAE provides swimming coaching in Abu Dhabi with Coach Ayman. Coaching is available as private lessons or small groups of up to 4 learners at the approved ICS Al Mushrif training location, with a clear starting-point assessment and availability check before a booking is confirmed.
         </p>
         <div className="mt-7 flex flex-wrap gap-3">
-          <a href={whatsapp} target="_blank" rel="noreferrer" onClick={() => emitPublicCtaClick("booking_section_whatsapp", "en")} className="rounded-xl bg-deep px-5 py-3 font-black text-white">Ask about swimming lessons</a>
-          <a href="/en#pricing" className="rounded-xl border border-border px-5 py-3 font-black hover:bg-muted">View pricing</a>
+          <a href={whatsapp} target="_blank" rel="noreferrer" onClick={() => emitPublicCtaClick("booking_section_whatsapp", "en")} className="rounded-xl bg-deep px-5 py-3 font-black text-white">Book your free initial assessment via WhatsApp</a>
+          <a href="/en#programs" className="rounded-xl border border-border px-5 py-3 font-black hover:bg-muted">View programs</a>
           <Link to="/coach-ayman" className="rounded-xl border border-border px-5 py-3 font-black hover:bg-muted">Meet Coach Ayman</Link>
         </div>
       </section>
@@ -126,7 +126,7 @@ function SwimmingLessonsAbuDhabiPage() {
         <div className="mt-7 grid gap-4 md:grid-cols-2">
           <article className="rounded-2xl border border-border bg-card p-6">
             <h3 className="font-black">Where can I find swimming lessons near me in Abu Dhabi?</h3>
-            <p className="mt-3 leading-7 text-muted-foreground">Relax Fix UAE lists training at ICS Al Najda, ICS Al Falah, ICS Khalifa and ICS Al Mushrif. Tell us your area and we can help identify the nearest listed location before checking availability.</p>
+            <p className="mt-3 leading-7 text-muted-foreground">Relax Fix UAE currently lists training at ICS Al Mushrif in Abu Dhabi. Tell us your area and we can help confirm the location before checking availability.</p>
           </article>
           <article className="rounded-2xl border border-border bg-card p-6">
             <h3 className="font-black">Are there swimming lessons for complete beginners?</h3>
@@ -145,7 +145,7 @@ function SwimmingLessonsAbuDhabiPage() {
         <div lang="ar" dir="rtl" className="mt-8 rounded-3xl border border-border bg-muted/50 p-7">
           <h2 className="text-2xl font-black">تعليم السباحة في أبوظبي</h2>
           <p className="mt-4 leading-8 text-muted-foreground">
-            إذا كنت تبحث عن تعليم سباحة للأطفال، مدرب سباحة في أبوظبي، دروس سباحة للمبتدئين أو مسبح قريب للتدريب، تقدم Relax Fix UAE التدريب مع كوتش أيمن في أربعة مواقع: ICS Al Najda وICS Al Falah وICS Khalifa وICS Al Mushrif، مع تدريب خاص أو مجموعات صغيرة بحد أقصى 4 متدربين.
+            إذا كنت تبحث عن تعليم سباحة للأطفال، مدرب سباحة في أبوظبي، دروس سباحة للمبتدئين أو مسبح قريب للتدريب، تقدم Relax Fix UAE التدريب مع كوتش أيمن في موقع ICS Al Mushrif المعتمد حاليًا في أبوظبي، مع تدريب خاص أو مجموعات صغيرة بحد أقصى 4 متدربين.
           </p>
         </div>
       </section>

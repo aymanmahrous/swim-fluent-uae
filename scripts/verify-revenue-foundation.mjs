@@ -29,8 +29,11 @@ const [
 ]);
 
 for (const value of [
-  "relaxfix2026@gmail.com",
-  "971551378660",
+  'OPERATIONAL_EMAIL = "ayman@relaxfixuae.com"',
+  'BOOKING_WHATSAPP_NUMBER = "971588219130"',
+  'BOOKING_WHATSAPP_DISPLAY = "0588 219 130"',
+  'MANAGEMENT_WHATSAPP_NUMBER = "971551378660"',
+  'MANAGEMENT_WHATSAPP_DISPLAY = "0551 378 660"',
   "groupMaxSize: 4",
   "groupChildPriceAED: 450",
   "siblingChildPriceAED: 400",
@@ -62,11 +65,23 @@ const registry = Function(
   `return [${registryMatch[1]}]`,
 )("ICS Al Najda", "ICS Al Danah - International Community School");
 const publicLocations = registry.filter((location) => location.isPublic);
-assert.equal(publicLocations.length, 4, "Exactly four locations must be public");
-assert.deepEqual(publicLocations.map((location) => location.displayName), ["ICS Al Najda", "ICS Al Falah", "ICS Khalifa", "ICS Al Mushrif"]);
+assert.equal(publicLocations.length, 1, "Exactly one location must be public");
+assert.deepEqual(publicLocations.map((location) => location.displayName), ["ICS Al Mushrif"]);
 assert.equal(new Set(publicLocations.map((location) => location.shortUrl)).size, publicLocations.length, "A public Maps short URL cannot be reused by another public location");
 assert.equal(new Set(publicLocations.map((location) => location.resolvedUrl)).size, publicLocations.length, "A resolved Maps destination cannot be reused by another public location");
 assert.ok(publicLocations.every((location) => !location.displayName.includes("Al Danah")), "Al Danah must not be a public display location");
+
+for (const closedId of ["najda-street", "ics-al-falah", "ics-khalifa"]) {
+  const closed = registry.find((location) => location.id === closedId);
+  assert.ok(closed, `Missing closed branch record: ${closedId}`);
+  assert.equal(closed.isPublic, false, `${closedId} must not be public`);
+  assert.equal(closed.bookingEnabled, false, `${closedId} must not accept bookings`);
+  assert.equal(closed.localSeoEnabled, false, `${closedId} must not publish local SEO pages`);
+}
+const mushrif = registry.find((location) => location.id === "ics-mushrif");
+assert.equal(mushrif?.isPublic, true);
+assert.equal(mushrif?.bookingEnabled, true);
+assert.equal(mushrif?.localSeoEnabled, true);
 const hiddenDanah = registry.find((location) => location.id === "ics-al-danah");
 assert.equal(hiddenDanah?.isPublic, false);
 assert.equal(hiddenDanah?.bookingEnabled, false);
@@ -80,39 +95,78 @@ for (const value of [
   'id="pricing"',
   'id="locations"',
   'id="contact"',
-  "جلسة تدريب مائي خاصة — 30 دقيقة",
-  "جلسة تدريب مائي خاصة — 60 دقيقة",
-  "جلسة فردية مخصصة للتأهيل الحركي، تحسين اللياقة أو خسارة الوزن حسب الهدف.",
-  "Private aquatic training session — 30 minutes",
-  "Private aquatic training session — 60 minutes",
-  "A private, individual session tailored to mobility support, fitness improvement, or weight-loss goals.",
-  "PUBLIC_PRICING.privateAquatic30MinutesAED",
-  "PUBLIC_PRICING.privateAquatic60MinutesAED",
-  "break-words",
-  "whitespace-nowrap",
-  'dir="ltr"',
+  "احجز تقييمك الأولي المجاني عبر واتساب",
+  "Book your free initial assessment via WhatsApp",
+  "للأطفال من أصحاب الهمم: تدريب مائي ورياضي فردي آمن ومنظّم.",
+  "For People of Determination: safe, structured one-to-one aquatic and sports training.",
+  "PUBLIC_PRICING.groupMaxSize",
   "Sending a request does not mean the appointment is confirmed",
   "إرسال الطلب لا يعني أن الموعد أصبح مؤكدًا",
   "General information is not medical diagnosis or treatment",
+  "MANAGEMENT_WHATSAPP_DISPLAY",
 ]) {
-  assert.ok(revenueSections.includes(value), `Missing public conversion or pricing contract: ${value}`);
+  assert.ok(revenueSections.includes(value), `Missing public conversion or approved-truth contract: ${value}`);
+}
+for (const forbidden of [
+  "PUBLIC_PRICING.groupChildPriceAED",
+  "PUBLIC_PRICING.siblingChildPriceAED",
+  "PUBLIC_PRICING.privateAquatic30MinutesAED",
+  "PUBLIC_PRICING.privateAquatic60MinutesAED",
+  "AED 450",
+  "AED 400",
+  "AED 150",
+  "AED 250",
+  "450 درهم",
+  "400 درهم",
+  "150 درهم",
+  "250 درهم",
+  "التأهيل الحركي",
+  "mobility support",
+  "rehabilitation",
+  "therapy",
+]) {
+  assert.ok(!revenueSections.includes(forbidden), `Static price or prohibited claim remains in revenue sections: ${forbidden}`);
 }
 
 for (const value of [
-  "PUBLIC_PRICING",
-  "TRAINING_LOCATIONS",
-  "GENERAL_AVAILABILITY",
-  "privateAquatic30MinutesAED",
-  "privateAquatic60MinutesAED",
-  "جلسة تدريب مائي خاصة لمدة 30 دقيقة",
-  "private aquatic training session",
+  "BOOKING_WHATSAPP_DISPLAY",
+  "MANAGEMENT_WHATSAPP_DISPLAY",
+  "OPERATIONAL_EMAIL",
+  "PUBLIC_PRICING.groupMaxSize",
+  "احجز تقييمك الأولي المجاني عبر واتساب",
+  "Book your free initial assessment via WhatsApp",
+  "للأطفال من أصحاب الهمم: تدريب مائي ورياضي فردي آمن ومنظّم.",
   "إرسال الطلب لا يعني أن الموعد أصبح مؤكدًا",
   "Submitting a request does not confirm an appointment",
 ]) {
-  assert.ok(chatbotKnowledge.includes(value), `Missing chatbot knowledge contract: ${value}`);
+  assert.ok(chatbotKnowledge.includes(value), `Missing chatbot approved-truth contract: ${value}`);
+}
+for (const forbidden of [
+  "PUBLIC_PRICING.groupChildPriceAED",
+  "PUBLIC_PRICING.siblingChildPriceAED",
+  "PUBLIC_PRICING.privateAquatic30MinutesAED",
+  "PUBLIC_PRICING.privateAquatic60MinutesAED",
+  "450 درهم",
+  "AED 450",
+  "التأهيل الحركي",
+  "mobility support",
+  "النجدة",
+  "خليفة",
+  "Najda",
+  "Khalifa",
+]) {
+  assert.ok(!chatbotKnowledge.includes(forbidden), `Static price, closed branch or prohibited claim remains in chatbot knowledge: ${forbidden}`);
 }
 
-for (const value of ["detectChatbotIntent", "CHATBOT_QUICK_REPLY_INTENTS", "businessWhatsAppUrl(settings)", "relaxfix:conversation-start"]) {
+for (const value of [
+  "detectChatbotIntent",
+  "CHATBOT_QUICK_REPLY_INTENTS",
+  "businessWhatsAppUrl(settings)",
+  "relaxfix:conversation-start",
+  "fixed bottom-24 end-3 z-[80] inline-flex",
+  "مساعد البرنامج",
+  "Program assistant",
+]) {
   assert.ok(salesAssistant.includes(value), `Missing chatbot UI contract: ${value}`);
 }
 
@@ -132,6 +186,10 @@ for (const value of [
 }
 
 assert.ok(store.includes("generalHoursForWeekday"), "Slot generation does not use central hours");
+assert.ok(store.includes('buildWhatsAppMessage(booking: Booking, language: "ar" | "en" = "en")'), "Post-booking WhatsApp message must accept the active language");
+assert.ok(store.includes("طلب تقييم جديد - Relax Fix UAE"), "Arabic post-booking WhatsApp message is missing");
+assert.ok(store.includes("New Assessment Request - Relax Fix UAE"), "English post-booking WhatsApp message is missing");
+assert.ok(store.includes("الاسم:"), "Arabic post-booking fields are incomplete");
 assert.ok(analytics.includes("window.dataLayer?.push(arguments)"), "Verified gtag queue protocol fix is missing");
 assert.ok(analytics.includes('"consent", "default"'), "Default denied Consent Mode is missing");
 
@@ -178,4 +236,4 @@ for (const value of [
   assert.ok(envExample.includes(value), `Missing account/resource separation: ${value}`);
 }
 
-console.log("Revenue, bilingual pricing, location, consent and automation foundation verification passed.");
+console.log("Revenue, approved-truth, single-branch, free-assessment, localized WhatsApp and automation foundation verification passed.");

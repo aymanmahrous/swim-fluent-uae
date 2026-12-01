@@ -2,30 +2,48 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import ts from "typescript";
 
-const i18n = await readFile("src/lib/i18n.tsx", "utf8");
-const businessSettings = await readFile("src/platform/business-settings.ts", "utf8");
-const publicHome = await readFile("src/components/public-home.tsx", "utf8");
-const publicSeo = await readFile("src/platform/public-seo.ts", "utf8");
+const [i18n, businessSettings, publicHome, publicSeo, revenueSections, chatbotKnowledge] =
+  await Promise.all([
+    readFile("src/lib/i18n.tsx", "utf8"),
+    readFile("src/platform/business-settings.ts", "utf8"),
+    readFile("src/components/public-home.tsx", "utf8"),
+    readFile("src/platform/public-seo.ts", "utf8"),
+    readFile("src/components/revenue-sections.tsx", "utf8"),
+    readFile("src/platform/chatbot-knowledge.ts", "utf8"),
+  ]);
 
 const publicSources = [
   ["translations", i18n],
   ["public home", publicHome],
   ["public SEO and schema", publicSeo],
+  ["revenue sections", revenueSections],
+  ["chatbot knowledge", chatbotKnowledge],
 ];
 
 const forbiddenPublicClaimPatterns = [
-  /\bfree\b/iu,
-  /\bcomplimentary\b/iu,
-  /مجاني|مجانًا|مجاناً/iu,
   /15\+\s*(?:yrs?|years?)/iu,
+  /more\s+than\s+15\s+years?/iu,
   /years?\s+of\s+practical\s+coaching/iu,
+  /\bASCA\b/u,
+  /\bASCTA\b/u,
+  /Internationally\s+Certified/iu,
+  /first\s+aid\s*&\s*rescue\s+certified/iu,
+  /مدرب\s+معتمد\s+دولياً/iu,
   /adaptive\s+(?:aquatic\s+coaching|swimming)/iu,
   /supportive\s+aquatic\s+movement/iu,
   /aquatic\s+rehabilitation|rehabilitation|therapy/iu,
+  /التأهيل\s+الحركي/iu,
+  /mobility\s+support/iu,
   /تدريب\s+مائي\s+مخصص/iu,
   /تدريب\s+مائي\s+داعم\s+للحركة/iu,
   /تأهيل\s+مائي|إعادة\s+تأهيل|علاج\s+مائي/iu,
-  /أصحاب\s+الهمم/iu,
+  /four\s+(?:Abu\s+Dhabi\s+)?locations/iu,
+  /أربعة\s+مواقع/iu,
+  /النجدة\s+وخليفة/iu,
+  /relaxfix2026@gmail\.com/iu,
+  /(?:AED\s*)?(?:450|400|250)\b/iu,
+  /\b150\s*(?:AED|درهم)/iu,
+  /(?:450|400|250)\s*درهم/iu,
   /programAdaptive|rehabTitle|rehabBody|podTitle|podBody/iu,
 ];
 
@@ -39,7 +57,8 @@ for (const [sourceName, source] of publicSources) {
 }
 
 for (const approved of [
-  'offer: { ar: "طلب تقييم أولي", en: "Request an initial assessment" }',
+  'offer: { ar: "احجز تقييمك الأولي المجاني عبر واتساب", en: "Book your free initial assessment via WhatsApp" }',
+  'faqA6: { ar: "تقام الحصص في موقع واحد معتمد حاليًا في أبوظبي: ICS Al Mushrif.", en: "Sessions are currently held at one approved Abu Dhabi location: ICS Al Mushrif." }',
   'assessmentValue: { ar: "مناقشة أولية لمعرفة نقطة البداية", en: "Initial conversation to understand your starting point" }',
   'feat1: { ar: "مجموعات صغيرة حقيقية", en: "Truly Small Groups" }',
 ]) {
@@ -48,19 +67,22 @@ for (const approved of [
 
 for (const contract of [
   "sanitizePublicOpeningOffer",
+  'ar: "احجز تقييمك الأولي المجاني عبر واتساب"',
+  'en: "Book your free initial assessment via WhatsApp"',
+  "staticPricePattern",
+  "\\bAED\\b",
   'openingOfferTextAr: sanitizePublicOpeningOffer(row.opening_offer_text_ar, "ar")',
   'openingOfferTextEn: sanitizePublicOpeningOffer(row.opening_offer_text_en, "en")',
-  'ar: "طلب تقييم أولي"',
-  'en: "Request an initial assessment"',
-  "\\bfree\\b(?:",
-  "\\bcomplimentary\\b(?:",
-  "\\bno(?:-|\\s+)cost\\b",
 ]) {
   assert.ok(
     businessSettings.includes(contract),
-    `Business-settings public-claim guard is missing: ${contract}`,
+    `Business-settings approved-offer guard is missing: ${contract}`,
   );
 }
+assert.ok(
+  !businessSettings.includes("unapprovedFreeClaimPattern"),
+  "The obsolete free/complimentary word-stripping filter must be removed",
+);
 
 function extractRequired(source, pattern, label) {
   const match = source.match(pattern);
@@ -73,10 +95,10 @@ const approvedOpeningOfferSource = extractRequired(
   /const approvedOpeningOffer = \{[\s\S]*?\} as const;/u,
   "approved opening offer",
 );
-const unapprovedPatternSource = extractRequired(
+const staticPricePatternSource = extractRequired(
   businessSettings,
-  /const unapprovedFreeClaimPattern =\s*\/[^\n]+\/iu;/u,
-  "unapproved claim pattern",
+  /const staticPricePattern =\s*\/[^\n]+\/iu;/u,
+  "static price pattern",
 );
 const sanitizerFunctionSource = extractRequired(
   businessSettings,
@@ -85,7 +107,7 @@ const sanitizerFunctionSource = extractRequired(
 ).replace("export function", "function");
 
 const compiledSanitizerSource = ts.transpileModule(
-  [approvedOpeningOfferSource, unapprovedPatternSource, sanitizerFunctionSource].join("\n\n"),
+  [approvedOpeningOfferSource, staticPricePatternSource, sanitizerFunctionSource].join("\n\n"),
   {
     compilerOptions: {
       module: ts.ModuleKind.None,
@@ -98,41 +120,45 @@ const sanitizePublicOpeningOffer = new Function(
   `${compiledSanitizerSource}\nreturn sanitizePublicOpeningOffer;`,
 )();
 
+for (const [value, language] of [
+  ["Free", "en"],
+  ["Complimentary", "en"],
+  ["Free assessment", "en"],
+  ["Complimentary session", "en"],
+  ["تقييم مجاني", "ar"],
+  ["بدون مقابل", "ar"],
+  ["no-cost", "en"],
+  ["no cost", "en"],
+  ["Freestyle coaching", "en"],
+  ["Freestyle technique assessment", "en"],
+  ["Freedom of movement", "en"],
+]) {
+  assert.equal(
+    sanitizePublicOpeningOffer(value, language),
+    value,
+    `Approved free-assessment wording was incorrectly stripped: ${value}`,
+  );
+}
+
 for (const [value, language, expected] of [
-  ["Free", "en", "Request an initial assessment"],
-  ["Complimentary", "en", "Request an initial assessment"],
-  ["Free assessment", "en", "Request an initial assessment"],
-  ["Complimentary session", "en", "Request an initial assessment"],
-  ["تقييم مجاني", "ar", "طلب تقييم أولي"],
-  ["بدون مقابل", "ar", "طلب تقييم أولي"],
-  ["no-cost", "en", "Request an initial assessment"],
-  ["no cost", "en", "Request an initial assessment"],
+  ["Opening offer: 150 AED / 45 minutes", "en", "Book your free initial assessment via WhatsApp"],
+  ["عرض الافتتاح: 150 درهم / 45 دقيقة", "ar", "احجز تقييمك الأولي المجاني عبر واتساب"],
 ]) {
   assert.equal(
     sanitizePublicOpeningOffer(value, language),
     expected,
-    `Unapproved offer was not replaced: ${value}`,
-  );
-}
-
-for (const value of [
-  "Freestyle coaching",
-  "Freestyle technique assessment",
-  "Freedom of movement",
-]) {
-  assert.equal(
-    sanitizePublicOpeningOffer(value, "en"),
-    value,
-    `Legitimate swimming wording was incorrectly replaced: ${value}`,
+    `Static price was not replaced by the approved free-assessment CTA: ${value}`,
   );
 }
 
 for (const safeMetadata of [
-  "تعليم السباحة والثقة المائية للأطفال في أبوظبي مع كوتش أيمن، ضمن مجموعات صغيرة بحد أقصى 4 أطفال وفي مواقع تدريب موثقة داخل أبوظبي.",
-  "Kids swimming lessons and water-confidence coaching in Abu Dhabi with Coach Ayman, in small groups of up to four across verified Abu Dhabi training locations.",
+  "تعليم السباحة والثقة المائية للأطفال في أبوظبي مع كوتش أيمن، ضمن مجموعات صغيرة بحد أقصى 4 أطفال في موقع تدريب ICS Al Mushrif داخل أبوظبي.",
+  "Kids swimming lessons and water-confidence coaching in Abu Dhabi with Coach Ayman, in small groups of up to four at the verified ICS Al Mushrif training location.",
 ]) {
   assert.ok(publicSeo.includes(safeMetadata), `Approved safe metadata is missing: ${safeMetadata}`);
 }
+assert.ok(publicSeo.includes('"@type": "FAQPage"'), "Homepage FAQPage schema is missing");
+assert.ok(publicSeo.includes("mainEntity: FAQ_KEYS.map"), "FAQPage questions are not bound to homepage FAQs");
 
 assert.ok(
   publicHome.includes("settings.openingOfferTextAr"),
@@ -144,9 +170,14 @@ assert.ok(
 );
 assert.ok(publicHome.includes('id="book"'), "Public booking section changed unexpectedly");
 assert.ok(publicHome.includes("submitBookingRequest"), "Booking flow changed unexpectedly");
+assert.ok(publicHome.includes("freeAssessmentHref"), "Free-assessment WhatsApp CTA is missing");
+assert.ok(
+  publicHome.includes("buildWhatsAppMessage(booking, lang)"),
+  "Post-booking WhatsApp message is not localized",
+);
 assert.ok(
   !publicHome.includes('["People of Determination"'),
-  "Unapproved public category remains in the booking form",
+  "Unapproved public booking category remains in the booking form",
 );
 assert.ok(!publicSeo.includes("founder:"), "Unverified founder claim remains in public schema");
 assert.ok(
@@ -154,4 +185,11 @@ assert.ok(
   "Adaptive claim remains in Person knowsAbout",
 );
 
-console.log("Public claims safety and sanitizer boundary contracts passed.");
+for (const source of [revenueSections, chatbotKnowledge]) {
+  assert.ok(
+    source.includes("للأطفال من أصحاب الهمم: تدريب مائي ورياضي فردي آمن ومنظّم."),
+    "Approved People of Determination wording is missing",
+  );
+}
+
+console.log("Public claims safety, approved free-assessment CTA, price hiding and sanitizer boundary contracts passed.");

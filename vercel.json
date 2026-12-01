@@ -21,7 +21,22 @@
     },
     {
       "source": "/najda-street",
-      "destination": "/locations/najda-street",
+      "destination": "/locations/ics-mushrif",
+      "permanent": true
+    },
+    {
+      "source": "/locations/najda-street",
+      "destination": "/locations/ics-mushrif",
+      "permanent": true
+    },
+    {
+      "source": "/locations/ics-al-falah",
+      "destination": "/locations/ics-mushrif",
+      "permanent": true
+    },
+    {
+      "source": "/locations/ics-khalifa",
+      "destination": "/locations/ics-mushrif",
       "permanent": true
     },
     {

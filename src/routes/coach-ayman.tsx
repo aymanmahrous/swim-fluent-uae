@@ -7,7 +7,7 @@ const PAGE_URL = `${SITE_URL}/coach-ayman`;
 const COACH_IMAGE_URL = `${SITE_URL}/coach-ayman.webp`;
 const TITLE = "Coach Ayman | Swimming Coach in Abu Dhabi | Relax Fix UAE";
 const DESCRIPTION =
-  "Meet Coach Ayman, swimming coach in Abu Dhabi with more than 15 years of swimming-coaching experience. Private and small-group lessons across four Relax Fix UAE locations.";
+  "Meet Coach Ayman, swimming coach in Abu Dhabi. Private and small-group lessons at the approved ICS Al Mushrif training location.";
 
 export const Route = createFileRoute("/coach-ayman")({
   head: () => {
@@ -81,7 +81,7 @@ export const Route = createFileRoute("/coach-ayman")({
 
 function CoachAymanPage() {
   const whatsapp = operationalWhatsAppUrl(
-    "Hello, I would like to know more about swimming coaching with Coach Ayman.",
+    "Hello, I would like to book a free initial assessment for swimming coaching with Coach Ayman.",
   );
 
   return (
@@ -103,8 +103,8 @@ function CoachAymanPage() {
             كوتش أيمن يقدم تدريب السباحة في أبوظبي. أسلوب التدريب يعتمد على الوضوح والانضباط والهدوء، مع بناء الثقة في الماء خطوة بخطوة حسب نقطة بداية كل متدرب.
           </p>
           <div className="mt-7 flex flex-wrap gap-3">
-            <a href={whatsapp} target="_blank" rel="noreferrer" onClick={() => emitPublicCtaClick("booking_section_whatsapp", "en")} className="rounded-xl bg-deep px-5 py-3 font-black text-white">Ask about coaching</a>
-            <a href="/en#pricing" className="rounded-xl border border-border px-5 py-3 font-black hover:bg-muted">View pricing</a>
+            <a href={whatsapp} target="_blank" rel="noreferrer" onClick={() => emitPublicCtaClick("booking_section_whatsapp", "en")} className="rounded-xl bg-deep px-5 py-3 font-black text-white">Book your free initial assessment via WhatsApp</a>
+            <a href="/en#programs" className="rounded-xl border border-border px-5 py-3 font-black hover:bg-muted">View programs</a>
             <Link to="/swimming-lessons-abu-dhabi" className="rounded-xl border border-border px-5 py-3 font-black hover:bg-muted">Swimming lessons in Abu Dhabi</Link>
           </div>
         </div>

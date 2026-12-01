@@ -4,7 +4,6 @@ const analyticsSource = readFileSync("src/platform/public-analytics.ts", "utf8")
 const eventSource = readFileSync("src/platform/public-cta-events.ts", "utf8");
 const registrySource = readFileSync("src/platform/public-cta-registry.ts", "utf8");
 const whatsappSurfaceContracts = [
-  ["src/routes/__root.tsx", 'emitPublicCtaClick("footer_whatsapp", lang)'],
   ["src/components/mobile-conversion-bar.tsx", 'emitPublicCtaClick("floating_whatsapp", lang)'],
   ["src/components/revenue-sections.tsx", 'emitPublicCtaClick("booking_section_whatsapp", lang)'],
   ["src/components/public-home.tsx", 'emitPublicCtaClick("booking_section_whatsapp", lang)'],
@@ -109,6 +108,13 @@ for (const [path, expectedCall] of whatsappSurfaceContracts) {
       `public CTA events: visible WhatsApp surface is not wired through emitPublicCtaClick: ${path}`,
     );
   }
+}
+
+const publicRootSource = readFileSync("src/routes/__root.tsx", "utf8");
+if (!publicRootSource.includes("href={`tel:${MANAGEMENT_WHATSAPP_E164}`}")) {
+  throw new Error(
+    "public CTA events: footer management contact must remain a general-contact call, not a booking WhatsApp CTA",
+  );
 }
 
 const conversationStart = eventSource.indexOf('trackPublicEvent("conversation_start"');

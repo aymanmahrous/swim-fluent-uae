@@ -3,6 +3,8 @@ import { Clock3, ExternalLink, Mail, MapPin, MessageCircle, Users } from "lucide
 import { useLang } from "../lib/i18n";
 import {
   GENERAL_AVAILABILITY,
+  MANAGEMENT_WHATSAPP_DISPLAY,
+  MANAGEMENT_WHATSAPP_E164,
   OPERATIONAL_EMAIL,
   PUBLIC_PRICING,
   TRAINING_LOCATIONS,
@@ -25,63 +27,53 @@ export function RevenueSections() {
     ? {
         eyebrow: "مجموعة صغيرة واهتمام أكبر",
         title: "تدريب واضح يبدأ من نقطة البداية الحقيقية",
-        body: "نقدم تدريب الأطفال ضمن مجموعات صغيرة لا تتجاوز 4 أطفال، بما يتيح توجيهًا أوضح وتجربة أكثر هدوءًا وثقة. اختر الموقع الأقرب وأرسل طلب تقييم أولي، ثم نراجع مستوى المتدرب وتوفر الموقع والموعد قبل تأكيد الحجز.",
-        pricing: "الأسعار",
-        group: "تدريب الأطفال داخل مجموعة صغيرة",
-        child: "للطفل",
-        sibling: "لكل طفل من الإخوة",
-        privateAquatic30: "جلسة تدريب مائي خاصة — 30 دقيقة",
-        privateAquatic60: "جلسة تدريب مائي خاصة — 60 دقيقة",
-        privateAquaticBody: "جلسة فردية مخصصة للتأهيل الحركي، تحسين اللياقة أو خسارة الوزن حسب الهدف.",
-        mostPopular: "الأكثر طلباً",
-        bookingNote: "إرسال الطلب لا يعني تأكيد الحجز - نراجع المستوى والتوفر ونؤكد خلال ساعتين",
-        siblingDiscount: "خصم الإخوة — وفر 50 درهم لكل طفل إضافي",
-        locationFacility: "مسابح بدرجة حرارة متحكم بها + منقذ معتمد + توفر محدود",
-        locationsTrust: "داخل مدارس ICS الدولية - بيئة آمنة ومغلقة للأطفال",
-        locations: "مواقع التدريب",
-        locationsIntro: "اختر موقع التدريب الأقرب إليك، ثم أرسل طلب تقييم أولي. سنراجع مستوى المتدرب وتوفر الموقع والموعد قبل تأكيد الحجز.",
+        body: "نقدم تدريب الأطفال ضمن مجموعات صغيرة لا تتجاوز 4 أطفال، بما يتيح توجيهًا أوضح وتجربة أكثر هدوءًا وثقة. أرسل طلب تقييم أولي أو تواصل عبر واتساب الحجز، ثم نراجع مستوى المتدرب وتوفر الموقع والموعد قبل تأكيد الحجز.",
+        pricing: "مطابقة البرنامج",
+        group: `تدريب الأطفال داخل مجموعة صغيرة (بحد أقصى ${PUBLIC_PRICING.groupMaxSize})`,
+        pod: "للأطفال من أصحاب الهمم: تدريب مائي ورياضي فردي آمن ومنظّم.",
+        bookingNote: "لا نعرض أسعارًا ثابتة على الموقع. نوضح تفاصيل البرنامج المناسب بعد مراجعة الهدف ونقطة البداية والتوفر.",
+        assessmentCta: "احجز تقييمك الأولي المجاني عبر واتساب",
+        locationFacility: "مسابح بدرجة حرارة متحكم بها + توفر محدود",
+        locationsTrust: "داخل مدرسة ICS المشرف - بيئة آمنة ومغلقة للأطفال",
+        locations: "موقع التدريب",
+        locationsIntro: "موقع التدريب المعتمد حاليًا هو ICS Al Mushrif. أرسل طلب تقييم أولي وسنراجع مستوى المتدرب وتوفر الموقع والموعد قبل تأكيد الحجز.",
         swimmingLessonsLink: "دروس السباحة في أبوظبي",
         coachLink: "كوتش أيمن",
         locationDetails: "تفاصيل موقع التدريب",
         maps: "فتح في Google Maps",
-        assessment: "اطلب تقييمًا أوليًا",
-        whatsapp: "واتساب",
+        assessment: "اطلب التقييم عبر النموذج",
+        whatsapp: "واتساب الحجز",
         hours: "ساعات التوفر العامة",
-        availabilityNote: "هذه ساعات توفر عامة وليست ضمانًا لتوفر كل موقع. لا يُؤكد الموعد إلا بعد فحص جدول الموقع والتعارضات.",
+        availabilityNote: "هذه ساعات توفر عامة وليست ضمانًا لتوفر الموقع. لا يُؤكد الموعد إلا بعد فحص جدول الموقع والتعارضات.",
         contact: "التواصل والحجز",
-        contactBody: "يمكنك إرسال طلب التقييم من النموذج أو التواصل عبر واتساب. إرسال الطلب لا يعني أن الموعد أصبح مؤكدًا.",
-        email: "البريد التشغيلي",
+        contactBody: "يمكنك إرسال طلب التقييم من النموذج أو التواصل عبر واتساب الحجز. إرسال الطلب لا يعني أن الموعد أصبح مؤكدًا.",
+        email: "البريد الرسمي",
         nonMedical: "المعلومات العامة لا تمثل تشخيصًا أو علاجًا طبيًا، والحالات الطارئة يجب توجيهها إلى خدمات الطوارئ المختصة.",
       }
     : {
         eyebrow: "Small group, greater attention",
         title: "Clear coaching that starts from the learner’s real starting point",
-        body: "Children’s coaching is offered in small groups of no more than four, allowing for clearer guidance and a calmer, more confident learning experience. Choose the nearest location and request an initial assessment; the learner’s level, location availability and appointment time are reviewed before any booking is confirmed.",
-        pricing: "Pricing",
-        group: "Children’s small-group coaching",
-        child: "per child",
-        sibling: "per sibling child",
-        privateAquatic30: "Private aquatic training session — 30 minutes",
-        privateAquatic60: "Private aquatic training session — 60 minutes",
-        privateAquaticBody: "A private, individual session tailored to mobility support, fitness improvement, or weight-loss goals.",
-        mostPopular: "Most Popular",
-        bookingNote: "Submitting a request does not confirm your booking — we review level and availability and confirm within 2 hours.",
-        siblingDiscount: "Sibling discount — save AED 50 per additional child",
-        locationFacility: "Temperature-controlled pools + certified lifeguard + limited availability",
-        locationsTrust: "Inside ICS International Schools — a safe, enclosed environment for children",
-        locations: "Training Locations",
-        locationsIntro: "Choose the most convenient training location and submit an initial assessment request. We will review the learner’s level, location availability and appointment time before confirming the booking.",
+        body: "Children’s coaching is offered in small groups of no more than four, allowing for clearer guidance and a calmer, more confident learning experience. Submit an initial assessment request or continue on booking WhatsApp; the learner’s level, location availability and appointment time are reviewed before any booking is confirmed.",
+        pricing: "Program matching",
+        group: `Children’s small-group coaching (up to ${PUBLIC_PRICING.groupMaxSize})`,
+        pod: "For People of Determination: safe, structured one-to-one aquatic and sports training.",
+        bookingNote: "We do not publish static prices on the website. Program details are shared after reviewing the goal, starting point and availability.",
+        assessmentCta: "Book your free initial assessment via WhatsApp",
+        locationFacility: "Temperature-controlled pools + limited availability",
+        locationsTrust: "Inside ICS Al Mushrif — a safe, enclosed environment for children",
+        locations: "Training location",
+        locationsIntro: "The currently approved training location is ICS Al Mushrif. Submit an initial assessment request and we will review the learner’s level, location availability and appointment time before confirming the booking.",
         swimmingLessonsLink: "Swimming lessons in Abu Dhabi",
         coachLink: "Coach Ayman",
         locationDetails: "Training location details",
         maps: "Open in Google Maps",
-        assessment: "Request an initial assessment",
-        whatsapp: "WhatsApp",
+        assessment: "Request via the form",
+        whatsapp: "Booking WhatsApp",
         hours: "General availability",
-        availabilityNote: "These are general availability hours, not a guarantee for every location. An appointment is confirmed only after the location calendar and conflicts are checked.",
+        availabilityNote: "These are general availability hours, not a guarantee for the location. An appointment is confirmed only after the location calendar and conflicts are checked.",
         contact: "Contact and booking",
-        contactBody: "Submit the assessment form or continue on WhatsApp. Sending a request does not mean the appointment is confirmed.",
-        email: "Operational email",
+        contactBody: "Submit the assessment form or continue on booking WhatsApp. Sending a request does not mean the appointment is confirmed.",
+        email: "Official email",
         nonMedical: "General information is not medical diagnosis or treatment. Emergencies must be directed to the appropriate emergency services.",
       };
 
@@ -100,27 +92,31 @@ export function RevenueSections() {
                 <Users className="h-6 w-6 text-gold" aria-hidden="true" />
                 <h3 className="text-xl font-black">{copy.pricing}</h3>
               </div>
-              <dl className="mt-5 grid gap-3">
-                <Price
-                  label={`${copy.group} (≤ ${PUBLIC_PRICING.groupMaxSize})`}
-                  value={PUBLIC_PRICING.groupChildPriceAED}
-                  suffix={copy.child}
-                  badge={copy.mostPopular}
-                />
-                <Price
-                  label={copy.sibling}
-                  value={PUBLIC_PRICING.siblingChildPriceAED}
-                  suffix={copy.child}
-                  highlight
-                  note={copy.siblingDiscount}
-                />
-                <Price label={copy.privateAquatic30} value={PUBLIC_PRICING.privateAquatic30MinutesAED} />
-                <Price label={copy.privateAquatic60} value={PUBLIC_PRICING.privateAquatic60MinutesAED} />
-              </dl>
-              <p className="mt-4 text-sm leading-6 text-white/70">{copy.privateAquaticBody}</p>
+              <div className="mt-5 grid gap-3">
+                <div className="rounded-2xl border border-white/10 bg-deep/35 px-4 py-3">
+                  <p className="text-sm font-bold leading-6 text-white/80">{copy.group}</p>
+                </div>
+                <div className="rounded-2xl border border-white/10 bg-deep/35 px-4 py-3">
+                  <p className="text-sm font-bold leading-6 text-white/80">{copy.pod}</p>
+                </div>
+              </div>
               <p className="mt-4 rounded-2xl border border-white/15 bg-white/5 px-4 py-3 text-sm leading-6 text-white/80">
                 {copy.bookingNote}
               </p>
+              <a
+                href={operationalWhatsAppUrl(
+                  isArabic
+                    ? "مرحبًا، أريد حجز تقييم أولي مجاني ومراجعة البرنامج المناسب."
+                    : "Hello, I would like to book a free initial assessment and review the suitable program.",
+                )}
+                target="_blank"
+                rel="noreferrer"
+                onClick={() => emitPublicCtaClick("booking_section_whatsapp", lang)}
+                className="mt-4 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-emerald-700 px-4 py-3 text-sm font-black text-white transition hover:bg-emerald-800"
+              >
+                <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                {copy.assessmentCta}
+              </a>
             </div>
           </div>
         </div>
@@ -190,48 +186,11 @@ export function RevenueSections() {
           </div>
           <div className="grid gap-3">
             <a href={operationalWhatsAppUrl()} target="_blank" rel="noreferrer" onClick={() => emitPublicCtaClick("booking_section_whatsapp", lang)} className="flex items-center gap-4 rounded-2xl border border-border bg-card p-5 font-black"><MessageCircle className="h-6 w-6 text-emerald-600" aria-hidden="true" /><span>{copy.whatsapp}: <span dir="ltr">{WHATSAPP_DISPLAY}</span></span></a>
+            <a href={`tel:${MANAGEMENT_WHATSAPP_E164}`} className="flex items-center gap-4 rounded-2xl border border-border bg-card p-5 font-black"><span>{isArabic ? "رقم الإدارة" : "Management"}: <span dir="ltr">{MANAGEMENT_WHATSAPP_DISPLAY}</span></span></a>
             <a href={`mailto:${OPERATIONAL_EMAIL}`} className="flex items-center gap-4 rounded-2xl border border-border bg-card p-5 font-black"><Mail className="h-6 w-6 text-primary" aria-hidden="true" /><span>{copy.email}: {OPERATIONAL_EMAIL}</span></a>
           </div>
         </div>
       </section>
     </>
-  );
-}
-
-function Price({
-  label,
-  value,
-  suffix,
-  badge,
-  highlight,
-  note,
-}: {
-  label: string;
-  value: number;
-  suffix?: string;
-  badge?: string;
-  highlight?: boolean;
-  note?: string;
-}) {
-  return (
-    <div
-      className={`grid min-w-0 gap-1 rounded-2xl border px-4 py-3 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:gap-4 ${
-        highlight ? "border-gold/40 bg-gold/10" : "border-white/10 bg-deep/35"
-      }`}
-    >
-      <dt className="min-w-0 break-words text-sm font-bold leading-6 text-white/75">
-        {badge ? (
-          <span className="mb-1 inline-flex rounded-full bg-gold px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wide text-deep">
-            {badge}
-          </span>
-        ) : null}
-        <span className={badge ? "block" : undefined}>{label}</span>
-        {note ? <span className="mt-1 block text-xs font-semibold text-gold">{note}</span> : null}
-      </dt>
-      <dd className="whitespace-nowrap font-black" dir="ltr">
-        AED {value}
-        {suffix ? ` ${suffix}` : ""}
-      </dd>
-    </div>
   );
 }

@@ -107,59 +107,77 @@ try {
 
     const routeUrl = new URL(route, baseOrigin);
     await page.goto(routeUrl.href, { waitUntil: "domcontentloaded", timeout: 60_000 });
-    await page.waitForTimeout(2_000);
+    await page.waitForTimeout(3_500);
 
     const initialExternalIntegrationRequests = requests.filter((url) =>
       /n8n|calendar\.google|googleapis\.com\/calendar/i.test(url),
     );
-    const consentBanner = page.getByRole("region", {
-      name: route === "/" ? "خيارات الخصوصية" : "Privacy choices",
+    const rejectConsent = page.getByRole("button", {
+      name: route === "/" ? "رفض القياس" : "Reject measurement",
     });
-    if ((await consentBanner.count()) === 1) {
-      await consentBanner.getByRole("button", { name: route === "/" ? "رفض" : "Reject" }).click();
-      await consentBanner.waitFor({ state: "hidden" });
+    if ((await rejectConsent.count()) > 0) {
+      await rejectConsent.first().click();
+      await page.waitForTimeout(300);
     }
     const chatbotButton = page.getByRole("button", {
       name: route === "/" ? "افتح مساعد اختيار البرنامج" : "Open program selection assistant",
     });
     const chatbotPresent = (await chatbotButton.count()) === 1;
-    if (chatbotPresent) {
+    assert.equal(chatbotPresent, true, `${route}: program assistant opener is missing`);
+    assert.equal(await chatbotButton.isVisible(), true, `${route}: program assistant opener is hidden`);
+    const dialog = page.locator('section[role="dialog"]');
+    for (let attempt = 0; attempt < 8; attempt += 1) {
       await chatbotButton.click();
-      const dialog = page.locator('section[role="dialog"]');
-      await dialog.waitFor({ state: "visible" });
-      await dialog
-        .getByRole("heading", {
-          name: route === "/" ? "مساعد اختيار البرنامج" : "Program selection assistant",
-        })
-        .waitFor({ state: "visible" });
-      await dialog.getByRole("button", { name: route === "/" ? "الأسعار" : "Pricing" }).click();
-      await dialog
-        .getByText(route === "/" ? "450 درهمًا" : "AED 450", { exact: false })
-        .waitFor({ state: "visible" });
-
-      const question = dialog.getByLabel(
-        route === "/" ? "أو اكتب سؤالك بالعربية أو الإنجليزية" : "Or ask in Arabic or English",
-      );
-      await question.fill(route === "/" ? "أين مواقع التدريب؟" : "Do you coach adults?");
-      await dialog
-        .getByRole("button", {
-          name: route === "/" ? "إرسال السؤال" : "Send question",
-        })
-        .click();
-      await dialog
-        .getByText(
-          route === "/"
-            ? "مواقع التدريب الحالية"
-            : "Adults can submit an initial assessment request",
-          { exact: false },
-        )
-        .waitFor({ state: "visible" });
-      await page
-        .getByRole("button", {
-          name: route === "/" ? "إغلاق المساعد" : "Close assistant",
-        })
-        .click();
+      await page.waitForTimeout(750);
+      if (await dialog.isVisible().catch(() => false)) break;
     }
+    await dialog.waitFor({ state: "visible" });
+    await dialog
+      .getByRole("heading", {
+        name: route === "/" ? "مساعد اختيار البرنامج" : "Program selection assistant",
+      })
+      .waitFor({ state: "visible" });
+    await dialog.getByRole("button", { name: route === "/" ? "الأسعار" : "Pricing" }).click();
+    await dialog
+      .getByText(
+        route === "/"
+          ? "لا نعرض أسعارًا ثابتة على الموقع"
+          : "We do not publish static prices on the website",
+        { exact: false },
+      )
+      .waitFor({ state: "visible" });
+    await dialog
+      .getByText(
+        route === "/"
+          ? "احجز تقييمك الأولي المجاني عبر واتساب"
+          : "Book your free initial assessment via WhatsApp",
+        { exact: false },
+      )
+      .first()
+      .waitFor({ state: "visible" });
+
+    const question = dialog.getByLabel(
+      route === "/" ? "أو اكتب سؤالك بالعربية أو الإنجليزية" : "Or ask in Arabic or English",
+    );
+    await question.fill(route === "/" ? "أين مواقع التدريب؟" : "Do you coach adults?");
+    await dialog
+      .getByRole("button", {
+        name: route === "/" ? "إرسال السؤال" : "Send question",
+      })
+      .click();
+    await dialog
+      .getByText(
+        route === "/"
+          ? "مواقع التدريب الحالية"
+          : "Adults can submit an initial assessment request",
+        { exact: false },
+      )
+      .waitFor({ state: "visible" });
+    await page
+      .getByRole("button", {
+        name: route === "/" ? "إغلاق المساعد" : "Close assistant",
+      })
+      .click();
 
     const audit = await page.evaluate(() => {
       const visible = (element) => {
@@ -206,6 +224,18 @@ try {
         lang: document.documentElement.lang,
         dir: document.documentElement.dir,
         horizontalOverflow: document.documentElement.scrollWidth > window.innerWidth + 1,
+        staticPriceText: /(?:AED\s*(?:450|400|250|150)|(?:450|400|250|150)\s*درهم)|(?:450|400|250|150)\s*AED/i.test(document.body.innerText),
+        hasBookingWhatsAppLink: [...document.querySelectorAll("a[href]")].some((link) =>
+          link.href.includes("wa.me/971588219130"),
+        ),
+        hasManagementWhatsAppLink: [...document.querySelectorAll("a[href]")].some((link) =>
+          link.href.includes("wa.me/971551378660"),
+        ),
+        hasFreeAssessmentCta: document.body.innerText.includes(
+          document.documentElement.lang === "ar"
+            ? "احجز تقييمك الأولي المجاني عبر واتساب"
+            : "Book your free initial assessment via WhatsApp",
+        ),
         unnamedButtons,
         unnamedLinks,
         missingAlt,
@@ -262,6 +292,10 @@ try {
     }
 
     assert.equal(audit.horizontalOverflow, false, `${route}: horizontal overflow`);
+    assert.equal(audit.staticPriceText, false, `${route}: static price amount is visible`);
+    assert.equal(audit.hasBookingWhatsAppLink, true, `${route}: booking WhatsApp number is missing`);
+    assert.equal(audit.hasManagementWhatsAppLink, false, `${route}: management number must not be a booking WhatsApp CTA`);
+    assert.equal(audit.hasFreeAssessmentCta, true, `${route}: free-assessment CTA is missing`);
     assert.equal(audit.unnamedButtons, 0, `${route}: unnamed visible buttons`);
     assert.equal(audit.unnamedLinks, 0, `${route}: unnamed visible links`);
     assert.equal(audit.missingAlt, 0, `${route}: images without alt`);

@@ -115,6 +115,11 @@ function Home() {
   const isOther = form.location === "Other";
   const offer =
     (lang === "ar" ? settings.openingOfferTextAr : settings.openingOfferTextEn) ?? tr("offer");
+  const freeAssessmentMessage =
+    lang === "ar"
+      ? "مرحبًا، أريد حجز تقييم أولي مجاني ومراجعة البرنامج المناسب."
+      : "Hello, I would like to book a free initial assessment and review the suitable program.";
+  const freeAssessmentHref = operationalWhatsAppUrl(freeAssessmentMessage);
 
   const canContinue =
     step === 1
@@ -242,7 +247,10 @@ function Home() {
             </p>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
               <a
-                href="#book"
+                href={freeAssessmentHref}
+                target="_blank"
+                rel="noreferrer"
+                onClick={() => emitPublicCtaClick("booking_section_whatsapp", lang)}
                 className="inline-flex items-center justify-center gap-2 rounded-2xl gradient-gold px-7 py-4 font-black text-deep shadow-gold transition hover:-translate-y-1"
               >
                 <CalendarDays className="h-5 w-5" />
@@ -780,7 +788,7 @@ function SuccessState({
       <h3 className="mx-auto mt-3 max-w-2xl text-2xl font-black sm:text-4xl">{tr("success")}</h3>
       <p className="mt-4 text-muted-foreground">{tr("whatsappOptional")}</p>
       <a
-        href={businessWhatsAppUrl(settings, buildWhatsAppMessage(booking))}
+        href={businessWhatsAppUrl(settings, buildWhatsAppMessage(booking, lang))}
         target="_blank"
         rel="noreferrer"
         onClick={() => emitPublicCtaClick("booking_section_whatsapp", lang)}

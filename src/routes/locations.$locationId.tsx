@@ -15,9 +15,9 @@ const copy = {
     heading: (name: string) => `تعليم السباحة في ${name}، أبوظبي`,
     body: (name: string) =>
       `تدريب سباحة وثقة مائية في موقع ${name} داخل أبوظبي مع كوتش أيمن. تتوفر حصص خاصة أو مجموعات صغيرة بحد أقصى 4 متدربين، ويبدأ المسار بطلب تقييم أولي ثم مراجعة الموعد المناسب حسب التوفر.`,
-    cta: "اطلب تقييمًا عبر واتساب",
+    cta: "احجز تقييمك الأولي المجاني عبر واتساب",
     map: "عرض الموقع على الخريطة",
-    pricing: "الأسعار",
+    pricing: "الأسئلة الشائعة",
     home: "العودة إلى Relax Fix UAE",
     otherLocations: "مواقع تدريب أخرى في أبوظبي",
     locationLabel: "موقع التدريب",
@@ -149,7 +149,7 @@ export const Route = createFileRoute("/locations/$locationId")({
 function LocalLocationPage() {
   const { location, otherLocations } = Route.useLoaderData();
   const whatsapp = operationalWhatsAppUrl(
-    `أرغب في طلب تقييم أولي لتعليم السباحة في ${location.displayName} - أبوظبي.`,
+    `مرحبًا، أرغب في حجز تقييم أولي مجاني لتعليم السباحة في ${location.displayName} - أبوظبي.`,
   );
 
   return (
@@ -190,7 +190,7 @@ function LocalLocationPage() {
         >
           {copy.ar.map}
         </a>
-        <a className="rounded-lg border px-5 py-3 font-semibold" href="/#pricing">
+        <a className="rounded-lg border px-5 py-3 font-semibold" href="/#faq">
           {copy.ar.pricing}
         </a>
       </div>
@@ -208,20 +208,27 @@ function LocalLocationPage() {
       </section>
 
       <section className="mt-12 border-t border-border pt-8">
-        <h2 className="text-xl font-black">{copy.ar.otherLocations}</h2>
-        <div className="mt-4 grid gap-3 sm:grid-cols-3">
-          {otherLocations.map((item) => (
-            <Link
-              key={item.id}
-              to="/locations/$locationId"
-              params={{ locationId: item.id }}
-              className="rounded-xl border border-border bg-card px-4 py-3 font-bold transition hover:border-primary hover:bg-primary/5"
-            >
-              {item.displayName}
-            </Link>
-          ))}
-        </div>
-        <Link to="/" className="mt-6 inline-flex font-bold text-primary hover:underline">
+        {otherLocations.length > 0 && (
+          <>
+            <h2 className="text-xl font-black">{copy.ar.otherLocations}</h2>
+            <div className="mt-4 grid gap-3 sm:grid-cols-3">
+              {otherLocations.map((item) => (
+                <Link
+                  key={item.id}
+                  to="/locations/$locationId"
+                  params={{ locationId: item.id }}
+                  className="rounded-xl border border-border bg-card px-4 py-3 font-bold transition hover:border-primary hover:bg-primary/5"
+                >
+                  {item.displayName}
+                </Link>
+              ))}
+            </div>
+          </>
+        )}
+        <Link
+          to="/"
+          className={`${otherLocations.length > 0 ? "mt-6 " : ""}inline-flex font-bold text-primary hover:underline`}
+        >
           {copy.ar.home}
         </Link>
       </section>

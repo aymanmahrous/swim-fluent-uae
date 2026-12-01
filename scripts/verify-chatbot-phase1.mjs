@@ -23,7 +23,7 @@ const intentCases = [
   ["I want to book an assessment appointment", "booking"],
   ["Does submitting a booking confirm the appointment?", "booking"],
   ["أريد حجز موعد تقييم للعائلة", "booking"],
-  ["Where is the Najda location?", "locations"],
+  ["Where is the Al Mushrif location?", "locations"],
   ["I need the location map link", "locations"],
   ["أين موقع المشرف على الخريطة؟", "locations"],
   ["When are you open?", "schedules"],
@@ -94,16 +94,34 @@ for (const contract of [
   "PUBLIC_PRICING",
   "GENERAL_AVAILABILITY",
   "TRAINING_LOCATIONS",
-  "WHATSAPP_DISPLAY",
+  "BOOKING_WHATSAPP_DISPLAY",
+  "MANAGEMENT_WHATSAPP_DISPLAY",
   "OPERATIONAL_EMAIL",
   "CHATBOT_APPROVED_QUESTIONS",
   "questions:",
+  "احجز تقييمك الأولي المجاني عبر واتساب",
+  "Book your free initial assessment via WhatsApp",
+  "للأطفال من أصحاب الهمم: تدريب مائي ورياضي فردي آمن ومنظّم.",
   "إرسال الطلب لا يعني أن الموعد أصبح مؤكدًا",
   "Submitting a request does not confirm an appointment",
   "لا ترسل معلومات طبية أو تشخيصية",
   "Do not send medical or diagnostic information",
 ]) {
   assert.ok(knowledgeSource.includes(contract), `Missing knowledge contract: ${contract}`);
+}
+for (const forbidden of [
+  "PUBLIC_PRICING.groupChildPriceAED",
+  "PUBLIC_PRICING.siblingChildPriceAED",
+  "PUBLIC_PRICING.privateAquatic30MinutesAED",
+  "PUBLIC_PRICING.privateAquatic60MinutesAED",
+  "التأهيل الحركي",
+  "mobility support",
+  "النجدة",
+  "خليفة",
+  "Najda",
+  "Khalifa",
+]) {
+  assert.ok(!knowledgeSource.includes(forbidden), `Static price, closed branch or prohibited claim remains in knowledge: ${forbidden}`);
 }
 
 for (const contract of [
@@ -113,6 +131,7 @@ for (const contract of [
   'href={`#${cta === "booking" ? "book" : cta}`}',
   "businessWhatsAppUrl(settings)",
   "relaxfix:conversation-start",
+  "fixed bottom-24 end-3 z-[80] inline-flex",
   'role="dialog"',
   'aria-modal="true"',
   'aria-live="polite"',

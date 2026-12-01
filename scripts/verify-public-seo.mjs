@@ -48,6 +48,10 @@ for (const needle of [
   'name: "Abu Dhabi"',
   'name: "geo.region"',
   'content: "AE-AZ"',
+  '"@type": "FAQPage"',
+  "mainEntity: FAQ_KEYS.map",
+  'contactType: "customer service"',
+  'contactType: "reservations"',
   'type: "application/ld+json"',
 ]) {
   requireText(seo, needle, "public SEO contract");
@@ -134,8 +138,11 @@ requireText(mobileConversionBar, "bg-emerald-700", "mobile WhatsApp contrast");
 
 const publicConfig = await text("src/platform/public-business-config.ts");
 for (const needle of [
-  'OPERATIONAL_EMAIL = "relaxfix2026@gmail.com"',
-  'WHATSAPP_NUMBER = "971551378660"',
+  'OPERATIONAL_EMAIL = "ayman@relaxfixuae.com"',
+  'BOOKING_WHATSAPP_NUMBER = "971588219130"',
+  'BOOKING_WHATSAPP_DISPLAY = "0588 219 130"',
+  'MANAGEMENT_WHATSAPP_NUMBER = "971551378660"',
+  'MANAGEMENT_WHATSAPP_DISPLAY = "0551 378 660"',
   "groupMaxSize: 4",
   "groupChildPriceAED: 450",
   "siblingChildPriceAED: 400",
@@ -152,6 +159,21 @@ for (const needle of [
   'end: "21:00"',
 ]) {
   requireText(publicConfig, needle, "central public business configuration");
+}
+for (const needle of ["najda-street", "ics-al-falah", "ics-khalifa"]) {
+  const block = publicConfig.slice(publicConfig.indexOf(`id: "${needle}"`));
+  const end = block.indexOf("  },");
+  const locationBlock = block.slice(0, end);
+  checks += 1;
+  if (!locationBlock.includes("isPublic: false") || !locationBlock.includes("bookingEnabled: false") || !locationBlock.includes("localSeoEnabled: false")) {
+    throw new Error(`${needle}: closed branch must remain non-public and non-bookable`);
+  }
+}
+const mushrifBlock = publicConfig.slice(publicConfig.indexOf('id: "ics-mushrif"'));
+const mushrifEnd = mushrifBlock.indexOf("  },");
+checks += 1;
+if (!mushrifBlock.slice(0, mushrifEnd).includes("isPublic: true")) {
+  throw new Error("ics-mushrif: the approved active branch must remain public");
 }
 
 for (const publicSurface of [
@@ -251,14 +273,20 @@ const sitemap = await text("public/sitemap.xml");
 for (const needle of [
   "https://www.relaxfixuae.com/</loc>",
   "https://www.relaxfixuae.com/en</loc>",
+  "https://www.relaxfixuae.com/locations/ics-mushrif</loc>",
   'hreflang="ar-AE"',
   'hreflang="en-AE"',
   'hreflang="x-default"',
 ]) {
   requireText(sitemap, needle, "public sitemap");
 }
-for (const needle of ["/os", "/staff", "/admin", "/api/"]) {
+for (const needle of ["/os", "/staff", "/admin", "/api/", "/locations/najda-street", "/locations/ics-al-falah", "/locations/ics-khalifa"]) {
   forbidText(sitemap, needle, "public sitemap");
+}
+const sitemapRoute = await text("src/routes/sitemap[.]xml.ts");
+requireText(sitemapRoute, "https://www.relaxfixuae.com/locations/ics-mushrif</loc>", "server sitemap");
+for (const needle of ["/locations/najda-street", "/locations/ics-al-falah", "/locations/ics-khalifa"]) {
+  forbidText(sitemapRoute, needle, "server sitemap");
 }
 
 const vercel = await text("vercel.json");
@@ -281,5 +309,28 @@ for (const needle of [
 ]) {
   requireText(vercel, needle, "security and private-route headers");
 }
+for (const source of ["/najda-street", "/locations/najda-street", "/locations/ics-al-falah", "/locations/ics-khalifa"]) {
+  const redirectBlock = vercel.slice(vercel.indexOf(`"source": "${source}"`));
+  checks += 1;
+  if (!redirectBlock.slice(0, 160).includes('"destination": "/locations/ics-mushrif"') || !redirectBlock.slice(0, 160).includes('"permanent": true')) {
+    throw new Error(`closed branch redirect missing or not permanent: ${source}`);
+  }
+}
+
+const gitignore = await text(".gitignore");
+requireText(gitignore, ".env", "environment-file ignore rule");
+
+const assistant = await text("src/components/sales-assistant.tsx");
+for (const needle of ['className="fixed bottom-24 end-3 z-[80] inline-flex', 'aria-haspopup="dialog"', "مساعد البرنامج", "Program assistant"]) {
+  requireText(assistant, needle, "visible public assistant");
+}
+forbidText(assistant, "hidden h-14 w-14", "visible public assistant");
+
+const publicHome = await text("src/components/public-home.tsx");
+requireText(publicHome, "freeAssessmentHref", "free assessment WhatsApp CTA");
+requireText(publicHome, "buildWhatsAppMessage(booking, lang)", "localized post-booking WhatsApp message");
+
+const locationRoute = await text("src/routes/locations.$locationId.tsx");
+requireText(locationRoute, "otherLocations.length > 0", "single-branch location page avoids an empty other-locations section");
 
 console.log(`Public SEO verification passed (${checks} assertions).`);

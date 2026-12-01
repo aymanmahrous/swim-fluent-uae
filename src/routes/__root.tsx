@@ -16,11 +16,10 @@ import { Toaster } from "../components/ui/sonner";
 import { LangProvider, useLang, type Lang } from "../lib/i18n";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import {
-  businessWhatsAppUrl,
   fallbackBusinessSettings,
   useBusinessSettings,
 } from "../platform/business-settings";
-import { emitPublicCtaClick } from "../platform/public-cta-events";
+import { MANAGEMENT_WHATSAPP_E164 } from "../platform/public-business-config";
 import appCss from "../styles.css?url";
 
 const PWA_ENABLED = true;
@@ -173,7 +172,7 @@ function Nav() {
             {tr("viewPrograms")}
           </a>
           <a
-            href={isPublicHome ? "#pricing" : `${publicHome}#pricing`}
+            href={isPublicHome ? "#faq" : `${publicHome}#faq`}
             className="hidden rounded-xl px-3 py-2 text-sm font-bold transition hover:bg-muted md:inline-flex"
           >
             {tr("viewPricing")}
@@ -211,7 +210,7 @@ function Nav() {
 }
 
 function Footer() {
-  const { lang, tr } = useLang();
+  const { tr } = useLang();
   const settingsQuery = useBusinessSettings();
   const settings = settingsQuery.data ?? fallbackBusinessSettings;
   const canContact = Boolean(settings.whatsappNumber && settings.publicPhone);
@@ -235,10 +234,7 @@ function Footer() {
 
         {canContact && (
           <a
-            href={businessWhatsAppUrl(settings)}
-            target="_blank"
-            rel="noreferrer"
-            onClick={() => emitPublicCtaClick("footer_whatsapp", lang)}
+            href={`tel:${MANAGEMENT_WHATSAPP_E164}`}
             className="inline-flex items-center justify-center gap-2 rounded-2xl border border-white/15 bg-white/10 px-5 py-3 font-black transition hover:bg-white/15"
           >
             <MessageCircle className="h-5 w-5 text-aqua" /> {settings.publicPhone}

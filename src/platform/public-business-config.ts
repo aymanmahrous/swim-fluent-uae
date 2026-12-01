@@ -1,7 +1,20 @@
-export const OPERATIONAL_EMAIL = "relaxfix2026@gmail.com";
-export const WHATSAPP_NUMBER = "971551378660";
-export const WHATSAPP_DISPLAY = "+971551378660";
-export const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}`;
+export const OPERATIONAL_EMAIL = "ayman@relaxfixuae.com";
+
+// Booking and evaluation conversations are handled by the Booking AI number.
+export const BOOKING_WHATSAPP_NUMBER = "971588219130";
+export const BOOKING_WHATSAPP_DISPLAY = "0588 219 130";
+export const BOOKING_WHATSAPP_E164 = "+971588219130";
+export const BOOKING_WHATSAPP_URL = `https://wa.me/${BOOKING_WHATSAPP_NUMBER}`;
+
+// Management and general-contact display only. Not a booking destination.
+export const MANAGEMENT_WHATSAPP_NUMBER = "971551378660";
+export const MANAGEMENT_WHATSAPP_DISPLAY = "0551 378 660";
+export const MANAGEMENT_WHATSAPP_E164 = "+971551378660";
+
+// Public booking aliases used by existing CTAs.
+export const WHATSAPP_NUMBER = BOOKING_WHATSAPP_NUMBER;
+export const WHATSAPP_DISPLAY = BOOKING_WHATSAPP_DISPLAY;
+export const WHATSAPP_URL = BOOKING_WHATSAPP_URL;
 export const BUSINESS_TIMEZONE = "Asia/Dubai";
 export const N8N_TECHNICAL_ACCOUNT = "swimmingayman@gmail.com";
 
@@ -62,10 +75,10 @@ export const TRAINING_LOCATION_REGISTRY: readonly TrainingLocation[] = [
     placeId: null,
     verificationStatus: "verified-browser-redirect",
     lastVerifiedAt: "2026-07-20T08:27:00+04:00",
-    isPublic: true,
-    bookingEnabled: true,
-    localSeoEnabled: true,
-    status: "limited-availability",
+    isPublic: false,
+    bookingEnabled: false,
+    localSeoEnabled: false,
+    status: "temporarily-unavailable",
   },
   {
     id: "ics-al-falah",
@@ -77,10 +90,10 @@ export const TRAINING_LOCATION_REGISTRY: readonly TrainingLocation[] = [
     placeId: null,
     verificationStatus: "verified-browser-redirect",
     lastVerifiedAt: "2026-07-20T08:27:00+04:00",
-    isPublic: true,
-    bookingEnabled: true,
-    localSeoEnabled: true,
-    status: "limited-availability",
+    isPublic: false,
+    bookingEnabled: false,
+    localSeoEnabled: false,
+    status: "temporarily-unavailable",
   },
   {
     id: "ics-khalifa",
@@ -92,10 +105,10 @@ export const TRAINING_LOCATION_REGISTRY: readonly TrainingLocation[] = [
     placeId: null,
     verificationStatus: "verified-browser-redirect",
     lastVerifiedAt: "2026-07-20T08:27:00+04:00",
-    isPublic: true,
-    bookingEnabled: true,
-    localSeoEnabled: true,
-    status: "limited-availability",
+    isPublic: false,
+    bookingEnabled: false,
+    localSeoEnabled: false,
+    status: "temporarily-unavailable",
   },
   {
     id: "ics-mushrif",
