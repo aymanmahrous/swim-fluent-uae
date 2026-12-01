@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   ArrowLeft,
   ArrowRight,
@@ -11,6 +11,7 @@ import {
   HeartHandshake,
   MapPin,
   MessageCircle,
+  Snowflake,
   Sparkles,
   Star,
   Target,
@@ -36,7 +37,10 @@ import {
   useBusinessSettings,
 } from "../platform/business-settings";
 import { emitPublicCtaClick } from "../platform/public-cta-events";
-import { operationalWhatsAppUrl } from "../platform/public-business-config";
+import {
+  GENERAL_AVAILABILITY,
+  operationalWhatsAppUrl,
+} from "../platform/public-business-config";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -120,6 +124,8 @@ function Home() {
       ? "مرحبًا، أريد حجز تقييم أولي مجاني ومراجعة البرنامج المناسب."
       : "Hello, I would like to book a free initial assessment and review the suitable program.";
   const freeAssessmentHref = operationalWhatsAppUrl(freeAssessmentMessage);
+  const winterHref =
+    lang === "ar" ? "/winter-swimming-al-mushrif" : "/en/winter-swimming-al-mushrif";
 
   const canContinue =
     step === 1
@@ -306,6 +312,54 @@ function Home() {
               </div>
             </div>
           ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-7xl px-6 pt-20">
+        <div className="relative overflow-hidden rounded-[2rem] border border-primary/15 bg-gradient-to-br from-sky-50 via-background to-amber-50 p-6 shadow-sm sm:p-9">
+          <div
+            aria-hidden="true"
+            className="absolute -end-16 -top-16 h-52 w-52 rounded-full bg-aqua/20 blur-3xl"
+          />
+          <div className="relative grid gap-7 lg:grid-cols-[1.15fr_.85fr] lg:items-center">
+            <div>
+              <p className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-white/80 px-4 py-2 text-xs font-black uppercase tracking-[0.16em] text-deep">
+                <Snowflake className="h-4 w-4 text-primary" /> {tr("winterEyebrow")}
+              </p>
+              <h2 className="mt-4 text-3xl font-black sm:text-4xl">{tr("winterTitle")}</h2>
+              <p className="mt-4 max-w-2xl leading-8 text-muted-foreground">
+                {tr("winterBody")}
+              </p>
+              <div className="mt-5 flex flex-wrap gap-2 text-xs font-bold text-deep">
+                <span className="rounded-full border border-primary/15 bg-white/85 px-3 py-1.5">
+                  {lang === "ar"
+                    ? GENERAL_AVAILABILITY.weekend.ar
+                    : GENERAL_AVAILABILITY.weekend.en}
+                </span>
+                <span className="rounded-full border border-primary/15 bg-white/85 px-3 py-1.5">
+                  {lang === "ar"
+                    ? GENERAL_AVAILABILITY.weekdays.ar
+                    : GENERAL_AVAILABILITY.weekdays.en}
+                </span>
+                <span className="rounded-full border border-primary/15 bg-white/85 px-3 py-1.5">
+                  {tr("winterAgeGroups")}
+                </span>
+              </div>
+            </div>
+            <div className="rounded-2xl border border-border/70 bg-card/95 p-5">
+              <div className="text-lg font-black">{tr("winterAssessmentTitle")}</div>
+              <p className="mt-2 text-sm leading-6 text-muted-foreground">
+                {tr("winterAssessmentBody")}
+              </p>
+              <Link
+                to={winterHref}
+                className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-deep px-4 py-3 text-sm font-black text-white transition hover:-translate-y-0.5"
+              >
+                {tr("winterCta")}
+                <ArrowRight className="h-4 w-4 rtl:rotate-180" />
+              </Link>
+            </div>
           </div>
         </div>
       </section>

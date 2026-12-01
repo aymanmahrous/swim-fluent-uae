@@ -2,15 +2,25 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import ts from "typescript";
 
-const [i18n, businessSettings, publicHome, publicSeo, revenueSections, chatbotKnowledge] =
-  await Promise.all([
-    readFile("src/lib/i18n.tsx", "utf8"),
-    readFile("src/platform/business-settings.ts", "utf8"),
-    readFile("src/components/public-home.tsx", "utf8"),
-    readFile("src/platform/public-seo.ts", "utf8"),
-    readFile("src/components/revenue-sections.tsx", "utf8"),
-    readFile("src/platform/chatbot-knowledge.ts", "utf8"),
-  ]);
+const [
+  i18n,
+  businessSettings,
+  publicHome,
+  publicSeo,
+  revenueSections,
+  chatbotKnowledge,
+  winterPage,
+  winterAssessment,
+] = await Promise.all([
+  readFile("src/lib/i18n.tsx", "utf8"),
+  readFile("src/platform/business-settings.ts", "utf8"),
+  readFile("src/components/public-home.tsx", "utf8"),
+  readFile("src/platform/public-seo.ts", "utf8"),
+  readFile("src/components/revenue-sections.tsx", "utf8"),
+  readFile("src/platform/chatbot-knowledge.ts", "utf8"),
+  readFile("src/components/winter-swimming-page.tsx", "utf8"),
+  readFile("src/platform/winter-assessment.ts", "utf8"),
+]);
 
 const publicSources = [
   ["translations", i18n],
@@ -18,6 +28,8 @@ const publicSources = [
   ["public SEO and schema", publicSeo],
   ["revenue sections", revenueSections],
   ["chatbot knowledge", chatbotKnowledge],
+  ["winter swimming page", winterPage],
+  ["winter assessment", winterAssessment],
 ];
 
 const forbiddenPublicClaimPatterns = [

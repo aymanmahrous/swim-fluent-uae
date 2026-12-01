@@ -77,6 +77,26 @@ export const t = {
   },
   heroBookCta: { ar: "احجز تقييمك الأولي المجاني عبر واتساب", en: "Book your free initial assessment via WhatsApp" },
   heroLocationsCta: { ar: "شاهد مواقع التدريب", en: "View Training Locations" },
+  winterNav: { ar: "سباحة الشتاء", en: "Winter swimming" },
+  winterEyebrow: { ar: "المشرف · مسبح داخلي دافئ", en: "Al Mushrif · Warm indoor pool" },
+  winterTitle: {
+    ar: "سباحة الشتاء في مسبح مغطى دافئ — المشرف",
+    en: "Winter Swimming in a Warm Indoor Pool — Al Mushrif",
+  },
+  winterBody: {
+    ar: "تدرّب طوال الشتاء داخل مسبح نصف أولمبي مغطى ودافئ في المشرف، مع مسار تدريب هادئ ومنظم للأطفال والبالغين وأصحاب الهمم (تدريب مائي ورياضي فقط).",
+    en: "Train all winter in a warm, covered semi-Olympic pool in Al Mushrif, with calm structured coaching for children, adults and People of Determination (aquatic and sports training only).",
+  },
+  winterAgeGroups: {
+    ar: "أطفال · بالغون · أصحاب الهمم",
+    en: "Kids · Adults · People of Determination",
+  },
+  winterAssessmentTitle: { ar: "تقييم سريع من 3 أسئلة", en: "3-question quick assessment" },
+  winterAssessmentBody: {
+    ar: "اختر ثلاث إجابات بسيطة لتحصل على توصية أولية، ثم احجز تقييمك الأولي المجاني عبر واتساب.",
+    en: "Choose three simple answers to get an initial recommendation, then book your free initial assessment via WhatsApp.",
+  },
+  winterCta: { ar: "ابدأ التقييم السريع", en: "Start the quick assessment" },
   coachExperience: { ar: "خبرة تدريبية في أبوظبي", en: "Experienced coaching in Abu Dhabi" },
   viewPrograms: { ar: "استكشف البرامج", en: "Explore Programs" },
   viewPricing: { ar: "الأسئلة الشائعة", en: "FAQ" },

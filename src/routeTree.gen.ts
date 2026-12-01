@@ -27,6 +27,7 @@ import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as StaffRouteImport } from './routes/staff'
 import { Route as SwimmingLessonsAbuDhabiRouteImport } from './routes/swimming-lessons-abu-dhabi'
 import { Route as VideoRouteImport } from './routes/video'
+import { Route as WinterSwimmingAlMushrifRouteImport } from './routes/winter-swimming-al-mushrif'
 import { Route as ApiBookingRequestRouteImport } from './routes/api.booking-request'
 import { Route as ApiBusinessSettingsRouteImport } from './routes/api.business-settings'
 import { Route as ApiOsAnalyticsRouteImport } from './routes/api.os-analytics'
@@ -67,6 +68,7 @@ import { Route as EnEditorRouteImport } from './routes/en/editor'
 import { Route as EnPortfolioRouteImport } from './routes/en/portfolio'
 import { Route as EnPrivacyRouteImport } from './routes/en/privacy'
 import { Route as EnVideoRouteImport } from './routes/en/video'
+import { Route as EnWinterSwimmingAlMushrifRouteImport } from './routes/en/winter-swimming-al-mushrif'
 import { Route as LocationsLocationIdRouteImport } from './routes/locations.$locationId'
 import { Route as OsIndexRouteImport } from './routes/os.index'
 import { Route as OsAnalyticsRouteImport } from './routes/os.analytics'
@@ -185,6 +187,11 @@ const SwimmingLessonsAbuDhabiRoute = SwimmingLessonsAbuDhabiRouteImport.update({
 const VideoRoute = VideoRouteImport.update({
   id: '/video',
   path: '/video',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WinterSwimmingAlMushrifRoute = WinterSwimmingAlMushrifRouteImport.update({
+  id: '/winter-swimming-al-mushrif',
+  path: '/winter-swimming-al-mushrif',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiBookingRequestRoute = ApiBookingRequestRouteImport.update({
@@ -387,6 +394,12 @@ const EnVideoRoute = EnVideoRouteImport.update({
   path: '/video',
   getParentRoute: () => EnRoute,
 } as any)
+const EnWinterSwimmingAlMushrifRoute =
+  EnWinterSwimmingAlMushrifRouteImport.update({
+    id: '/winter-swimming-al-mushrif',
+    path: '/winter-swimming-al-mushrif',
+    getParentRoute: () => EnRoute,
+  } as any)
 const LocationsLocationIdRoute = LocationsLocationIdRouteImport.update({
   id: '/locations/$locationId',
   path: '/locations/$locationId',
@@ -555,6 +568,7 @@ export interface FileRoutesByFullPath {
   '/staff': typeof StaffRouteWithChildren
   '/swimming-lessons-abu-dhabi': typeof SwimmingLessonsAbuDhabiRoute
   '/video': typeof VideoRoute
+  '/winter-swimming-al-mushrif': typeof WinterSwimmingAlMushrifRoute
   '/api/booking-request': typeof ApiBookingRequestRoute
   '/api/business-settings': typeof ApiBusinessSettingsRoute
   '/api/os-analytics': typeof ApiOsAnalyticsRoute
@@ -594,6 +608,7 @@ export interface FileRoutesByFullPath {
   '/en/portfolio': typeof EnPortfolioRoute
   '/en/privacy': typeof EnPrivacyRoute
   '/en/video': typeof EnVideoRoute
+  '/en/winter-swimming-al-mushrif': typeof EnWinterSwimmingAlMushrifRoute
   '/locations/$locationId': typeof LocationsLocationIdRoute
   '/os/analytics': typeof OsAnalyticsRoute
   '/os/automations': typeof OsAutomationsRoute
@@ -643,6 +658,7 @@ export interface FileRoutesByTo {
   '/staff': typeof StaffRouteWithChildren
   '/swimming-lessons-abu-dhabi': typeof SwimmingLessonsAbuDhabiRoute
   '/video': typeof VideoRoute
+  '/winter-swimming-al-mushrif': typeof WinterSwimmingAlMushrifRoute
   '/api/booking-request': typeof ApiBookingRequestRoute
   '/api/business-settings': typeof ApiBusinessSettingsRoute
   '/api/os-analytics': typeof ApiOsAnalyticsRoute
@@ -682,6 +698,7 @@ export interface FileRoutesByTo {
   '/en/portfolio': typeof EnPortfolioRoute
   '/en/privacy': typeof EnPrivacyRoute
   '/en/video': typeof EnVideoRoute
+  '/en/winter-swimming-al-mushrif': typeof EnWinterSwimmingAlMushrifRoute
   '/locations/$locationId': typeof LocationsLocationIdRoute
   '/os/analytics': typeof OsAnalyticsRoute
   '/os/automations': typeof OsAutomationsRoute
@@ -733,6 +750,7 @@ export interface FileRoutesById {
   '/staff': typeof StaffRouteWithChildren
   '/swimming-lessons-abu-dhabi': typeof SwimmingLessonsAbuDhabiRoute
   '/video': typeof VideoRoute
+  '/winter-swimming-al-mushrif': typeof WinterSwimmingAlMushrifRoute
   '/api/booking-request': typeof ApiBookingRequestRoute
   '/api/business-settings': typeof ApiBusinessSettingsRoute
   '/api/os-analytics': typeof ApiOsAnalyticsRoute
@@ -772,6 +790,7 @@ export interface FileRoutesById {
   '/en/portfolio': typeof EnPortfolioRoute
   '/en/privacy': typeof EnPrivacyRoute
   '/en/video': typeof EnVideoRoute
+  '/en/winter-swimming-al-mushrif': typeof EnWinterSwimmingAlMushrifRoute
   '/locations/$locationId': typeof LocationsLocationIdRoute
   '/os/analytics': typeof OsAnalyticsRoute
   '/os/automations': typeof OsAutomationsRoute
@@ -824,6 +843,7 @@ export interface FileRouteTypes {
     | '/staff'
     | '/swimming-lessons-abu-dhabi'
     | '/video'
+    | '/winter-swimming-al-mushrif'
     | '/api/booking-request'
     | '/api/business-settings'
     | '/api/os-analytics'
@@ -863,6 +883,7 @@ export interface FileRouteTypes {
     | '/en/portfolio'
     | '/en/privacy'
     | '/en/video'
+    | '/en/winter-swimming-al-mushrif'
     | '/locations/$locationId'
     | '/os/analytics'
     | '/os/automations'
@@ -912,6 +933,7 @@ export interface FileRouteTypes {
     | '/staff'
     | '/swimming-lessons-abu-dhabi'
     | '/video'
+    | '/winter-swimming-al-mushrif'
     | '/api/booking-request'
     | '/api/business-settings'
     | '/api/os-analytics'
@@ -951,6 +973,7 @@ export interface FileRouteTypes {
     | '/en/portfolio'
     | '/en/privacy'
     | '/en/video'
+    | '/en/winter-swimming-al-mushrif'
     | '/locations/$locationId'
     | '/os/analytics'
     | '/os/automations'
@@ -1001,6 +1024,7 @@ export interface FileRouteTypes {
     | '/staff'
     | '/swimming-lessons-abu-dhabi'
     | '/video'
+    | '/winter-swimming-al-mushrif'
     | '/api/booking-request'
     | '/api/business-settings'
     | '/api/os-analytics'
@@ -1040,6 +1064,7 @@ export interface FileRouteTypes {
     | '/en/portfolio'
     | '/en/privacy'
     | '/en/video'
+    | '/en/winter-swimming-al-mushrif'
     | '/locations/$locationId'
     | '/os/analytics'
     | '/os/automations'
@@ -1091,6 +1116,7 @@ export interface RootRouteChildren {
   StaffRoute: typeof StaffRouteWithChildren
   SwimmingLessonsAbuDhabiRoute: typeof SwimmingLessonsAbuDhabiRoute
   VideoRoute: typeof VideoRoute
+  WinterSwimmingAlMushrifRoute: typeof WinterSwimmingAlMushrifRoute
   ApiBookingRequestRoute: typeof ApiBookingRequestRoute
   ApiBusinessSettingsRoute: typeof ApiBusinessSettingsRoute
   ApiOsAnalyticsRoute: typeof ApiOsAnalyticsRoute
@@ -1265,6 +1291,13 @@ declare module '@tanstack/react-router' {
       path: '/video'
       fullPath: '/video'
       preLoaderRoute: typeof VideoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/winter-swimming-al-mushrif': {
+      id: '/winter-swimming-al-mushrif'
+      path: '/winter-swimming-al-mushrif'
+      fullPath: '/winter-swimming-al-mushrif'
+      preLoaderRoute: typeof WinterSwimmingAlMushrifRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/booking-request': {
@@ -1547,6 +1580,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EnVideoRouteImport
       parentRoute: typeof EnRoute
     }
+    '/en/winter-swimming-al-mushrif': {
+      id: '/en/winter-swimming-al-mushrif'
+      path: '/winter-swimming-al-mushrif'
+      fullPath: '/en/winter-swimming-al-mushrif'
+      preLoaderRoute: typeof EnWinterSwimmingAlMushrifRouteImport
+      parentRoute: typeof EnRoute
+    }
     '/locations/$locationId': {
       id: '/locations/$locationId'
       path: '/locations/$locationId'
@@ -1761,6 +1801,7 @@ interface EnRouteChildren {
   EnPortfolioRoute: typeof EnPortfolioRoute
   EnPrivacyRoute: typeof EnPrivacyRoute
   EnVideoRoute: typeof EnVideoRoute
+  EnWinterSwimmingAlMushrifRoute: typeof EnWinterSwimmingAlMushrifRoute
   EnAuthSplatRoute: typeof EnAuthSplatRoute
   EnServicesSplatRoute: typeof EnServicesSplatRoute
   EnToolsSplatRoute: typeof EnToolsSplatRoute
@@ -1777,6 +1818,7 @@ const EnRouteChildren: EnRouteChildren = {
   EnPortfolioRoute: EnPortfolioRoute,
   EnPrivacyRoute: EnPrivacyRoute,
   EnVideoRoute: EnVideoRoute,
+  EnWinterSwimmingAlMushrifRoute: EnWinterSwimmingAlMushrifRoute,
   EnAuthSplatRoute: EnAuthSplatRoute,
   EnServicesSplatRoute: EnServicesSplatRoute,
   EnToolsSplatRoute: EnToolsSplatRoute,
@@ -1842,6 +1884,7 @@ const rootRouteChildren: RootRouteChildren = {
   StaffRoute: StaffRouteWithChildren,
   SwimmingLessonsAbuDhabiRoute: SwimmingLessonsAbuDhabiRoute,
   VideoRoute: VideoRoute,
+  WinterSwimmingAlMushrifRoute: WinterSwimmingAlMushrifRoute,
   ApiBookingRequestRoute: ApiBookingRequestRoute,
   ApiBusinessSettingsRoute: ApiBusinessSettingsRoute,
   ApiOsAnalyticsRoute: ApiOsAnalyticsRoute,
