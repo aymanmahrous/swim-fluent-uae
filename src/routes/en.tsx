@@ -1,5 +1,5 @@
 import { lazy, Suspense, type ComponentType } from "react";
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Outlet, useLocation } from "@tanstack/react-router";
 import { BookingAccessibilityBridge } from "../components/booking-accessibility-bridge";
 import { ConversionEventBridge } from "../components/conversion-event-bridge";
 import { MobileConversionBar } from "../components/mobile-conversion-bar";
@@ -14,11 +14,15 @@ const SalesAssistant = lazy(() =>
 const PublicHomeComponent = PublicHomeDefinition.options.component as ComponentType;
 
 export const Route = createFileRoute("/en")({
-  head: ({ match }) => (match.pathname === "/en" ? publicHomeHead("en") : {}),
+  head: ({ matches }) =>
+    matches.at(-1)?.pathname === "/en" ? publicHomeHead("en") : {},
   component: EnglishPublicHome,
 });
 
 function EnglishPublicHome() {
+  const pathname = useLocation({ select: (location) => location.pathname });
+  if (pathname !== "/en") return <Outlet />;
+
   return (
     <>
       <BookingAccessibilityBridge />

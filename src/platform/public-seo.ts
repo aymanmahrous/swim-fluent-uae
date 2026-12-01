@@ -310,6 +310,144 @@ export function publicContactHead(lang: PublicLanguage) {
   };
 }
 
+const winterCopy = {
+  ar: {
+    title: "سباحة الشتاء في مسبح مغطى دافئ — المشرف | Relax Fix UAE",
+    description:
+      "تدريب سباحة الشتاء في مسبح نصف أولمبي مغطى ودافئ داخل ICS Al Mushrif في أبوظبي للأطفال والبالغين وأصحاب الهمم، مع تقييم سريع من 3 أسئلة وحجز عبر واتساب.",
+    url: `${SITE_URL}/winter-swimming-al-mushrif`,
+    locale: "ar_AE",
+    alternateLocale: "en_AE",
+    language: "ar-AE",
+    breadcrumb: "سباحة الشتاء — المشرف",
+    imageAlt: "سباحة الشتاء في مسبح داخلي دافئ في المشرف، أبوظبي",
+    serviceName: "تدريب سباحة الشتاء في مسبح داخلي دافئ — المشرف",
+    serviceDescription:
+      "تدريب سباحة وثقة مائية للأطفال والبالغين، مع تدريب مائي ورياضي فردي آمن ومنظّم لأصحاب الهمم.",
+  },
+  en: {
+    title: "Winter Swimming in a Warm Indoor Pool — Al Mushrif | Relax Fix UAE",
+    description:
+      "Winter swimming coaching in a warm, covered semi-Olympic pool at ICS Al Mushrif, Abu Dhabi, for children, adults and People of Determination, with a 3-question quick assessment and WhatsApp booking.",
+    url: `${SITE_URL}/en/winter-swimming-al-mushrif`,
+    locale: "en_AE",
+    alternateLocale: "ar_AE",
+    language: "en-AE",
+    breadcrumb: "Winter Swimming — Al Mushrif",
+    imageAlt: "Winter swimming in a warm indoor pool in Al Mushrif, Abu Dhabi",
+    serviceName: "Winter Swimming Coaching in a Warm Indoor Pool — Al Mushrif",
+    serviceDescription:
+      "Swimming and water-confidence coaching for children and adults, with safe, structured one-to-one aquatic and sports training for People of Determination.",
+  },
+} as const;
+
+function winterStructuredData(lang: PublicLanguage) {
+  const copy = winterCopy[lang];
+  const homeUrl = lang === "en" ? `${SITE_URL}/en` : `${SITE_URL}/`;
+
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Service",
+        "@id": `${copy.url}#service`,
+        name: copy.serviceName,
+        description: copy.serviceDescription,
+        serviceType: "Winter swimming coaching",
+        provider: { "@id": ORGANIZATION_ID },
+        areaServed: {
+          "@type": "Place",
+          name: "ICS Al Mushrif",
+          address: {
+            "@type": "PostalAddress",
+            addressLocality: "Abu Dhabi",
+            addressRegion: "Abu Dhabi",
+            addressCountry: "AE",
+          },
+        },
+        availableChannel: {
+          "@type": "ServiceChannel",
+          serviceUrl: copy.url,
+          servicePhone: {
+            "@type": "ContactPoint",
+            telephone: BOOKING_WHATSAPP_E164,
+            contactType: "reservations",
+          },
+          availableLanguage: ["Arabic", "English"],
+        },
+        openingHoursSpecification,
+        availableLanguage: ["Arabic", "English"],
+        url: copy.url,
+        inLanguage: copy.language,
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": `${copy.url}#breadcrumb`,
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Relax Fix UAE", item: homeUrl },
+          { "@type": "ListItem", position: 2, name: copy.breadcrumb, item: copy.url },
+        ],
+      },
+      {
+        "@type": "WebPage",
+        "@id": `${copy.url}#webpage`,
+        url: copy.url,
+        name: copy.title,
+        description: copy.description,
+        about: { "@id": `${copy.url}#service` },
+        breadcrumb: { "@id": `${copy.url}#breadcrumb` },
+        isPartOf: { "@id": WEBSITE_ID },
+        inLanguage: copy.language,
+        primaryImageOfPage: {
+          "@type": "ImageObject",
+          url: SOCIAL_IMAGE_URL,
+          caption: copy.imageAlt,
+        },
+      },
+    ],
+  };
+}
+
+export function publicWinterSwimmingHead(lang: PublicLanguage) {
+  const copy = winterCopy[lang];
+  const jsonLd = JSON.stringify(winterStructuredData(lang)).replace(/</g, "\\u003c");
+
+  return {
+    meta: [
+      { title: copy.title },
+      { name: "description", content: copy.description },
+      {
+        name: "robots",
+        content: "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
+      },
+      { name: "geo.region", content: "AE-AZ" },
+      { name: "geo.placename", content: "Abu Dhabi" },
+      { property: "og:title", content: copy.title },
+      { property: "og:description", content: copy.description },
+      { property: "og:type", content: "website" },
+      { property: "og:url", content: copy.url },
+      { property: "og:site_name", content: "Relax Fix UAE" },
+      { property: "og:locale", content: copy.locale },
+      { property: "og:locale:alternate", content: copy.alternateLocale },
+      { property: "og:image", content: SOCIAL_IMAGE_URL },
+      { property: "og:image:alt", content: copy.imageAlt },
+      { property: "og:image:type", content: "image/jpeg" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: copy.title },
+      { name: "twitter:description", content: copy.description },
+      { name: "twitter:image", content: SOCIAL_IMAGE_URL },
+      { name: "twitter:image:alt", content: copy.imageAlt },
+    ],
+    links: [
+      { rel: "canonical", href: copy.url },
+      { rel: "alternate", hrefLang: "ar-AE", href: winterCopy.ar.url },
+      { rel: "alternate", hrefLang: "en-AE", href: winterCopy.en.url },
+      { rel: "alternate", hrefLang: "x-default", href: winterCopy.ar.url },
+    ],
+    scripts: [{ type: "application/ld+json", children: jsonLd }],
+  };
+}
+
 export function publicHomeHead(lang: PublicLanguage) {
   const copy = pageCopy[lang];
   const jsonLd = JSON.stringify(structuredData(lang)).replace(/</g, "\\u003c");

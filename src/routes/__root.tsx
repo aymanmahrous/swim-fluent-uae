@@ -42,6 +42,8 @@ function localizedLanguageSwitchTarget(pathname: string): string | null {
   if (pathname === "/en/privacy") return "/privacy";
   if (pathname === "/contact") return "/en/contact";
   if (pathname === "/en/contact") return "/contact";
+  if (pathname === "/winter-swimming-al-mushrif") return "/en/winter-swimming-al-mushrif";
+  if (pathname === "/en/winter-swimming-al-mushrif") return "/winter-swimming-al-mushrif";
   return null;
 }
 
@@ -144,6 +146,8 @@ function Nav() {
   const settings = settingsQuery.data ?? fallbackBusinessSettings;
   const isPublicHome = pathname === "/" || pathname === "/en";
   const publicHome = localizedPublicHome(lang);
+  const winterHref =
+    lang === "ar" ? "/winter-swimming-al-mushrif" : "/en/winter-swimming-al-mushrif";
   const languageSwitchTarget = localizedLanguageSwitchTarget(pathname);
   const languageSwitchHref = languageSwitchTarget
     ? `${languageSwitchTarget}${location.searchStr}${location.hash}`
@@ -165,6 +169,12 @@ function Nav() {
         </Link>
 
         <nav className="flex shrink-0 items-center gap-1 sm:gap-2">
+          <a
+            href={winterHref}
+            className="hidden rounded-xl px-3 py-2 text-sm font-bold transition hover:bg-muted lg:inline-flex"
+          >
+            {tr("winterNav")}
+          </a>
           <a
             href={isPublicHome ? "#programs" : `${publicHome}#programs`}
             className="hidden rounded-xl px-3 py-2 text-sm font-bold transition hover:bg-muted md:inline-flex"

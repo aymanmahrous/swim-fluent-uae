@@ -202,6 +202,18 @@ requireText(seo, '"@type": "ContactPage"', "contact page structured data");
 requireText(seo, "أكاديمية سباحة في أبوظبي", "Arabic contact title");
 requireText(seo, "Swimming Academy Abu Dhabi", "English contact title");
 
+requireText(seo, "publicWinterSwimmingHead(lang: PublicLanguage)", "winter swimming SEO head");
+requireText(seo, "Winter Swimming in a Warm Indoor Pool — Al Mushrif", "winter swimming English title");
+requireText(seo, "سباحة الشتاء في مسبح مغطى دافئ — المشرف", "winter swimming Arabic title");
+
+const winterRoute = await text("src/routes/winter-swimming-al-mushrif.tsx");
+requireText(winterRoute, 'publicWinterSwimmingHead("ar")', "Arabic winter swimming route head");
+requireText(winterRoute, '<WinterSwimmingPage language="ar" />', "Arabic winter swimming route component");
+
+const englishWinterRoute = await text("src/routes/en/winter-swimming-al-mushrif.tsx");
+requireText(englishWinterRoute, 'publicWinterSwimmingHead("en")', "English winter swimming route head");
+requireText(englishWinterRoute, '<WinterSwimmingPage language="en" />', "English winter swimming route component");
+
 const contactRoute = await text("src/routes/contact.tsx");
 requireText(contactRoute, 'publicContactHead("ar")', "Arabic contact route head");
 requireText(contactRoute, '<PublicContactPage language="ar" />', "Arabic contact route component");
@@ -273,6 +285,8 @@ const sitemap = await text("public/sitemap.xml");
 for (const needle of [
   "https://www.relaxfixuae.com/</loc>",
   "https://www.relaxfixuae.com/en</loc>",
+  "https://www.relaxfixuae.com/winter-swimming-al-mushrif</loc>",
+  "https://www.relaxfixuae.com/en/winter-swimming-al-mushrif</loc>",
   "https://www.relaxfixuae.com/locations/ics-mushrif</loc>",
   'hreflang="ar-AE"',
   'hreflang="en-AE"',
@@ -284,6 +298,7 @@ for (const needle of ["/os", "/staff", "/admin", "/api/", "/locations/najda-stre
   forbidText(sitemap, needle, "public sitemap");
 }
 const sitemapRoute = await text("src/routes/sitemap[.]xml.ts");
+requireText(sitemapRoute, "https://www.relaxfixuae.com/winter-swimming-al-mushrif</loc>", "server winter sitemap");
 requireText(sitemapRoute, "https://www.relaxfixuae.com/locations/ics-mushrif</loc>", "server sitemap");
 for (const needle of ["/locations/najda-street", "/locations/ics-al-falah", "/locations/ics-khalifa"]) {
   forbidText(sitemapRoute, needle, "server sitemap");
