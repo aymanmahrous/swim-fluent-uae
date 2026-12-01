@@ -44,23 +44,35 @@ export function generateSlotsForDubaiDate(dateString: string, duration = 45): st
   return slotsForDay(weekday, duration);
 }
 
-export function buildWhatsAppMessage(booking: Booking): string {
-  const fear = booking.fearOfWater ? "FEAR OF WATER" : "No fear";
+export function buildWhatsAppMessage(booking: Booking, language: "ar" | "en" = "en"): string {
   const location =
-    booking.location === "Other" ? `Other: ${booking.otherLocation}` : booking.location;
+    booking.location === "Other" ? `${booking.otherLocation}` : booking.location;
 
-  return encodeURIComponent(
-    `New Booking - Relax Fix UAE\n\n` +
-      `Status: ${fear}\n` +
-      `Name: ${booking.name}\n` +
-      `Phone: ${booking.phone}\n` +
-      `Gender: ${booking.gender}\n` +
-      `Category: ${booking.category}\n` +
-      `Location: ${location}\n` +
-      `Swam before: ${booking.swamBefore ? "Yes" : "No"}\n` +
-      `Training: ${booking.trainingType}\n` +
-      `Date: ${booking.requestedDate}\n` +
-      `Slot: ${booking.slot}\n`,
-  );
+  const message =
+    language === "ar"
+      ? `طلب تقييم جديد - Relax Fix UAE\n\n` +
+        `الخوف من الماء: ${booking.fearOfWater ? "نعم" : "لا"}\n` +
+        `الاسم: ${booking.name}\n` +
+        `الهاتف: ${booking.phone}\n` +
+        `الجنس: ${booking.gender}\n` +
+        `الفئة: ${booking.category}\n` +
+        `الموقع: ${location}\n` +
+        `سبح من قبل: ${booking.swamBefore ? "نعم" : "لا"}\n` +
+        `نوع التدريب: ${booking.trainingType}\n` +
+        `التاريخ المطلوب: ${booking.requestedDate}\n` +
+        `الوقت المبدئي: ${booking.slot}\n`
+      : `New Assessment Request - Relax Fix UAE\n\n` +
+        `Fear of water: ${booking.fearOfWater ? "Yes" : "No"}\n` +
+        `Name: ${booking.name}\n` +
+        `Phone: ${booking.phone}\n` +
+        `Gender: ${booking.gender}\n` +
+        `Category: ${booking.category}\n` +
+        `Location: ${location}\n` +
+        `Swam before: ${booking.swamBefore ? "Yes" : "No"}\n` +
+        `Training: ${booking.trainingType}\n` +
+        `Requested date: ${booking.requestedDate}\n` +
+        `Preliminary time: ${booking.slot}\n`;
+
+  return encodeURIComponent(message);
 }
-import { generalHoursForWeekday } from "../platform/public-business-config";
+import { generalHoursForWeekday } from "../platform/public-business-config.ts";

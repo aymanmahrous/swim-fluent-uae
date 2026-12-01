@@ -44,7 +44,10 @@ if (cronText.includes("*/5 * * * *") || cronText.includes("* * * * *")) {
 const expectedRedirects = new Map([
   ["/pricing", "/#programs"],
   ["/en/pricing", "/en#programs"],
-  ["/najda-street", "/locations/najda-street"],
+  ["/najda-street", "/locations/ics-mushrif"],
+  ["/locations/najda-street", "/locations/ics-mushrif"],
+  ["/locations/ics-al-falah", "/locations/ics-mushrif"],
+  ["/locations/ics-khalifa", "/locations/ics-mushrif"],
   ["/m", "/"],
 ]);
 

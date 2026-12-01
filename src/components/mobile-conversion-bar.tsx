@@ -7,8 +7,8 @@ export function MobileConversionBar() {
   const { lang } = useLang();
   const isArabic = lang === "ar";
   const message = isArabic
-    ? "مرحبًا، أريد معرفة أنسب تدريب وطلب تقييم أولي."
-    : "Hello, I would like to find the most suitable coaching option and request an initial assessment.";
+    ? "مرحبًا، أريد حجز تقييم أولي مجاني ومراجعة البرنامج المناسب."
+    : "Hello, I would like to book a free initial assessment and review the suitable program.";
 
   return (
     <>
@@ -16,21 +16,21 @@ export function MobileConversionBar() {
       <div className="fixed inset-x-0 bottom-0 z-50 border-t border-border/80 bg-background/95 p-3 pb-[calc(.75rem+env(safe-area-inset-bottom))] shadow-[0_-10px_30px_rgba(15,23,42,.14)] backdrop-blur-xl md:hidden">
         <div className="mx-auto grid max-w-lg grid-cols-2 gap-2">
           <a
-            href="#book"
-            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-deep px-3 py-3 text-center text-sm font-black text-white"
-          >
-            <CalendarCheck2 className="h-5 w-5" aria-hidden="true" />
-            {isArabic ? "اطلب تقييمًا" : "Request assessment"}
-          </a>
-          <a
             href={operationalWhatsAppUrl(message)}
             target="_blank"
             rel="noreferrer"
             onClick={() => emitPublicCtaClick("floating_whatsapp", lang)}
-            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-emerald-700 px-3 py-3 text-center text-sm font-black text-white transition hover:bg-emerald-800"
+            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-emerald-700 px-3 py-3 text-center text-xs font-black text-white transition hover:bg-emerald-800 sm:text-sm"
           >
-            <MessageCircle className="h-5 w-5" aria-hidden="true" />
-            {isArabic ? "واتساب" : "WhatsApp"}
+            <MessageCircle className="h-5 w-5 shrink-0" aria-hidden="true" />
+            {isArabic ? "تقييم مجاني عبر واتساب" : "Free assessment via WhatsApp"}
+          </a>
+          <a
+            href="#book"
+            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-deep px-3 py-3 text-center text-xs font-black text-white sm:text-sm"
+          >
+            <CalendarCheck2 className="h-5 w-5 shrink-0" aria-hidden="true" />
+            {isArabic ? "نموذج الطلب" : "Request form"}
           </a>
         </div>
       </div>

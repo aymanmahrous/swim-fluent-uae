@@ -1,9 +1,10 @@
 import {
+  BOOKING_WHATSAPP_DISPLAY,
   GENERAL_AVAILABILITY,
+  MANAGEMENT_WHATSAPP_DISPLAY,
   OPERATIONAL_EMAIL,
   PUBLIC_PRICING,
   TRAINING_LOCATIONS,
-  WHATSAPP_DISPLAY,
 } from "./public-business-config.ts";
 import type { ChatbotIntent, ChatbotLanguage } from "./chatbot-engine.ts";
 
@@ -29,8 +30,8 @@ export const CHATBOT_KNOWLEDGE: readonly ChatbotKnowledgeEntry[] = [
       en: ["What services do you offer?", "Which services are available?", "What swimming services do you provide?", "Do you help people learn swimming?", "Do you offer swimming technique coaching?", "I want to build confidence in the water", "What swimming programmes are available?", "Do you provide performance coaching?"],
     },
     answer: {
-      ar: "تشمل الخدمات تعلّم السباحة، وبناء الثقة في الماء، وتحسين التقنية والأداء. يبدأ اختيار المسار المناسب بطلب تقييم أولي.",
-      en: "Services include learn-to-swim coaching, water confidence, and technique and performance development. Choosing the right path starts with an initial assessment request.",
+      ar: "تشمل الخدمات تعلّم السباحة، وبناء الثقة في الماء، وتحسين التقنية والأداء. للأطفال من أصحاب الهمم: تدريب مائي ورياضي فردي آمن ومنظّم. يبدأ اختيار المسار المناسب بطلب تقييم أولي.",
+      en: "Services include learn-to-swim coaching, water confidence, and technique and performance development. For People of Determination: safe, structured one-to-one aquatic and sports training. Choosing the right path starts with an initial assessment request.",
     },
     ctas: ["booking"],
   },
@@ -42,10 +43,10 @@ export const CHATBOT_KNOWLEDGE: readonly ChatbotKnowledgeEntry[] = [
       en: ["What are your prices?", "How much do lessons cost in AED?", "What is the coaching cost?", "What is the lesson price?", "What is the session cost in dirhams?", "Is there a sibling price?", "What is the group price per child?", "I want to know the prices in AED"],
     },
     answer: {
-      ar: `المجموعة الصغيرة بحد أقصى ${PUBLIC_PRICING.groupMaxSize} أطفال. السعر ${PUBLIC_PRICING.groupChildPriceAED} درهمًا للطفل، وسعر الإخوة ${PUBLIC_PRICING.siblingChildPriceAED} درهم لكل طفل. جلسة تدريب مائي خاصة لمدة 30 دقيقة بسعر ${PUBLIC_PRICING.privateAquatic30MinutesAED} درهمًا، وجلسة 60 دقيقة بسعر ${PUBLIC_PRICING.privateAquatic60MinutesAED} درهمًا. الجلسة فردية ومخصصة للتأهيل الحركي، تحسين اللياقة أو خسارة الوزن حسب الهدف.`,
-      en: `Small groups are limited to ${PUBLIC_PRICING.groupMaxSize} children. The price is AED ${PUBLIC_PRICING.groupChildPriceAED} per child and AED ${PUBLIC_PRICING.siblingChildPriceAED} per sibling child. A private aquatic training session is AED ${PUBLIC_PRICING.privateAquatic30MinutesAED} for 30 minutes or AED ${PUBLIC_PRICING.privateAquatic60MinutesAED} for 60 minutes. It is a private, individual session tailored to mobility support, fitness improvement, or weight-loss goals.`,
+      ar: `لا نعرض أسعارًا ثابتة على الموقع. المجموعة الصغيرة بحد أقصى ${PUBLIC_PRICING.groupMaxSize} أطفال، ونراجع احتياج المتدرب ونطابق البرنامج المناسب ثم نوضح التفاصيل عبر واتساب الحجز. احجز تقييمك الأولي المجاني عبر واتساب على ${BOOKING_WHATSAPP_DISPLAY}.`,
+      en: `We do not publish static prices on the website. Small groups are limited to ${PUBLIC_PRICING.groupMaxSize} children; we review the learner’s needs, match the suitable program, and share the details on booking WhatsApp. Book your free initial assessment via WhatsApp at ${BOOKING_WHATSAPP_DISPLAY}.`,
     },
-    ctas: ["pricing", "booking"],
+    ctas: ["whatsapp", "booking"],
   },
   {
     intent: "booking",
@@ -64,8 +65,8 @@ export const CHATBOT_KNOWLEDGE: readonly ChatbotKnowledgeEntry[] = [
     intent: "locations",
     quickReply: { ar: "مواقع التدريب", en: "Training locations" },
     questions: {
-      ar: ["أين مواقع التدريب؟", "أين موقع المشرف على الخريطة؟", "ما أقرب موقع تدريب؟", "أريد رابط خريطة الموقع", "هل لديكم موقع في النجدة؟", "أين موقع خليفة؟", "ما المواقع المتاحة؟", "كيف أختار موقع التدريب؟"],
-      en: ["Where are the training locations?", "Where is the Najda location?", "Which location is nearest?", "I need the location map link", "Do you have a location in Najda?", "Where is the Khalifa location?", "What locations are available?", "How do I choose a training location?"],
+      ar: ["أين مواقع التدريب؟", "أين موقع المشرف على الخريطة؟", "ما أقرب موقع تدريب؟", "أريد رابط خريطة الموقع", "هل الموقع في المشرف؟", "أين موقع المشرف؟", "ما المواقع المتاحة؟", "كيف أختار موقع التدريب؟"],
+      en: ["Where are the training locations?", "Where is the Al Mushrif location?", "Which location is nearest?", "I need the location map link", "Is the location in Al Mushrif?", "Where is the training location?", "What locations are available?", "How do I choose a training location?"],
     },
     answer: {
       ar: `مواقع التدريب الحالية: ${locationNamesAr}. افتح قسم مواقع التدريب لاختيار الموقع ورابط Google Maps. يراجع الفريق توفر الموقع قبل تأكيد الموعد.`,
@@ -133,8 +134,8 @@ export const CHATBOT_KNOWLEDGE: readonly ChatbotKnowledgeEntry[] = [
       en: ["How can I contact the team?", "I need to speak to a person on WhatsApp", "What is your WhatsApp number?", "I want to speak to a person", "Can I call the team?", "Please give me the contact details", "I need a phone or WhatsApp number", "How do I speak to a staff member?"],
     },
     answer: {
-      ar: `يمكنك التواصل عبر واتساب على ${WHATSAPP_DISPLAY} أو مراجعة قسم التواصل. البريد التشغيلي هو ${OPERATIONAL_EMAIL}. لن يرسل المساعد رسالة تلقائيًا نيابةً عنك.`,
-      en: `You can contact the team on WhatsApp at ${WHATSAPP_DISPLAY} or visit the Contact section. The operational email is ${OPERATIONAL_EMAIL}. The assistant will not send a message automatically on your behalf.`,
+      ar: `يمكنك التواصل عبر واتساب الحجز على ${BOOKING_WHATSAPP_DISPLAY} أو مراجعة قسم التواصل. للاستفسارات الإدارية: ${MANAGEMENT_WHATSAPP_DISPLAY}. البريد الرسمي هو ${OPERATIONAL_EMAIL}. لن يرسل المساعد رسالة تلقائيًا نيابةً عنك.`,
+      en: `You can contact the team on booking WhatsApp at ${BOOKING_WHATSAPP_DISPLAY} or visit the Contact section. For management enquiries: ${MANAGEMENT_WHATSAPP_DISPLAY}. The official email is ${OPERATIONAL_EMAIL}. The assistant will not send a message automatically on your behalf.`,
     },
     ctas: ["whatsapp", "contact"],
   },

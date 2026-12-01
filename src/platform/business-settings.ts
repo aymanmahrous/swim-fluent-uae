@@ -1,10 +1,10 @@
 import { useQuery } from "@tanstack/react-query";
 import { z } from "zod";
 import {
+  BOOKING_WHATSAPP_NUMBER,
+  MANAGEMENT_WHATSAPP_DISPLAY,
   OPERATIONAL_EMAIL,
   TRAINING_LOCATIONS,
-  WHATSAPP_DISPLAY,
-  WHATSAPP_NUMBER,
 } from "./public-business-config";
 
 const BusinessSettingsRowSchema = z.object({
@@ -49,16 +49,16 @@ export interface BusinessSettings {
 }
 
 const approvedOpeningOffer = {
-  ar: "طلب تقييم أولي",
-  en: "Request an initial assessment",
+  ar: "احجز تقييمك الأولي المجاني عبر واتساب",
+  en: "Book your free initial assessment via WhatsApp",
 } as const;
 
-const unapprovedFreeClaimPattern =
-  /(?:مجاني|مجاناً|مجانًا|بدون\s+مقابل|\bfree\b(?:\s+(?:assessment|consultation|session|first assessment))?|\bcomplimentary\b(?:\s+(?:assessment|consultation|session|first assessment))?|\bno(?:-|\s+)cost\b)/iu;
+// Static prices must stay off public pages; free assessment wording is approved.
+const staticPricePattern = /(?:\d|\bAED\b|درهم)/iu;
 
 export function sanitizePublicOpeningOffer(value: string | null, language: "ar" | "en"): string {
   const trimmed = value?.trim();
-  if (!trimmed || unapprovedFreeClaimPattern.test(trimmed)) {
+  if (!trimmed || staticPricePattern.test(trimmed)) {
     return approvedOpeningOffer[language];
   }
   return trimmed;
@@ -67,8 +67,8 @@ export function sanitizePublicOpeningOffer(value: string | null, language: "ar" 
 export const fallbackBusinessSettings: BusinessSettings = {
   businessName: "Relax Fix UAE",
   coachName: "Coach Ayman",
-  whatsappNumber: WHATSAPP_NUMBER,
-  publicPhone: WHATSAPP_DISPLAY,
+  whatsappNumber: BOOKING_WHATSAPP_NUMBER,
+  publicPhone: MANAGEMENT_WHATSAPP_DISPLAY,
   publicEmail: OPERATIONAL_EMAIL,
   bookingPrice: 0,
   currency: "AED",
@@ -103,14 +103,15 @@ export async function fetchBusinessSettings(): Promise<BusinessSettings> {
   return {
     businessName: row.business_name,
     coachName: row.coach_name,
-    whatsappNumber: row.whatsapp_number,
-    publicPhone: row.public_phone,
-    publicEmail: row.public_email,
+    // Public contact details are owner-approved and must not drift with database rows.
+    whatsappNumber: BOOKING_WHATSAPP_NUMBER,
+    publicPhone: MANAGEMENT_WHATSAPP_DISPLAY,
+    publicEmail: OPERATIONAL_EMAIL,
     bookingPrice: row.booking_price,
     currency: row.currency,
     sessionDurationMinutes: row.session_duration_minutes,
     timezone: row.timezone,
-    locations: row.locations,
+    locations: TRAINING_LOCATIONS.map((location) => location.displayName),
     bookingEnabled: row.booking_enabled,
     openingOfferTextAr: sanitizePublicOpeningOffer(row.opening_offer_text_ar, "ar"),
     openingOfferTextEn: sanitizePublicOpeningOffer(row.opening_offer_text_en, "en"),
@@ -130,8 +131,7 @@ export function useBusinessSettings() {
   });
 }
 
-export function businessWhatsAppUrl(settings: BusinessSettings, encodedMessage?: string): string {
-  if (!settings.whatsappNumber) return "#";
-  const base = `https://wa.me/${settings.whatsappNumber}`;
+export function businessWhatsAppUrl(_settings: BusinessSettings, encodedMessage?: string): string {
+  const base = `https://wa.me/${BOOKING_WHATSAPP_NUMBER}`;
   return encodedMessage ? `${base}?text=${encodedMessage}` : base;
 }

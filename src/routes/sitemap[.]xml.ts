@@ -46,21 +46,6 @@ const SITEMAP_XML = `<?xml version="1.0" encoding="UTF-8"?>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.relaxfixuae.com/locations/najda-street</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.relaxfixuae.com/locations/ics-al-falah</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.relaxfixuae.com/locations/ics-khalifa</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://www.relaxfixuae.com/locations/ics-mushrif</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>

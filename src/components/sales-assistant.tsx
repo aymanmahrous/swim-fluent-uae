@@ -91,7 +91,7 @@ export function SalesAssistant() {
         safety:
           "هذا المساعد لا يقدم تشخيصًا أو علاجًا ولا يتعامل مع الطوارئ. لا ترسل معلومات صحية أو بيانات شخصية حساسة.",
         ctas: {
-          pricing: "عرض الأسعار",
+          pricing: "مطابقة البرنامج",
           booking: "طلب تقييم أولي",
           locations: "عرض مواقع التدريب",
           contact: "فتح قسم التواصل",
@@ -131,7 +131,7 @@ export function SalesAssistant() {
         safety:
           "This assistant does not diagnose, treat, or handle emergencies. Do not send health information or sensitive personal data.",
         ctas: {
-          pricing: "View pricing",
+          pricing: "Match my program",
           booking: "Request an assessment",
           locations: "View training locations",
           contact: "Open contact section",
@@ -311,14 +311,15 @@ export function SalesAssistant() {
         aria-label={copy.open}
         aria-haspopup="dialog"
         aria-expanded={open}
-        className="fixed bottom-24 end-4 z-40 hidden h-14 w-14 place-items-center rounded-full bg-deep text-white shadow-elegant transition hover:-translate-y-1 md:bottom-6 md:grid"
+        className="fixed bottom-24 end-3 z-[80] inline-flex h-14 items-center gap-2 rounded-full bg-deep px-4 text-white shadow-elegant transition hover:-translate-y-1 md:bottom-6"
       >
-        <MessageCircle className="h-6 w-6" />
+        <MessageCircle className="h-5 w-5 shrink-0" />
+        <span className="text-xs font-black">{isArabic ? "مساعد البرنامج" : "Program assistant"}</span>
       </button>
 
       {open && (
         <div
-          className="fixed inset-0 z-50 flex items-end justify-center bg-black/45 p-3 sm:items-center"
+          className="fixed inset-0 z-[90] flex items-end justify-center bg-black/45 p-3 sm:items-center"
           dir={dir}
           onMouseDown={(event) => {
             if (event.target === event.currentTarget) closeAssistant("backdrop");

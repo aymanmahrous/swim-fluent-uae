@@ -1,10 +1,12 @@
 import heroAvif from "../assets/hero-pool.avif";
 import heroImg from "../assets/hero-pool.jpg";
+import { t } from "../lib/i18n";
 import {
+  BOOKING_WHATSAPP_E164,
   GENERAL_AVAILABILITY,
+  MANAGEMENT_WHATSAPP_E164,
   OPERATIONAL_EMAIL,
   TRAINING_LOCATIONS,
-  WHATSAPP_DISPLAY,
 } from "./public-business-config";
 
 export const SITE_URL = "https://www.relaxfixuae.com";
@@ -19,9 +21,9 @@ const COACH_IMAGE_URL = `${SITE_URL}/coach-ayman.webp`;
 
 const pageCopy = {
   ar: {
-    title: "مدرب سباحة أبوظبي | كوتش أيمن | دروس سباحة خاصة للأطفال - النجدة وخليفة",
+    title: "مدرب سباحة أبوظبي | كوتش أيمن | دروس سباحة خاصة للأطفال - المشرف",
     description:
-      "تعليم السباحة والثقة المائية للأطفال في أبوظبي مع كوتش أيمن، ضمن مجموعات صغيرة بحد أقصى 4 أطفال وفي مواقع تدريب موثقة داخل أبوظبي.",
+      "تعليم السباحة والثقة المائية للأطفال في أبوظبي مع كوتش أيمن، ضمن مجموعات صغيرة بحد أقصى 4 أطفال في موقع تدريب ICS Al Mushrif داخل أبوظبي.",
     imageAlt: "تعليم السباحة للأطفال في أبوظبي مع كوتش أيمن",
     url: `${SITE_URL}/`,
     locale: "ar_AE",
@@ -32,7 +34,7 @@ const pageCopy = {
   en: {
     title: "Private Swimming Coach Abu Dhabi | Coach Ayman | Kids Swimming Lessons",
     description:
-      "Kids swimming lessons and water-confidence coaching in Abu Dhabi with Coach Ayman, in small groups of up to four across verified Abu Dhabi training locations.",
+      "Kids swimming lessons and water-confidence coaching in Abu Dhabi with Coach Ayman, in small groups of up to four at the verified ICS Al Mushrif training location.",
     imageAlt: "Kids swimming lessons in Abu Dhabi with Coach Ayman",
     url: `${SITE_URL}/en`,
     locale: "en_AE",
@@ -83,6 +85,35 @@ function locationEntity(location: (typeof TRAINING_LOCATIONS)[number]) {
   };
 }
 
+const FAQ_KEYS = [
+  ["faqQ1", "faqA1"],
+  ["faqQ2", "faqA2"],
+  ["faqQ3", "faqA3"],
+  ["faqQ4", "faqA4"],
+  ["faqQ5", "faqA5"],
+  ["faqQ6", "faqA6"],
+  ["faqQ7", "faqA7"],
+] as const;
+
+function faqStructuredData(lang: PublicLanguage) {
+  const copy = pageCopy[lang];
+  return {
+    "@type": "FAQPage",
+    "@id": `${copy.url}#faq`,
+    url: `${copy.url}#faq`,
+    inLanguage: copy.language,
+    isPartOf: { "@id": WEBSITE_ID },
+    mainEntity: FAQ_KEYS.map(([questionKey, answerKey]) => ({
+      "@type": "Question",
+      name: t[questionKey][lang],
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: t[answerKey][lang],
+      },
+    })),
+  };
+}
+
 function structuredData(lang: PublicLanguage) {
   const copy = pageCopy[lang];
   const publicLocations = TRAINING_LOCATIONS.filter((location) => location.localSeoEnabled);
@@ -99,7 +130,7 @@ function structuredData(lang: PublicLanguage) {
         image: SOCIAL_IMAGE_URL,
         sameAs: [INSTAGRAM_URL],
         email: OPERATIONAL_EMAIL,
-        telephone: WHATSAPP_DISPLAY,
+        telephone: MANAGEMENT_WHATSAPP_E164,
         areaServed: {
           "@type": "City",
           name: "Abu Dhabi",
@@ -113,7 +144,7 @@ function structuredData(lang: PublicLanguage) {
         contactPoint: {
           "@type": "ContactPoint",
           contactType: "customer service",
-          telephone: WHATSAPP_DISPLAY,
+          telephone: MANAGEMENT_WHATSAPP_E164,
           email: OPERATIONAL_EMAIL,
           availableLanguage: ["Arabic", "English"],
           areaServed: "AE-AZ",
@@ -145,8 +176,8 @@ function structuredData(lang: PublicLanguage) {
           serviceUrl: copy.url,
           servicePhone: {
             "@type": "ContactPoint",
-            telephone: WHATSAPP_DISPLAY,
-            contactType: "booking",
+            telephone: BOOKING_WHATSAPP_E164,
+            contactType: "reservations",
           },
           availableLanguage: ["Arabic", "English"],
         },
@@ -161,6 +192,7 @@ function structuredData(lang: PublicLanguage) {
         publisher: { "@id": ORGANIZATION_ID },
         inLanguage: ["ar-AE", "en-AE"],
       },
+      faqStructuredData(lang),
       {
         "@type": "WebPage",
         "@id": `${copy.url}#webpage`,
@@ -169,6 +201,7 @@ function structuredData(lang: PublicLanguage) {
         description: copy.description,
         isPartOf: { "@id": WEBSITE_ID },
         about: { "@id": SERVICE_ID },
+        mainEntity: { "@id": `${copy.url}#faq` },
         inLanguage: copy.language,
         primaryImageOfPage: {
           "@type": "ImageObject",
@@ -184,7 +217,7 @@ const contactCopy = {
   ar: {
     title: "تواصل معنا | Relax Fix UAE — أكاديمية سباحة في أبوظبي",
     description:
-      "تواصل مع Relax Fix UAE / كوتش أيمن لطلب تقييم سباحة أو حجز دروس للأطفال في أبوظبي. واتساب وبريد تشغيلي فقط — خدمة تدريب سباحة في أبوظبي.",
+      "تواصل مع Relax Fix UAE / كوتش أيمن لطلب تقييم سباحة أو حجز دروس للأطفال في أبوظبي. واتساب الحجز والبريد الرسمي فقط — خدمة تدريب سباحة في أبوظبي.",
     url: `${SITE_URL}/contact`,
     locale: "ar_AE",
     alternateLocale: "en_AE",
@@ -196,7 +229,7 @@ const contactCopy = {
   en: {
     title: "Contact | Relax Fix UAE — Swimming Academy Abu Dhabi",
     description:
-      "Contact Relax Fix UAE / Coach Ayman to request a swimming assessment or kids swimming lessons in Abu Dhabi. WhatsApp and operational email only — Abu Dhabi service, not a design studio.",
+      "Contact Relax Fix UAE / Coach Ayman to request a swimming assessment or kids swimming lessons in Abu Dhabi. Booking WhatsApp and the official email only — Abu Dhabi service, not a design studio.",
     url: `${SITE_URL}/en/contact`,
     locale: "en_AE",
     alternateLocale: "ar_AE",
