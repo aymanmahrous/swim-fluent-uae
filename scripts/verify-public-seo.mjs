@@ -214,6 +214,22 @@ const englishWinterRoute = await text("src/routes/en/winter-swimming-al-mushrif.
 requireText(englishWinterRoute, 'publicWinterSwimmingHead("en")', "English winter swimming route head");
 requireText(englishWinterRoute, '<WinterSwimmingPage language="en" />', "English winter swimming route component");
 
+requireText(seo, "publicProgramHead(", "program campaign SEO head");
+requireText(seo, "campaignId: ProgramCampaignId", "program campaign SEO id");
+requireText(seo, "PROGRAM_CAMPAIGNS[campaignId]", "program campaign SEO lookup");
+const programCampaigns = await text("src/platform/program-campaigns.ts");
+for (const needle of ["Kids Swimming in Al Mushrif | Kids Swimming Coaching Abu Dhabi", "سباحة الأطفال في المشرف | تدريب سباحة للأطفال في أبوظبي", "Adults Swimming & Fear of Water in Abu Dhabi", "سباحة البالغين والخوف من الماء في أبوظبي", "People of Determination Aquatic Training in Abu Dhabi", "تدريب مائي ورياضي لأصحاب الهمم في أبوظبي"]) {
+  requireText(programCampaigns, needle, "program campaign SEO title");
+}
+for (const [campaignId, path] of [["kids-swimming-al-mushrif", "kids-swimming-al-mushrif"], ["adults-swimming-abu-dhabi", "adults-swimming-abu-dhabi"], ["people-of-determination-swimming", "people-of-determination-swimming"]]) {
+  const arabicCampaignRoute = await text(`src/routes/${path}.tsx`);
+  requireText(arabicCampaignRoute, `publicProgramHead("${campaignId}", "ar")`, `Arabic ${campaignId} route head`);
+  requireText(arabicCampaignRoute, `<ProgramLandingPage campaignId="${campaignId}" language="ar" />`, `Arabic ${campaignId} route component`);
+  const englishCampaignRoute = await text(`src/routes/en/${path}.tsx`);
+  requireText(englishCampaignRoute, `publicProgramHead("${campaignId}", "en")`, `English ${campaignId} route head`);
+  requireText(englishCampaignRoute, `<ProgramLandingPage campaignId="${campaignId}" language="en" />`, `English ${campaignId} route component`);
+}
+
 const contactRoute = await text("src/routes/contact.tsx");
 requireText(contactRoute, 'publicContactHead("ar")', "Arabic contact route head");
 requireText(contactRoute, '<PublicContactPage language="ar" />', "Arabic contact route component");
@@ -255,6 +271,18 @@ for (const needle of [
   'href={isPublicHome ? "#programs" : `${publicHome}#programs`}',
   'href={isPublicHome ? "#book" : `${publicHome}#book`}',
   "href={languageSwitchHref}",
+  'setLang(lang === "ar" ? "en" : "ar")',
+  '"/kids-swimming-al-mushrif": "/en/kids-swimming-al-mushrif"',
+  '"/en/kids-swimming-al-mushrif": "/kids-swimming-al-mushrif"',
+  '"/adults-swimming-abu-dhabi": "/en/adults-swimming-abu-dhabi"',
+  '"/en/adults-swimming-abu-dhabi": "/adults-swimming-abu-dhabi"',
+  '"/people-of-determination-swimming": "/en/people-of-determination-swimming"',
+  '"/en/people-of-determination-swimming": "/people-of-determination-swimming"',
+  'label: "kidsNav"',
+  'label: "adultsNav"',
+  'label: "podNav"',
+  "const programLinks = PROGRAM_LINKS.map",
+  "href={link.href}",
   "<html lang={pageLang}",
   "initialLang={publicLang}",
   "persistPreference={!isLocalizedPublicPage}",
@@ -287,6 +315,12 @@ for (const needle of [
   "https://www.relaxfixuae.com/en</loc>",
   "https://www.relaxfixuae.com/winter-swimming-al-mushrif</loc>",
   "https://www.relaxfixuae.com/en/winter-swimming-al-mushrif</loc>",
+  "https://www.relaxfixuae.com/kids-swimming-al-mushrif</loc>",
+  "https://www.relaxfixuae.com/en/kids-swimming-al-mushrif</loc>",
+  "https://www.relaxfixuae.com/adults-swimming-abu-dhabi</loc>",
+  "https://www.relaxfixuae.com/en/adults-swimming-abu-dhabi</loc>",
+  "https://www.relaxfixuae.com/people-of-determination-swimming</loc>",
+  "https://www.relaxfixuae.com/en/people-of-determination-swimming</loc>",
   "https://www.relaxfixuae.com/locations/ics-mushrif</loc>",
   'hreflang="ar-AE"',
   'hreflang="en-AE"',
@@ -299,6 +333,9 @@ for (const needle of ["/os", "/staff", "/admin", "/api/", "/locations/najda-stre
 }
 const sitemapRoute = await text("src/routes/sitemap[.]xml.ts");
 requireText(sitemapRoute, "https://www.relaxfixuae.com/winter-swimming-al-mushrif</loc>", "server winter sitemap");
+for (const needle of ["https://www.relaxfixuae.com/kids-swimming-al-mushrif</loc>", "https://www.relaxfixuae.com/en/kids-swimming-al-mushrif</loc>", "https://www.relaxfixuae.com/adults-swimming-abu-dhabi</loc>", "https://www.relaxfixuae.com/en/adults-swimming-abu-dhabi</loc>", "https://www.relaxfixuae.com/people-of-determination-swimming</loc>", "https://www.relaxfixuae.com/en/people-of-determination-swimming</loc>"]) {
+  requireText(sitemapRoute, needle, "server program sitemap");
+}
 requireText(sitemapRoute, "https://www.relaxfixuae.com/locations/ics-mushrif</loc>", "server sitemap");
 for (const needle of ["/locations/najda-street", "/locations/ics-al-falah", "/locations/ics-khalifa"]) {
   forbidText(sitemapRoute, needle, "server sitemap");
