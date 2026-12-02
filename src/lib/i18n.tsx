@@ -78,6 +78,11 @@ export const t = {
   heroBookCta: { ar: "احجز تقييمك الأولي المجاني عبر واتساب", en: "Book your free initial assessment via WhatsApp" },
   heroLocationsCta: { ar: "شاهد مواقع التدريب", en: "View Training Locations" },
   winterNav: { ar: "سباحة الشتاء", en: "Winter swimming" },
+  programsNav: { ar: "البرامج", en: "Programs" },
+  kidsNav: { ar: "سباحة الأطفال", en: "Kids swimming" },
+  adultsNav: { ar: "البالغون والخوف من الماء", en: "Adults & fear of water" },
+  podNav: { ar: "أصحاب الهمم", en: "People of Determination" },
+  footerPrograms: { ar: "صفحات البرامج", en: "Program pages" },
   winterEyebrow: { ar: "المشرف · مسبح داخلي دافئ", en: "Al Mushrif · Warm indoor pool" },
   winterTitle: {
     ar: "سباحة الشتاء في مسبح مغطى دافئ — المشرف",

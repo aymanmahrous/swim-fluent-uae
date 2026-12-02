@@ -11,6 +11,8 @@ const [
   chatbotKnowledge,
   winterPage,
   winterAssessment,
+  programPage,
+  programCampaigns,
 ] = await Promise.all([
   readFile("src/lib/i18n.tsx", "utf8"),
   readFile("src/platform/business-settings.ts", "utf8"),
@@ -20,6 +22,8 @@ const [
   readFile("src/platform/chatbot-knowledge.ts", "utf8"),
   readFile("src/components/winter-swimming-page.tsx", "utf8"),
   readFile("src/platform/winter-assessment.ts", "utf8"),
+  readFile("src/components/program-landing-page.tsx", "utf8"),
+  readFile("src/platform/program-campaigns.ts", "utf8"),
 ]);
 
 const publicSources = [
@@ -30,6 +34,8 @@ const publicSources = [
   ["chatbot knowledge", chatbotKnowledge],
   ["winter swimming page", winterPage],
   ["winter assessment", winterAssessment],
+  ["program landing page", programPage],
+  ["program campaigns", programCampaigns],
 ];
 
 const forbiddenPublicClaimPatterns = [
@@ -66,6 +72,16 @@ for (const [sourceName, source] of publicSources) {
       `Unapproved public claim remains in ${sourceName}: ${pattern}`,
     );
   }
+}
+
+for (const approved of [
+  "تدريب مائي ورياضي فردي آمن ومنظّم",
+  "Safe, structured one-to-one aquatic and sports training",
+]) {
+  assert.ok(
+    programCampaigns.includes(approved),
+    `Approved People of Determination wording is missing: ${approved}`,
+  );
 }
 
 for (const approved of [

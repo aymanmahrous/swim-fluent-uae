@@ -8,6 +8,7 @@ import {
   OPERATIONAL_EMAIL,
   TRAINING_LOCATIONS,
 } from "./public-business-config";
+import { PROGRAM_CAMPAIGNS, type ProgramCampaignId } from "./program-campaigns";
 
 export const SITE_URL = "https://www.relaxfixuae.com";
 export const INSTAGRAM_URL = "https://www.instagram.com/relaxfixuae/";
@@ -443,6 +444,111 @@ export function publicWinterSwimmingHead(lang: PublicLanguage) {
       { rel: "alternate", hrefLang: "ar-AE", href: winterCopy.ar.url },
       { rel: "alternate", hrefLang: "en-AE", href: winterCopy.en.url },
       { rel: "alternate", hrefLang: "x-default", href: winterCopy.ar.url },
+    ],
+    scripts: [{ type: "application/ld+json", children: jsonLd }],
+  };
+}
+
+export function publicProgramHead(campaignId: ProgramCampaignId, lang: PublicLanguage) {
+  const campaign = PROGRAM_CAMPAIGNS[campaignId];
+  const copy = campaign.seo[lang];
+  const url = `${SITE_URL}${campaign.paths[lang]}`;
+  const arabicUrl = `${SITE_URL}${campaign.paths.ar}`;
+  const englishUrl = `${SITE_URL}${campaign.paths.en}`;
+  const homeUrl = lang === "en" ? `${SITE_URL}/en` : `${SITE_URL}/`;
+  const jsonLd = JSON.stringify({
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Service",
+        "@id": `${url}#service`,
+        name: copy.serviceName,
+        description: copy.serviceDescription,
+        serviceType: copy.serviceName,
+        provider: { "@id": ORGANIZATION_ID },
+        areaServed: {
+          "@type": "Place",
+          name: "ICS Al Mushrif",
+          address: {
+            "@type": "PostalAddress",
+            addressLocality: "Abu Dhabi",
+            addressRegion: "Abu Dhabi",
+            addressCountry: "AE",
+          },
+        },
+        availableChannel: {
+          "@type": "ServiceChannel",
+          serviceUrl: url,
+          servicePhone: {
+            "@type": "ContactPoint",
+            telephone: BOOKING_WHATSAPP_E164,
+            contactType: "reservations",
+          },
+          availableLanguage: ["Arabic", "English"],
+        },
+        openingHoursSpecification,
+        availableLanguage: ["Arabic", "English"],
+        url,
+        inLanguage: lang === "en" ? "en-AE" : "ar-AE",
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": `${url}#breadcrumb`,
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Relax Fix UAE", item: homeUrl },
+          { "@type": "ListItem", position: 2, name: copy.breadcrumb, item: url },
+        ],
+      },
+      {
+        "@type": "WebPage",
+        "@id": `${url}#webpage`,
+        url,
+        name: copy.title,
+        description: copy.description,
+        about: { "@id": `${url}#service` },
+        breadcrumb: { "@id": `${url}#breadcrumb` },
+        isPartOf: { "@id": WEBSITE_ID },
+        inLanguage: lang === "en" ? "en-AE" : "ar-AE",
+        primaryImageOfPage: {
+          "@type": "ImageObject",
+          url: SOCIAL_IMAGE_URL,
+          caption: copy.imageAlt,
+        },
+      },
+    ],
+  }).replace(/</g, "\\u003c");
+
+  return {
+    meta: [
+      { title: copy.title },
+      { name: "description", content: copy.description },
+      {
+        name: "robots",
+        content: "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
+      },
+      { name: "geo.region", content: "AE-AZ" },
+      { name: "geo.placename", content: "Abu Dhabi" },
+      { property: "og:title", content: copy.title },
+      { property: "og:description", content: copy.description },
+      { property: "og:type", content: "website" },
+      { property: "og:url", content: url },
+      { property: "og:site_name", content: "Relax Fix UAE" },
+      { property: "og:locale", content: lang === "en" ? "en_AE" : "ar_AE" },
+      { property: "og:locale:alternate", content: lang === "en" ? "ar_AE" : "en_AE" },
+      { property: "og:image", content: SOCIAL_IMAGE_URL },
+      { property: "og:image:alt", content: copy.imageAlt },
+      { property: "og:image:type", content: "image/jpeg" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: copy.title },
+      { name: "twitter:description", content: copy.description },
+      { name: "twitter:image", content: SOCIAL_IMAGE_URL },
+      { name: "twitter:image:alt", content: copy.imageAlt },
+    ],
+    links: [
+      { rel: "canonical", href: url },
+      { rel: "alternate", hrefLang: "ar-AE", href: arabicUrl },
+      { rel: "alternate", hrefLang: "en-AE", href: englishUrl },
+      { rel: "alternate", hrefLang: "x-default", href: arabicUrl },
     ],
     scripts: [{ type: "application/ld+json", children: jsonLd }],
   };

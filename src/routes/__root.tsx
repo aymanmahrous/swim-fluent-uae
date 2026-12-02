@@ -8,7 +8,7 @@ import {
   useLocation,
   useRouter,
 } from "@tanstack/react-router";
-import { Languages, MessageCircle, Waves } from "lucide-react";
+import { ChevronDown, Languages, MessageCircle, Waves } from "lucide-react";
 import { useEffect, type ReactNode } from "react";
 import { AnalyticsConsentBridge } from "../components/analytics-consent-bridge";
 import { ConsentBanner } from "../components/consent-banner";
@@ -44,8 +44,40 @@ function localizedLanguageSwitchTarget(pathname: string): string | null {
   if (pathname === "/en/contact") return "/contact";
   if (pathname === "/winter-swimming-al-mushrif") return "/en/winter-swimming-al-mushrif";
   if (pathname === "/en/winter-swimming-al-mushrif") return "/winter-swimming-al-mushrif";
-  return null;
+  return programLanguageSwitchTargets[pathname] ?? null;
 }
+
+const programLanguageSwitchTargets: Record<string, string> = {
+  "/kids-swimming-al-mushrif": "/en/kids-swimming-al-mushrif",
+  "/en/kids-swimming-al-mushrif": "/kids-swimming-al-mushrif",
+  "/adults-swimming-abu-dhabi": "/en/adults-swimming-abu-dhabi",
+  "/en/adults-swimming-abu-dhabi": "/adults-swimming-abu-dhabi",
+  "/people-of-determination-swimming": "/en/people-of-determination-swimming",
+  "/en/people-of-determination-swimming": "/people-of-determination-swimming",
+};
+
+const PROGRAM_LINKS = [
+  {
+    ar: "/kids-swimming-al-mushrif",
+    en: "/en/kids-swimming-al-mushrif",
+    label: "kidsNav",
+  },
+  {
+    ar: "/adults-swimming-abu-dhabi",
+    en: "/en/adults-swimming-abu-dhabi",
+    label: "adultsNav",
+  },
+  {
+    ar: "/people-of-determination-swimming",
+    en: "/en/people-of-determination-swimming",
+    label: "podNav",
+  },
+  {
+    ar: "/winter-swimming-al-mushrif",
+    en: "/en/winter-swimming-al-mushrif",
+    label: "winterNav",
+  },
+] as const;
 
 function NotFoundComponent() {
   const { lang, tr } = useLang();
@@ -146,8 +178,10 @@ function Nav() {
   const settings = settingsQuery.data ?? fallbackBusinessSettings;
   const isPublicHome = pathname === "/" || pathname === "/en";
   const publicHome = localizedPublicHome(lang);
-  const winterHref =
-    lang === "ar" ? "/winter-swimming-al-mushrif" : "/en/winter-swimming-al-mushrif";
+  const programLinks = PROGRAM_LINKS.map((link) => ({
+    href: lang === "ar" ? link.ar : link.en,
+    label: tr(link.label),
+  }));
   const languageSwitchTarget = localizedLanguageSwitchTarget(pathname);
   const languageSwitchHref = languageSwitchTarget
     ? `${languageSwitchTarget}${location.searchStr}${location.hash}`
@@ -169,12 +203,25 @@ function Nav() {
         </Link>
 
         <nav className="flex shrink-0 items-center gap-1 sm:gap-2">
-          <a
-            href={winterHref}
-            className="hidden rounded-xl px-3 py-2 text-sm font-bold transition hover:bg-muted lg:inline-flex"
-          >
-            {tr("winterNav")}
-          </a>
+          <details className="group relative hidden lg:block">
+            <summary className="flex cursor-pointer list-none items-center gap-1 rounded-xl px-3 py-2 text-sm font-bold transition hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 [&::-webkit-details-marker]:hidden">
+              {tr("programsNav")}
+              <ChevronDown className="h-4 w-4" aria-hidden="true" />
+            </summary>
+            <div className="absolute end-0 top-full z-50 mt-2 w-72 rounded-2xl border border-border bg-card p-2 shadow-elegant">
+              <nav aria-label={tr("footerPrograms")} className="grid gap-1">
+                {programLinks.map((link) => (
+                  <a
+                    key={link.href}
+                    href={link.href}
+                    className="rounded-xl px-3 py-2 text-sm font-bold transition hover:bg-muted"
+                  >
+                    {link.label}
+                  </a>
+                ))}
+              </nav>
+            </div>
+          </details>
           <a
             href={isPublicHome ? "#programs" : `${publicHome}#programs`}
             className="hidden rounded-xl px-3 py-2 text-sm font-bold transition hover:bg-muted md:inline-flex"
@@ -220,10 +267,14 @@ function Nav() {
 }
 
 function Footer() {
-  const { tr } = useLang();
+  const { lang, tr } = useLang();
   const settingsQuery = useBusinessSettings();
   const settings = settingsQuery.data ?? fallbackBusinessSettings;
   const canContact = Boolean(settings.whatsappNumber && settings.publicPhone);
+  const programLinks = PROGRAM_LINKS.map((link) => ({
+    href: lang === "ar" ? link.ar : link.en,
+    label: tr(link.label),
+  }));
 
   return (
     <footer className="bg-deep text-white">
@@ -239,6 +290,16 @@ function Footer() {
             </div>
           </div>
           <p className="mt-5 max-w-xl font-bold text-white/80">{tr("slogan")}</p>
+          <nav
+            aria-label={tr("footerPrograms")}
+            className="mt-5 flex flex-wrap gap-x-4 gap-y-2 text-sm font-bold text-white/70"
+          >
+            {programLinks.map((link) => (
+              <a key={link.href} href={link.href} className="transition hover:text-white">
+                {link.label}
+              </a>
+            ))}
+          </nav>
           <p className="mt-2 text-xs text-white/45">{tr("footer")}</p>
         </div>
 
