@@ -19,6 +19,7 @@ test("the program campaigns expose bilingual paths and a three-step assessment",
     "people-of-determination-swimming",
     "private-swimming-al-mushrif",
     "parent-swim-guide-abu-dhabi",
+    "al-mushrif-heated-pool",
   ]);
 
   const paths = new Set();
@@ -144,7 +145,11 @@ test("the new Al Mushrif conversion pages use the approved paths and parent FAQ"
 });
 
 test("new conversion page copy stays within the approved Al Mushrif academy truth", () => {
-  const newCampaignIds = ["private-swimming-al-mushrif", "parent-swim-guide-abu-dhabi"];
+  const newCampaignIds = [
+    "private-swimming-al-mushrif",
+    "parent-swim-guide-abu-dhabi",
+    "al-mushrif-heated-pool",
+  ];
   const forbiddenClaims =
     /rehabilitation|therapy|treatment|diagnosis|adaptive|mobility support|التأهيل|إعادة تأهيل|علاج|تشخيص/iu;
   const staticPrice = /(?:AED\s*\d|\d+\s*(?:AED|درهم))/iu;
@@ -159,4 +164,23 @@ test("new conversion page copy stays within the approved Al Mushrif academy trut
     assert.doesNotMatch(copy, staticPrice);
     assert.doesNotMatch(copy, /testimonial|شهادة عميل/iu);
   }
+});
+
+test("the heated pool page carries the approved pool, hours and contact facts", () => {
+  const campaign = PROGRAM_CAMPAIGNS["al-mushrif-heated-pool"];
+  const copy = JSON.stringify(campaign);
+
+  assert.deepEqual(campaign.paths, {
+    ar: "/al-mushrif-heated-pool",
+    en: "/en/al-mushrif-heated-pool",
+  });
+  assert.match(copy, /warm, covered, heated semi-Olympic pool with clear lane ropes/);
+  assert.match(copy, /مسبح نصف أولمبي مغطى ومدفأ مع حبال مسارات واضحة/);
+  assert.match(copy, /10:00 AM to 10:00 PM/);
+  assert.match(copy, /10:00 صباحًا إلى 10:00 مساءً/);
+  assert.match(copy, /0588 219 130/);
+  assert.match(copy, /056 229 0270/);
+  assert.ok(campaign.standards);
+  assert.ok(campaign.standards.items.length >= 4);
+  assert.equal(campaign.managementPhone, true);
 });

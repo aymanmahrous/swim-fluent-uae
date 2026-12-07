@@ -58,6 +58,8 @@ const programLanguageSwitchTargets: Record<string, string> = {
   "/en/private-swimming-al-mushrif": "/private-swimming-al-mushrif",
   "/parent-swim-guide-abu-dhabi": "/en/parent-swim-guide-abu-dhabi",
   "/en/parent-swim-guide-abu-dhabi": "/parent-swim-guide-abu-dhabi",
+  "/al-mushrif-heated-pool": "/en/al-mushrif-heated-pool",
+  "/en/al-mushrif-heated-pool": "/al-mushrif-heated-pool",
 };
 
 const PROGRAM_LINKS = [
@@ -90,6 +92,11 @@ const PROGRAM_LINKS = [
     ar: "/winter-swimming-al-mushrif",
     en: "/en/winter-swimming-al-mushrif",
     label: "winterNav",
+  },
+  {
+    ar: "/al-mushrif-heated-pool",
+    en: "/en/al-mushrif-heated-pool",
+    label: "heatedPoolNav",
   },
 ] as const;
 

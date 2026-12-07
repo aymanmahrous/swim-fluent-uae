@@ -1,3 +1,4 @@
+import { heatedPoolCampaign } from "./heated-pool-campaign.ts";
 import { operationalWhatsAppUrl } from "./public-business-config.ts";
 
 export type ProgramLanguage = "ar" | "en";
@@ -7,7 +8,8 @@ export type ProgramCampaignId =
   | "adults-swimming-abu-dhabi"
   | "people-of-determination-swimming"
   | "private-swimming-al-mushrif"
-  | "parent-swim-guide-abu-dhabi";
+  | "parent-swim-guide-abu-dhabi"
+  | "al-mushrif-heated-pool";
 
 export type ProgramAssessmentKey = "age" | "comfort" | "goal";
 
@@ -56,6 +58,18 @@ export interface ProgramFaqItem {
   answer: LocalizedLabel;
 }
 
+export interface ProgramStandardItem {
+  title: LocalizedLabel;
+  body: LocalizedLabel;
+}
+
+export interface ProgramStandards {
+  eyebrow: LocalizedLabel;
+  title: LocalizedLabel;
+  body: LocalizedLabel;
+  items: readonly ProgramStandardItem[];
+}
+
 export interface ProgramCampaign {
   id: ProgramCampaignId;
   paths: Record<ProgramLanguage, string>;
@@ -74,6 +88,8 @@ export interface ProgramCampaign {
     readonly [ProgramHighlight, ProgramHighlight, ProgramHighlight]
   >;
   faq?: readonly ProgramFaqItem[];
+  standards?: ProgramStandards;
+  managementPhone?: boolean;
   assessment: ProgramAssessmentConfig;
 }
 
@@ -1028,6 +1044,7 @@ export const PROGRAM_CAMPAIGNS = {
   "people-of-determination-swimming": peopleOfDetermination,
   "private-swimming-al-mushrif": privateSwimming,
   "parent-swim-guide-abu-dhabi": parentSwimGuide,
+  "al-mushrif-heated-pool": heatedPoolCampaign,
 } satisfies Record<ProgramCampaignId, ProgramCampaign>;
 
 export interface ProgramRecommendation {

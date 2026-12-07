@@ -7,6 +7,8 @@ const expectedUrls = [
   "https://www.relaxfixuae.com/en",
   "https://www.relaxfixuae.com/contact",
   "https://www.relaxfixuae.com/en/contact",
+  "https://www.relaxfixuae.com/al-mushrif-heated-pool",
+  "https://www.relaxfixuae.com/en/al-mushrif-heated-pool",
   "https://www.relaxfixuae.com/winter-swimming-al-mushrif",
   "https://www.relaxfixuae.com/en/winter-swimming-al-mushrif",
   "https://www.relaxfixuae.com/kids-swimming-al-mushrif",

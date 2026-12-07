@@ -13,6 +13,7 @@ const [
   winterAssessment,
   programPage,
   programCampaigns,
+  heatedPoolCampaign,
 ] = await Promise.all([
   readFile("src/lib/i18n.tsx", "utf8"),
   readFile("src/platform/business-settings.ts", "utf8"),
@@ -24,6 +25,7 @@ const [
   readFile("src/platform/winter-assessment.ts", "utf8"),
   readFile("src/components/program-landing-page.tsx", "utf8"),
   readFile("src/platform/program-campaigns.ts", "utf8"),
+  readFile("src/platform/heated-pool-campaign.ts", "utf8"),
 ]);
 
 const publicSources = [
@@ -36,6 +38,7 @@ const publicSources = [
   ["winter assessment", winterAssessment],
   ["program landing page", programPage],
   ["program campaigns", programCampaigns],
+  ["heated pool campaign", heatedPoolCampaign],
 ];
 
 const forbiddenPublicClaimPatterns = [
