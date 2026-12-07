@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as AdultsSwimmingAbuDhabiRouteImport } from './routes/adults-swimming-abu-dhabi'
 import { Route as AiRouteImport } from './routes/ai'
+import { Route as AlMushrifHeatedPoolRouteImport } from './routes/al-mushrif-heated-pool'
 import { Route as CampaignsRouteImport } from './routes/campaigns'
 import { Route as CoachAymanRouteImport } from './routes/coach-ayman'
 import { Route as ContactRouteImport } from './routes/contact'
@@ -68,6 +69,7 @@ import { Route as AuthIndexRouteImport } from './routes/auth/index'
 import { Route as AuthSplatRouteImport } from './routes/auth/$'
 import { Route as EnAdultsSwimmingAbuDhabiRouteImport } from './routes/en/adults-swimming-abu-dhabi'
 import { Route as EnAiRouteImport } from './routes/en/ai'
+import { Route as EnAlMushrifHeatedPoolRouteImport } from './routes/en/al-mushrif-heated-pool'
 import { Route as EnCampaignsRouteImport } from './routes/en/campaigns'
 import { Route as EnContactRouteImport } from './routes/en/contact'
 import { Route as EnEditorRouteImport } from './routes/en/editor'
@@ -127,6 +129,11 @@ const AdultsSwimmingAbuDhabiRoute = AdultsSwimmingAbuDhabiRouteImport.update({
 const AiRoute = AiRouteImport.update({
   id: '/ai',
   path: '/ai',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AlMushrifHeatedPoolRoute = AlMushrifHeatedPoolRouteImport.update({
+  id: '/al-mushrif-heated-pool',
+  path: '/al-mushrif-heated-pool',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CampaignsRoute = CampaignsRouteImport.update({
@@ -407,6 +414,11 @@ const EnAiRoute = EnAiRouteImport.update({
   path: '/ai',
   getParentRoute: () => EnRoute,
 } as any)
+const EnAlMushrifHeatedPoolRoute = EnAlMushrifHeatedPoolRouteImport.update({
+  id: '/al-mushrif-heated-pool',
+  path: '/al-mushrif-heated-pool',
+  getParentRoute: () => EnRoute,
+} as any)
 const EnCampaignsRoute = EnCampaignsRouteImport.update({
   id: '/campaigns',
   path: '/campaigns',
@@ -620,6 +632,7 @@ export interface FileRoutesByFullPath {
   '/admin': typeof AdminRoute
   '/adults-swimming-abu-dhabi': typeof AdultsSwimmingAbuDhabiRoute
   '/ai': typeof AiRoute
+  '/al-mushrif-heated-pool': typeof AlMushrifHeatedPoolRoute
   '/campaigns': typeof CampaignsRoute
   '/coach-ayman': typeof CoachAymanRoute
   '/contact': typeof ContactRoute
@@ -674,6 +687,7 @@ export interface FileRoutesByFullPath {
   '/auth/$': typeof AuthSplatRoute
   '/en/adults-swimming-abu-dhabi': typeof EnAdultsSwimmingAbuDhabiRoute
   '/en/ai': typeof EnAiRoute
+  '/en/al-mushrif-heated-pool': typeof EnAlMushrifHeatedPoolRoute
   '/en/campaigns': typeof EnCampaignsRoute
   '/en/contact': typeof EnContactRoute
   '/en/editor': typeof EnEditorRoute
@@ -721,6 +735,7 @@ export interface FileRoutesByTo {
   '/admin': typeof AdminRoute
   '/adults-swimming-abu-dhabi': typeof AdultsSwimmingAbuDhabiRoute
   '/ai': typeof AiRoute
+  '/al-mushrif-heated-pool': typeof AlMushrifHeatedPoolRoute
   '/campaigns': typeof CampaignsRoute
   '/coach-ayman': typeof CoachAymanRoute
   '/contact': typeof ContactRoute
@@ -774,6 +789,7 @@ export interface FileRoutesByTo {
   '/auth/$': typeof AuthSplatRoute
   '/en/adults-swimming-abu-dhabi': typeof EnAdultsSwimmingAbuDhabiRoute
   '/en/ai': typeof EnAiRoute
+  '/en/al-mushrif-heated-pool': typeof EnAlMushrifHeatedPoolRoute
   '/en/campaigns': typeof EnCampaignsRoute
   '/en/contact': typeof EnContactRoute
   '/en/editor': typeof EnEditorRoute
@@ -822,6 +838,7 @@ export interface FileRoutesById {
   '/admin': typeof AdminRoute
   '/adults-swimming-abu-dhabi': typeof AdultsSwimmingAbuDhabiRoute
   '/ai': typeof AiRoute
+  '/al-mushrif-heated-pool': typeof AlMushrifHeatedPoolRoute
   '/campaigns': typeof CampaignsRoute
   '/coach-ayman': typeof CoachAymanRoute
   '/contact': typeof ContactRoute
@@ -876,6 +893,7 @@ export interface FileRoutesById {
   '/auth/$': typeof AuthSplatRoute
   '/en/adults-swimming-abu-dhabi': typeof EnAdultsSwimmingAbuDhabiRoute
   '/en/ai': typeof EnAiRoute
+  '/en/al-mushrif-heated-pool': typeof EnAlMushrifHeatedPoolRoute
   '/en/campaigns': typeof EnCampaignsRoute
   '/en/contact': typeof EnContactRoute
   '/en/editor': typeof EnEditorRoute
@@ -925,6 +943,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/adults-swimming-abu-dhabi'
     | '/ai'
+    | '/al-mushrif-heated-pool'
     | '/campaigns'
     | '/coach-ayman'
     | '/contact'
@@ -979,6 +998,7 @@ export interface FileRouteTypes {
     | '/auth/$'
     | '/en/adults-swimming-abu-dhabi'
     | '/en/ai'
+    | '/en/al-mushrif-heated-pool'
     | '/en/campaigns'
     | '/en/contact'
     | '/en/editor'
@@ -1026,6 +1046,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/adults-swimming-abu-dhabi'
     | '/ai'
+    | '/al-mushrif-heated-pool'
     | '/campaigns'
     | '/coach-ayman'
     | '/contact'
@@ -1079,6 +1100,7 @@ export interface FileRouteTypes {
     | '/auth/$'
     | '/en/adults-swimming-abu-dhabi'
     | '/en/ai'
+    | '/en/al-mushrif-heated-pool'
     | '/en/campaigns'
     | '/en/contact'
     | '/en/editor'
@@ -1126,6 +1148,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/adults-swimming-abu-dhabi'
     | '/ai'
+    | '/al-mushrif-heated-pool'
     | '/campaigns'
     | '/coach-ayman'
     | '/contact'
@@ -1180,6 +1203,7 @@ export interface FileRouteTypes {
     | '/auth/$'
     | '/en/adults-swimming-abu-dhabi'
     | '/en/ai'
+    | '/en/al-mushrif-heated-pool'
     | '/en/campaigns'
     | '/en/contact'
     | '/en/editor'
@@ -1228,6 +1252,7 @@ export interface RootRouteChildren {
   AdminRoute: typeof AdminRoute
   AdultsSwimmingAbuDhabiRoute: typeof AdultsSwimmingAbuDhabiRoute
   AiRoute: typeof AiRoute
+  AlMushrifHeatedPoolRoute: typeof AlMushrifHeatedPoolRoute
   CampaignsRoute: typeof CampaignsRoute
   CoachAymanRoute: typeof CoachAymanRoute
   ContactRoute: typeof ContactRoute
@@ -1324,6 +1349,13 @@ declare module '@tanstack/react-router' {
       path: '/ai'
       fullPath: '/ai'
       preLoaderRoute: typeof AiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/al-mushrif-heated-pool': {
+      id: '/al-mushrif-heated-pool'
+      path: '/al-mushrif-heated-pool'
+      fullPath: '/al-mushrif-heated-pool'
+      preLoaderRoute: typeof AlMushrifHeatedPoolRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/campaigns': {
@@ -1711,6 +1743,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EnAiRouteImport
       parentRoute: typeof EnRoute
     }
+    '/en/al-mushrif-heated-pool': {
+      id: '/en/al-mushrif-heated-pool'
+      path: '/al-mushrif-heated-pool'
+      fullPath: '/en/al-mushrif-heated-pool'
+      preLoaderRoute: typeof EnAlMushrifHeatedPoolRouteImport
+      parentRoute: typeof EnRoute
+    }
     '/en/campaigns': {
       id: '/en/campaigns'
       path: '/campaigns'
@@ -1997,6 +2036,7 @@ declare module '@tanstack/react-router' {
 interface EnRouteChildren {
   EnAdultsSwimmingAbuDhabiRoute: typeof EnAdultsSwimmingAbuDhabiRoute
   EnAiRoute: typeof EnAiRoute
+  EnAlMushrifHeatedPoolRoute: typeof EnAlMushrifHeatedPoolRoute
   EnCampaignsRoute: typeof EnCampaignsRoute
   EnContactRoute: typeof EnContactRoute
   EnEditorRoute: typeof EnEditorRoute
@@ -2019,6 +2059,7 @@ interface EnRouteChildren {
 const EnRouteChildren: EnRouteChildren = {
   EnAdultsSwimmingAbuDhabiRoute: EnAdultsSwimmingAbuDhabiRoute,
   EnAiRoute: EnAiRoute,
+  EnAlMushrifHeatedPoolRoute: EnAlMushrifHeatedPoolRoute,
   EnCampaignsRoute: EnCampaignsRoute,
   EnContactRoute: EnContactRoute,
   EnEditorRoute: EnEditorRoute,
@@ -2081,6 +2122,7 @@ const rootRouteChildren: RootRouteChildren = {
   AdminRoute: AdminRoute,
   AdultsSwimmingAbuDhabiRoute: AdultsSwimmingAbuDhabiRoute,
   AiRoute: AiRoute,
+  AlMushrifHeatedPoolRoute: AlMushrifHeatedPoolRoute,
   CampaignsRoute: CampaignsRoute,
   CoachAymanRoute: CoachAymanRoute,
   ContactRoute: ContactRoute,

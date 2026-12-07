@@ -9,6 +9,7 @@ import {
   HelpCircle,
   MapPin,
   MessageCircle,
+  Phone,
   RotateCcw,
   ShieldCheck,
   Target,
@@ -21,6 +22,8 @@ import { useState } from "react";
 import {
   BOOKING_WHATSAPP_DISPLAY,
   GENERAL_AVAILABILITY,
+  MANAGEMENT_WHATSAPP_DISPLAY,
+  MANAGEMENT_WHATSAPP_E164,
   TRAINING_LOCATIONS,
 } from "../platform/public-business-config";
 import { emitPublicCtaClick } from "../platform/public-cta-events";
@@ -107,6 +110,7 @@ const highlightIcons = {
   "people-of-determination-swimming": [ShieldCheck, Waves, ThermometerSun],
   "private-swimming-al-mushrif": [UserRound, ThermometerSun, Target],
   "parent-swim-guide-abu-dhabi": [BookOpen, HelpCircle, Users],
+  "al-mushrif-heated-pool": [ThermometerSun, Waves, Users],
 } as const;
 
 const location = TRAINING_LOCATIONS[0];
@@ -292,6 +296,38 @@ export function ProgramLandingPage({
           })}
         </div>
       </section>
+
+      {campaign.standards ? (
+        <section className="bg-deep py-14 text-white sm:py-16">
+          <div className="mx-auto max-w-6xl px-5 sm:px-6">
+            <div className="max-w-3xl">
+              <p className="text-xs font-black uppercase tracking-[0.2em] text-gold">
+                {campaign.standards.eyebrow[language]}
+              </p>
+              <h2 className="mt-3 text-3xl font-black sm:text-4xl">
+                {campaign.standards.title[language]}
+              </h2>
+              <p className="mt-4 leading-8 text-white/75">
+                {campaign.standards.body[language]}
+              </p>
+            </div>
+            <ul className="mt-8 grid gap-3 md:grid-cols-2">
+              {campaign.standards.items.map((item) => (
+                <li
+                  key={item.title[language]}
+                  className="flex gap-4 rounded-2xl border border-white/15 bg-white/5 p-5"
+                >
+                  <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-aqua" aria-hidden="true" />
+                  <div>
+                    <h3 className="font-black text-white">{item.title[language]}</h3>
+                    <p className="mt-2 text-sm leading-7 text-white/70">{item.body[language]}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      ) : null}
 
       {campaign.faq ? (
         <section className="bg-muted/55 py-14 sm:py-16">
@@ -532,6 +568,20 @@ export function ProgramLandingPage({
             >
               {text.locationDetailsCta}
             </Link>
+            {campaign.managementPhone ? (
+              <div className="rounded-xl border border-border bg-muted/40 p-4">
+                <p className="text-xs font-bold text-muted-foreground">
+                  {isArabic ? "هاتف الإدارة" : "Management phone"}
+                </p>
+                <a
+                  href={`tel:${MANAGEMENT_WHATSAPP_E164}`}
+                  className="mt-1 inline-flex items-center gap-2 text-sm font-black text-deep"
+                >
+                  <Phone className="h-4 w-4" aria-hidden="true" />
+                  {MANAGEMENT_WHATSAPP_DISPLAY}
+                </a>
+              </div>
+            ) : null}
           </div>
         </div>
       </section>

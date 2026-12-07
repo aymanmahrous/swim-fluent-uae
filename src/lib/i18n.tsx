@@ -78,6 +78,7 @@ export const t = {
   heroBookCta: { ar: "احجز تقييمك الأولي المجاني عبر واتساب", en: "Book your free initial assessment via WhatsApp" },
   heroLocationsCta: { ar: "شاهد مواقع التدريب", en: "View Training Locations" },
   winterNav: { ar: "سباحة الشتاء", en: "Winter swimming" },
+  heatedPoolNav: { ar: "المسبح الدافئ والسلامة", en: "Heated pool & safety" },
   programsNav: { ar: "البرامج", en: "Programs" },
   kidsNav: { ar: "سباحة الأطفال", en: "Kids swimming" },
   adultsNav: { ar: "البالغون والخوف من الماء", en: "Adults & fear of water" },
