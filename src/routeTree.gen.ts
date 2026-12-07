@@ -22,9 +22,11 @@ import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
 import { Route as GoneRouteImport } from './routes/gone'
 import { Route as KidsSwimmingAlMushrifRouteImport } from './routes/kids-swimming-al-mushrif'
 import { Route as OsRouteImport } from './routes/os'
+import { Route as ParentSwimGuideAbuDhabiRouteImport } from './routes/parent-swim-guide-abu-dhabi'
 import { Route as PeopleOfDeterminationSwimmingRouteImport } from './routes/people-of-determination-swimming'
 import { Route as PortfolioRouteImport } from './routes/portfolio'
 import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as PrivateSwimmingAlMushrifRouteImport } from './routes/private-swimming-al-mushrif'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as StaffRouteImport } from './routes/staff'
@@ -70,9 +72,11 @@ import { Route as EnCampaignsRouteImport } from './routes/en/campaigns'
 import { Route as EnContactRouteImport } from './routes/en/contact'
 import { Route as EnEditorRouteImport } from './routes/en/editor'
 import { Route as EnKidsSwimmingAlMushrifRouteImport } from './routes/en/kids-swimming-al-mushrif'
+import { Route as EnParentSwimGuideAbuDhabiRouteImport } from './routes/en/parent-swim-guide-abu-dhabi'
 import { Route as EnPeopleOfDeterminationSwimmingRouteImport } from './routes/en/people-of-determination-swimming'
 import { Route as EnPortfolioRouteImport } from './routes/en/portfolio'
 import { Route as EnPrivacyRouteImport } from './routes/en/privacy'
+import { Route as EnPrivateSwimmingAlMushrifRouteImport } from './routes/en/private-swimming-al-mushrif'
 import { Route as EnVideoRouteImport } from './routes/en/video'
 import { Route as EnWinterSwimmingAlMushrifRouteImport } from './routes/en/winter-swimming-al-mushrif'
 import { Route as LocationsLocationIdRouteImport } from './routes/locations.$locationId'
@@ -170,6 +174,11 @@ const OsRoute = OsRouteImport.update({
   path: '/os',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ParentSwimGuideAbuDhabiRoute = ParentSwimGuideAbuDhabiRouteImport.update({
+  id: '/parent-swim-guide-abu-dhabi',
+  path: '/parent-swim-guide-abu-dhabi',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PeopleOfDeterminationSwimmingRoute =
   PeopleOfDeterminationSwimmingRouteImport.update({
     id: '/people-of-determination-swimming',
@@ -186,6 +195,12 @@ const PrivacyRoute = PrivacyRouteImport.update({
   path: '/privacy',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PrivateSwimmingAlMushrifRoute =
+  PrivateSwimmingAlMushrifRouteImport.update({
+    id: '/private-swimming-al-mushrif',
+    path: '/private-swimming-al-mushrif',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ResetPasswordRoute = ResetPasswordRouteImport.update({
   id: '/reset-password',
   path: '/reset-password',
@@ -412,6 +427,12 @@ const EnKidsSwimmingAlMushrifRoute = EnKidsSwimmingAlMushrifRouteImport.update({
   path: '/kids-swimming-al-mushrif',
   getParentRoute: () => EnRoute,
 } as any)
+const EnParentSwimGuideAbuDhabiRoute =
+  EnParentSwimGuideAbuDhabiRouteImport.update({
+    id: '/parent-swim-guide-abu-dhabi',
+    path: '/parent-swim-guide-abu-dhabi',
+    getParentRoute: () => EnRoute,
+  } as any)
 const EnPeopleOfDeterminationSwimmingRoute =
   EnPeopleOfDeterminationSwimmingRouteImport.update({
     id: '/people-of-determination-swimming',
@@ -428,6 +449,12 @@ const EnPrivacyRoute = EnPrivacyRouteImport.update({
   path: '/privacy',
   getParentRoute: () => EnRoute,
 } as any)
+const EnPrivateSwimmingAlMushrifRoute =
+  EnPrivateSwimmingAlMushrifRouteImport.update({
+    id: '/private-swimming-al-mushrif',
+    path: '/private-swimming-al-mushrif',
+    getParentRoute: () => EnRoute,
+  } as any)
 const EnVideoRoute = EnVideoRouteImport.update({
   id: '/video',
   path: '/video',
@@ -602,9 +629,11 @@ export interface FileRoutesByFullPath {
   '/gone': typeof GoneRoute
   '/kids-swimming-al-mushrif': typeof KidsSwimmingAlMushrifRoute
   '/os': typeof OsRouteWithChildren
+  '/parent-swim-guide-abu-dhabi': typeof ParentSwimGuideAbuDhabiRoute
   '/people-of-determination-swimming': typeof PeopleOfDeterminationSwimmingRoute
   '/portfolio': typeof PortfolioRoute
   '/privacy': typeof PrivacyRoute
+  '/private-swimming-al-mushrif': typeof PrivateSwimmingAlMushrifRoute
   '/reset-password': typeof ResetPasswordRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/staff': typeof StaffRouteWithChildren
@@ -649,9 +678,11 @@ export interface FileRoutesByFullPath {
   '/en/contact': typeof EnContactRoute
   '/en/editor': typeof EnEditorRoute
   '/en/kids-swimming-al-mushrif': typeof EnKidsSwimmingAlMushrifRoute
+  '/en/parent-swim-guide-abu-dhabi': typeof EnParentSwimGuideAbuDhabiRoute
   '/en/people-of-determination-swimming': typeof EnPeopleOfDeterminationSwimmingRoute
   '/en/portfolio': typeof EnPortfolioRoute
   '/en/privacy': typeof EnPrivacyRoute
+  '/en/private-swimming-al-mushrif': typeof EnPrivateSwimmingAlMushrifRoute
   '/en/video': typeof EnVideoRoute
   '/en/winter-swimming-al-mushrif': typeof EnWinterSwimmingAlMushrifRoute
   '/locations/$locationId': typeof LocationsLocationIdRoute
@@ -698,9 +729,11 @@ export interface FileRoutesByTo {
   '/forgot-password': typeof ForgotPasswordRoute
   '/gone': typeof GoneRoute
   '/kids-swimming-al-mushrif': typeof KidsSwimmingAlMushrifRoute
+  '/parent-swim-guide-abu-dhabi': typeof ParentSwimGuideAbuDhabiRoute
   '/people-of-determination-swimming': typeof PeopleOfDeterminationSwimmingRoute
   '/portfolio': typeof PortfolioRoute
   '/privacy': typeof PrivacyRoute
+  '/private-swimming-al-mushrif': typeof PrivateSwimmingAlMushrifRoute
   '/reset-password': typeof ResetPasswordRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/staff': typeof StaffRouteWithChildren
@@ -745,9 +778,11 @@ export interface FileRoutesByTo {
   '/en/contact': typeof EnContactRoute
   '/en/editor': typeof EnEditorRoute
   '/en/kids-swimming-al-mushrif': typeof EnKidsSwimmingAlMushrifRoute
+  '/en/parent-swim-guide-abu-dhabi': typeof EnParentSwimGuideAbuDhabiRoute
   '/en/people-of-determination-swimming': typeof EnPeopleOfDeterminationSwimmingRoute
   '/en/portfolio': typeof EnPortfolioRoute
   '/en/privacy': typeof EnPrivacyRoute
+  '/en/private-swimming-al-mushrif': typeof EnPrivateSwimmingAlMushrifRoute
   '/en/video': typeof EnVideoRoute
   '/en/winter-swimming-al-mushrif': typeof EnWinterSwimmingAlMushrifRoute
   '/locations/$locationId': typeof LocationsLocationIdRoute
@@ -796,9 +831,11 @@ export interface FileRoutesById {
   '/gone': typeof GoneRoute
   '/kids-swimming-al-mushrif': typeof KidsSwimmingAlMushrifRoute
   '/os': typeof OsRouteWithChildren
+  '/parent-swim-guide-abu-dhabi': typeof ParentSwimGuideAbuDhabiRoute
   '/people-of-determination-swimming': typeof PeopleOfDeterminationSwimmingRoute
   '/portfolio': typeof PortfolioRoute
   '/privacy': typeof PrivacyRoute
+  '/private-swimming-al-mushrif': typeof PrivateSwimmingAlMushrifRoute
   '/reset-password': typeof ResetPasswordRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/staff': typeof StaffRouteWithChildren
@@ -843,9 +880,11 @@ export interface FileRoutesById {
   '/en/contact': typeof EnContactRoute
   '/en/editor': typeof EnEditorRoute
   '/en/kids-swimming-al-mushrif': typeof EnKidsSwimmingAlMushrifRoute
+  '/en/parent-swim-guide-abu-dhabi': typeof EnParentSwimGuideAbuDhabiRoute
   '/en/people-of-determination-swimming': typeof EnPeopleOfDeterminationSwimmingRoute
   '/en/portfolio': typeof EnPortfolioRoute
   '/en/privacy': typeof EnPrivacyRoute
+  '/en/private-swimming-al-mushrif': typeof EnPrivateSwimmingAlMushrifRoute
   '/en/video': typeof EnVideoRoute
   '/en/winter-swimming-al-mushrif': typeof EnWinterSwimmingAlMushrifRoute
   '/locations/$locationId': typeof LocationsLocationIdRoute
@@ -895,9 +934,11 @@ export interface FileRouteTypes {
     | '/gone'
     | '/kids-swimming-al-mushrif'
     | '/os'
+    | '/parent-swim-guide-abu-dhabi'
     | '/people-of-determination-swimming'
     | '/portfolio'
     | '/privacy'
+    | '/private-swimming-al-mushrif'
     | '/reset-password'
     | '/sitemap.xml'
     | '/staff'
@@ -942,9 +983,11 @@ export interface FileRouteTypes {
     | '/en/contact'
     | '/en/editor'
     | '/en/kids-swimming-al-mushrif'
+    | '/en/parent-swim-guide-abu-dhabi'
     | '/en/people-of-determination-swimming'
     | '/en/portfolio'
     | '/en/privacy'
+    | '/en/private-swimming-al-mushrif'
     | '/en/video'
     | '/en/winter-swimming-al-mushrif'
     | '/locations/$locationId'
@@ -991,9 +1034,11 @@ export interface FileRouteTypes {
     | '/forgot-password'
     | '/gone'
     | '/kids-swimming-al-mushrif'
+    | '/parent-swim-guide-abu-dhabi'
     | '/people-of-determination-swimming'
     | '/portfolio'
     | '/privacy'
+    | '/private-swimming-al-mushrif'
     | '/reset-password'
     | '/sitemap.xml'
     | '/staff'
@@ -1038,9 +1083,11 @@ export interface FileRouteTypes {
     | '/en/contact'
     | '/en/editor'
     | '/en/kids-swimming-al-mushrif'
+    | '/en/parent-swim-guide-abu-dhabi'
     | '/en/people-of-determination-swimming'
     | '/en/portfolio'
     | '/en/privacy'
+    | '/en/private-swimming-al-mushrif'
     | '/en/video'
     | '/en/winter-swimming-al-mushrif'
     | '/locations/$locationId'
@@ -1088,9 +1135,11 @@ export interface FileRouteTypes {
     | '/gone'
     | '/kids-swimming-al-mushrif'
     | '/os'
+    | '/parent-swim-guide-abu-dhabi'
     | '/people-of-determination-swimming'
     | '/portfolio'
     | '/privacy'
+    | '/private-swimming-al-mushrif'
     | '/reset-password'
     | '/sitemap.xml'
     | '/staff'
@@ -1135,9 +1184,11 @@ export interface FileRouteTypes {
     | '/en/contact'
     | '/en/editor'
     | '/en/kids-swimming-al-mushrif'
+    | '/en/parent-swim-guide-abu-dhabi'
     | '/en/people-of-determination-swimming'
     | '/en/portfolio'
     | '/en/privacy'
+    | '/en/private-swimming-al-mushrif'
     | '/en/video'
     | '/en/winter-swimming-al-mushrif'
     | '/locations/$locationId'
@@ -1186,9 +1237,11 @@ export interface RootRouteChildren {
   GoneRoute: typeof GoneRoute
   KidsSwimmingAlMushrifRoute: typeof KidsSwimmingAlMushrifRoute
   OsRoute: typeof OsRouteWithChildren
+  ParentSwimGuideAbuDhabiRoute: typeof ParentSwimGuideAbuDhabiRoute
   PeopleOfDeterminationSwimmingRoute: typeof PeopleOfDeterminationSwimmingRoute
   PortfolioRoute: typeof PortfolioRoute
   PrivacyRoute: typeof PrivacyRoute
+  PrivateSwimmingAlMushrifRoute: typeof PrivateSwimmingAlMushrifRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   StaffRoute: typeof StaffRouteWithChildren
@@ -1336,6 +1389,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof OsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/parent-swim-guide-abu-dhabi': {
+      id: '/parent-swim-guide-abu-dhabi'
+      path: '/parent-swim-guide-abu-dhabi'
+      fullPath: '/parent-swim-guide-abu-dhabi'
+      preLoaderRoute: typeof ParentSwimGuideAbuDhabiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/people-of-determination-swimming': {
       id: '/people-of-determination-swimming'
       path: '/people-of-determination-swimming'
@@ -1355,6 +1415,13 @@ declare module '@tanstack/react-router' {
       path: '/privacy'
       fullPath: '/privacy'
       preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/private-swimming-al-mushrif': {
+      id: '/private-swimming-al-mushrif'
+      path: '/private-swimming-al-mushrif'
+      fullPath: '/private-swimming-al-mushrif'
+      preLoaderRoute: typeof PrivateSwimmingAlMushrifRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/reset-password': {
@@ -1672,6 +1739,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EnKidsSwimmingAlMushrifRouteImport
       parentRoute: typeof EnRoute
     }
+    '/en/parent-swim-guide-abu-dhabi': {
+      id: '/en/parent-swim-guide-abu-dhabi'
+      path: '/parent-swim-guide-abu-dhabi'
+      fullPath: '/en/parent-swim-guide-abu-dhabi'
+      preLoaderRoute: typeof EnParentSwimGuideAbuDhabiRouteImport
+      parentRoute: typeof EnRoute
+    }
     '/en/people-of-determination-swimming': {
       id: '/en/people-of-determination-swimming'
       path: '/people-of-determination-swimming'
@@ -1691,6 +1765,13 @@ declare module '@tanstack/react-router' {
       path: '/privacy'
       fullPath: '/en/privacy'
       preLoaderRoute: typeof EnPrivacyRouteImport
+      parentRoute: typeof EnRoute
+    }
+    '/en/private-swimming-al-mushrif': {
+      id: '/en/private-swimming-al-mushrif'
+      path: '/private-swimming-al-mushrif'
+      fullPath: '/en/private-swimming-al-mushrif'
+      preLoaderRoute: typeof EnPrivateSwimmingAlMushrifRouteImport
       parentRoute: typeof EnRoute
     }
     '/en/video': {
@@ -1920,9 +2001,11 @@ interface EnRouteChildren {
   EnContactRoute: typeof EnContactRoute
   EnEditorRoute: typeof EnEditorRoute
   EnKidsSwimmingAlMushrifRoute: typeof EnKidsSwimmingAlMushrifRoute
+  EnParentSwimGuideAbuDhabiRoute: typeof EnParentSwimGuideAbuDhabiRoute
   EnPeopleOfDeterminationSwimmingRoute: typeof EnPeopleOfDeterminationSwimmingRoute
   EnPortfolioRoute: typeof EnPortfolioRoute
   EnPrivacyRoute: typeof EnPrivacyRoute
+  EnPrivateSwimmingAlMushrifRoute: typeof EnPrivateSwimmingAlMushrifRoute
   EnVideoRoute: typeof EnVideoRoute
   EnWinterSwimmingAlMushrifRoute: typeof EnWinterSwimmingAlMushrifRoute
   EnAuthSplatRoute: typeof EnAuthSplatRoute
@@ -1940,9 +2023,11 @@ const EnRouteChildren: EnRouteChildren = {
   EnContactRoute: EnContactRoute,
   EnEditorRoute: EnEditorRoute,
   EnKidsSwimmingAlMushrifRoute: EnKidsSwimmingAlMushrifRoute,
+  EnParentSwimGuideAbuDhabiRoute: EnParentSwimGuideAbuDhabiRoute,
   EnPeopleOfDeterminationSwimmingRoute: EnPeopleOfDeterminationSwimmingRoute,
   EnPortfolioRoute: EnPortfolioRoute,
   EnPrivacyRoute: EnPrivacyRoute,
+  EnPrivateSwimmingAlMushrifRoute: EnPrivateSwimmingAlMushrifRoute,
   EnVideoRoute: EnVideoRoute,
   EnWinterSwimmingAlMushrifRoute: EnWinterSwimmingAlMushrifRoute,
   EnAuthSplatRoute: EnAuthSplatRoute,
@@ -2005,9 +2090,11 @@ const rootRouteChildren: RootRouteChildren = {
   GoneRoute: GoneRoute,
   KidsSwimmingAlMushrifRoute: KidsSwimmingAlMushrifRoute,
   OsRoute: OsRouteWithChildren,
+  ParentSwimGuideAbuDhabiRoute: ParentSwimGuideAbuDhabiRoute,
   PeopleOfDeterminationSwimmingRoute: PeopleOfDeterminationSwimmingRoute,
   PortfolioRoute: PortfolioRoute,
   PrivacyRoute: PrivacyRoute,
+  PrivateSwimmingAlMushrifRoute: PrivateSwimmingAlMushrifRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   StaffRoute: StaffRouteWithChildren,

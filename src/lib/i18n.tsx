@@ -82,6 +82,8 @@ export const t = {
   kidsNav: { ar: "سباحة الأطفال", en: "Kids swimming" },
   adultsNav: { ar: "البالغون والخوف من الماء", en: "Adults & fear of water" },
   podNav: { ar: "أصحاب الهمم", en: "People of Determination" },
+  privateNav: { ar: "تدريب خاص 1 على 1", en: "Private 1-on-1" },
+  parentGuideNav: { ar: "دليل الأهل", en: "Parent guide" },
   footerPrograms: { ar: "صفحات البرامج", en: "Program pages" },
   winterEyebrow: { ar: "المشرف · مسبح داخلي دافئ", en: "Al Mushrif · Warm indoor pool" },
   winterTitle: {

@@ -54,6 +54,10 @@ const programLanguageSwitchTargets: Record<string, string> = {
   "/en/adults-swimming-abu-dhabi": "/adults-swimming-abu-dhabi",
   "/people-of-determination-swimming": "/en/people-of-determination-swimming",
   "/en/people-of-determination-swimming": "/people-of-determination-swimming",
+  "/private-swimming-al-mushrif": "/en/private-swimming-al-mushrif",
+  "/en/private-swimming-al-mushrif": "/private-swimming-al-mushrif",
+  "/parent-swim-guide-abu-dhabi": "/en/parent-swim-guide-abu-dhabi",
+  "/en/parent-swim-guide-abu-dhabi": "/parent-swim-guide-abu-dhabi",
 };
 
 const PROGRAM_LINKS = [
@@ -71,6 +75,16 @@ const PROGRAM_LINKS = [
     ar: "/people-of-determination-swimming",
     en: "/en/people-of-determination-swimming",
     label: "podNav",
+  },
+  {
+    ar: "/private-swimming-al-mushrif",
+    en: "/en/private-swimming-al-mushrif",
+    label: "privateNav",
+  },
+  {
+    ar: "/parent-swim-guide-abu-dhabi",
+    en: "/en/parent-swim-guide-abu-dhabi",
+    label: "parentGuideNav",
   },
   {
     ar: "/winter-swimming-al-mushrif",

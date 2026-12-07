@@ -3,7 +3,11 @@ import { operationalWhatsAppUrl } from "./public-business-config.ts";
 export type ProgramLanguage = "ar" | "en";
 
 export type ProgramCampaignId =
-  "kids-swimming-al-mushrif" | "adults-swimming-abu-dhabi" | "people-of-determination-swimming";
+  | "kids-swimming-al-mushrif"
+  | "adults-swimming-abu-dhabi"
+  | "people-of-determination-swimming"
+  | "private-swimming-al-mushrif"
+  | "parent-swim-guide-abu-dhabi";
 
 export type ProgramAssessmentKey = "age" | "comfort" | "goal";
 
@@ -47,6 +51,11 @@ export interface ProgramHighlight {
   body: string;
 }
 
+export interface ProgramFaqItem {
+  question: LocalizedLabel;
+  answer: LocalizedLabel;
+}
+
 export interface ProgramCampaign {
   id: ProgramCampaignId;
   paths: Record<ProgramLanguage, string>;
@@ -64,6 +73,7 @@ export interface ProgramCampaign {
     ProgramLanguage,
     readonly [ProgramHighlight, ProgramHighlight, ProgramHighlight]
   >;
+  faq?: readonly ProgramFaqItem[];
   assessment: ProgramAssessmentConfig;
 }
 
@@ -584,10 +594,440 @@ const peopleOfDetermination: ProgramCampaign = {
   },
 };
 
+const privateSwimming: ProgramCampaign = {
+  id: "private-swimming-al-mushrif",
+  paths: {
+    ar: "/private-swimming-al-mushrif",
+    en: "/en/private-swimming-al-mushrif",
+  },
+  seo: {
+    ar: {
+      title: "تدريب سباحة خاص وفردي 1 على 1 في المشرف | أبوظبي — Relax Fix UAE",
+      description:
+        "تدريب سباحة خاص وهادئ 1 على 1 في مسبح نصف أولمبي مغطى ومدفأ مع حبال مسارات داخل ICS Al Mushrif بأبوظبي، مع تقييم سريع من 3 أسئلة وحجز عبر واتساب.",
+      breadcrumb: "تدريب خاص 1 على 1 — المشرف",
+      imageAlt: "تدريب سباحة خاص وفردي في مسبح داخلي دافئ في المشرف، أبوظبي",
+      serviceName: "تدريب سباحة خاص وفردي 1 على 1 — المشرف",
+      serviceDescription:
+        "تدريب سباحة فردي هادئ يبدأ من نقطة البداية الحالية ويبني الثقة والحركة والتقنية بخطوات واضحة داخل موقع ICS Al Mushrif.",
+    },
+    en: {
+      title: "Private & Calm 1-on-1 Swim Coaching in Al Mushrif | Abu Dhabi — Relax Fix UAE",
+      description:
+        "Private, calm 1-on-1 swim coaching in a warm, covered, heated semi-Olympic pool with lane ropes at ICS Al Mushrif, Abu Dhabi, with a 3-question assessment and WhatsApp booking.",
+      breadcrumb: "Private 1-on-1 Coaching — Al Mushrif",
+      imageAlt: "Private 1-on-1 swim coaching in a warm indoor pool in Al Mushrif, Abu Dhabi",
+      serviceName: "Private & Calm 1-on-1 Swim Coaching — Al Mushrif",
+      serviceDescription:
+        "Calm one-to-one swimming coaching that starts from the current point and builds confidence, movement and technique in clear steps at ICS Al Mushrif.",
+    },
+  },
+  hero: {
+    ar: {
+      eyebrow: "المشرف · أبوظبي · تدريب خاص 1 على 1",
+      title: "تدريب سباحة خاص وهادئ 1 على 1 — المشرف",
+      body: "جلسات سباحة فردية مع الكوتش داخل مسبح نصف أولمبي مغطى ومدفأ مع حبال مسارات في ICS Al Mushrif بأبوظبي. نبدأ من مستوى الراحة الحالي، ثم نبني الثقة والحركة والتقنية بخطوات واضحة وبإيقاع مناسب لك.",
+      pills: ["جلسة فردية مع الكوتش", "مسبح داخلي دافئ", "تقييم أولي مجاني عبر واتساب"],
+    },
+    en: {
+      eyebrow: "Al Mushrif · Abu Dhabi · Private 1-on-1 coaching",
+      title: "Private & Calm 1-on-1 Swim Coaching — Al Mushrif",
+      body: "One-to-one swimming sessions with the coach in a warm, covered, heated semi-Olympic pool with lane ropes at ICS Al Mushrif in Abu Dhabi. We start from your current comfort level, then build confidence, movement and technique in clear steps at a pace that suits you.",
+      pills: [
+        "One-to-one session with the coach",
+        "Warm indoor pool",
+        "Free initial assessment via WhatsApp",
+      ],
+    },
+  },
+  highlights: {
+    ar: [
+      {
+        title: "تركيز فردي كامل",
+        body: "جلسة خاصة للكوتش والمتدرب فقط، مع توجيه مباشر وملاحظات واضحة في كل خطوة.",
+      },
+      {
+        title: "بيئة تدريب هادئة",
+        body: "مسبح نصف أولمبي مغطى ومدفأ مع حبال مسارات داخل ICS Al Mushrif، بعيدًا عن ازدحام المجموعات الكبيرة.",
+      },
+      {
+        title: "مسار من نقطة البداية",
+        body: "نراجع مستوى الراحة والهدف قبل تأكيد الموعد، ثم نختار التدرج المناسب دون ضغط أو استعجال.",
+      },
+    ],
+    en: [
+      {
+        title: "Full individual attention",
+        body: "A private session for the coach and one learner only, with direct guidance and clear feedback at every step.",
+      },
+      {
+        title: "A calm training environment",
+        body: "A warm, covered, heated semi-Olympic pool with lane ropes at ICS Al Mushrif, away from crowded large groups.",
+      },
+      {
+        title: "A path from your starting point",
+        body: "We review comfort level and goal before confirming the appointment, then choose a suitable progression without pressure.",
+      },
+    ],
+  },
+  assessment: {
+    title: {
+      ar: "اعرف مسار التدريب الخاص الأنسب في 3 خطوات",
+      en: "Find your suitable private coaching path in 3 steps",
+    },
+    body: {
+      ar: "اختر الفئة العمرية ومستوى الراحة في الماء والهدف. بعد ثلاث نقرات ستظهر توصية أولية وزر واحد للحجز عبر واتساب.",
+      en: "Choose the age group, comfort in the water and goal. After three taps, you will see an initial recommendation and one button to continue on WhatsApp.",
+    },
+    steps: [
+      {
+        key: "age",
+        shortLabel: { ar: "الفئة", en: "Group" },
+        title: { ar: "ما الفئة العمرية للمتدرب؟", en: "What is the learner’s age group?" },
+        options: [
+          { value: "child", label: { ar: "طفل", en: "Child" } },
+          { value: "teen", label: { ar: "مراهق", en: "Teen" } },
+          { value: "adult", label: { ar: "بالغ", en: "Adult" } },
+        ],
+      },
+      {
+        key: "comfort",
+        shortLabel: { ar: "الراحة", en: "Comfort" },
+        title: {
+          ar: "كيف تصف مستوى الراحة في الماء؟",
+          en: "How would you describe the comfort level in the water?",
+        },
+        options: [
+          { value: "new", label: { ar: "أول تجربة في الماء", en: "First water experience" } },
+          {
+            value: "anxious",
+            label: { ar: "توتر أو خوف من الماء", en: "Anxiety or fear around water" },
+          },
+          { value: "basics", label: { ar: "يعرف الأساسيات", en: "Knows the basics" } },
+        ],
+      },
+      {
+        key: "goal",
+        shortLabel: { ar: "الهدف", en: "Goal" },
+        title: {
+          ar: "ما الهدف الأساسي من التدريب الخاص؟",
+          en: "What is the main goal for private coaching?",
+        },
+        options: [
+          {
+            value: "confidence",
+            label: { ar: "بناء الثقة المائية", en: "Build water confidence" },
+          },
+          { value: "learn", label: { ar: "تعلم السباحة", en: "Learn to swim" } },
+          { value: "technique", label: { ar: "تحسين التقنية", en: "Improve technique" } },
+        ],
+      },
+    ],
+    ageNotes: {
+      child: {
+        ar: "المسار الفردي مناسب للأطفال، مع تدرج هادئ وواضح يناسب نقطة البداية.",
+        en: "The private path suits children, with a calm, clear progression from the starting point.",
+      },
+      teen: {
+        ar: "المسار الفردي مناسب للمراهقين، مع تركيز على الثقة والحركة والتقنية.",
+        en: "The private path suits teenagers, with a focus on confidence, movement and technique.",
+      },
+      adult: {
+        ar: "المسار الفردي مناسب للبالغين، مع إيقاع وخطوات تناسب الهدف الحالي.",
+        en: "The private path suits adults, with a pace and steps that fit the current goal.",
+      },
+    },
+    comfortNotes: {
+      new: {
+        ar: "نبدأ بتعرف هادئ على الماء وبناء الراحة قبل أي تحدٍ.",
+        en: "We begin with a calm introduction to the water and build comfort before any challenge.",
+      },
+      anxious: {
+        ar: "نبدأ بخطوات صغيرة ومدعومة لبناء الثقة والتحكم داخل الماء دون ضغط.",
+        en: "We begin with small, supported steps to build confidence and control in the water without pressure.",
+      },
+      basics: {
+        ar: "نبني على الأساسيات ونضيف التحكم والتقنية تدريجيًا.",
+        en: "We build on the basics and add control and technique gradually.",
+      },
+    },
+    goalTitles: {
+      confidence: {
+        ar: "مسار التدريب الخاص للثقة المائية",
+        en: "Private Water-Confidence Path",
+      },
+      learn: {
+        ar: "مسار التدريب الخاص لتعلم السباحة",
+        en: "Private Learn-to-Swim Path",
+      },
+      technique: {
+        ar: "مسار التدريب الخاص للتقنية",
+        en: "Private Technique Path",
+      },
+    },
+    bookingIntro: {
+      ar: "أريد حجز تقييم أولي مجاني لتدريب سباحة خاص 1 على 1 في المشرف.",
+      en: "I would like to book a free initial assessment for private 1-on-1 swim coaching in Al Mushrif.",
+    },
+  },
+};
+
+const parentSwimGuide: ProgramCampaign = {
+  id: "parent-swim-guide-abu-dhabi",
+  paths: {
+    ar: "/parent-swim-guide-abu-dhabi",
+    en: "/en/parent-swim-guide-abu-dhabi",
+  },
+  seo: {
+    ar: {
+      title: "دليل الأهل وأسئلة ما قبل التقييم لسباحة الأطفال في أبوظبي | المشرف — Relax Fix UAE",
+      description:
+        "دليل واضح للأهل قبل تقييم سباحة الأطفال في المشرف بأبوظبي: المكان والمواعيد العامة، وما يحدث بعد الأسئلة الثلاثة، وأسئلة شائعة قبل الحجز عبر واتساب.",
+      breadcrumb: "دليل الأهل — أبوظبي",
+      imageAlt: "دليل الأهل لسباحة الأطفال في مسبح داخلي دافئ في المشرف، أبوظبي",
+      serviceName: "دليل الأهل وأسئلة ما قبل التقييم — سباحة الأطفال في المشرف",
+      serviceDescription:
+        "دليل للأهل يجمع المكان والمواعيد العامة وخطوات التقييم الأولي والأسئلة الشائعة قبل حجز سباحة الأطفال في ICS Al Mushrif.",
+    },
+    en: {
+      title: "Parent Guide & Pre-Assessment FAQ in Abu Dhabi | Kids Swimming — Relax Fix UAE",
+      description:
+        "A clear parent guide before a kids swimming assessment in Al Mushrif, Abu Dhabi: the location and general hours, what happens after the three questions, and pre-booking FAQs.",
+      breadcrumb: "Parent Guide — Abu Dhabi",
+      imageAlt: "Parent guide for kids swimming in a warm indoor pool in Al Mushrif, Abu Dhabi",
+      serviceName: "Parent Guide & Pre-Assessment FAQ — Kids Swimming in Al Mushrif",
+      serviceDescription:
+        "A parent guide covering the location, general hours, initial assessment steps and common questions before booking kids swimming at ICS Al Mushrif.",
+    },
+  },
+  hero: {
+    ar: {
+      eyebrow: "المشرف · أبوظبي · دليل الأهل",
+      title: "دليل الأهل وأسئلة ما قبل التقييم — سباحة الأطفال في أبوظبي",
+      body: "دليل واضح للأهل قبل حجز تقييم سباحة الأطفال داخل مسبح نصف أولمبي مغطى ومدفأ مع حبال مسارات في ICS Al Mushrif بأبوظبي. راجع الأسئلة الشائعة، ثم ابدأ تقييمًا سريعًا من 3 أسئلة للوصول إلى الخطوة الأنسب.",
+      pills: ["أسئلة شائعة قبل التقييم", "المشرف فقط — أبوظبي", "تقييم أولي مجاني عبر واتساب"],
+    },
+    en: {
+      eyebrow: "Al Mushrif · Abu Dhabi · Parent guide",
+      title: "Parent Guide & Pre-Assessment FAQ — Kids Swimming in Abu Dhabi",
+      body: "A clear parent guide before booking a kids swimming assessment in a warm, covered, heated semi-Olympic pool with lane ropes at ICS Al Mushrif in Abu Dhabi. Review the common questions, then start a 3-question assessment to find the suitable next step.",
+      pills: [
+        "Pre-assessment questions",
+        "Al Mushrif only — Abu Dhabi",
+        "Free initial assessment via WhatsApp",
+      ],
+    },
+  },
+  highlights: {
+    ar: [
+      {
+        title: "ماذا يراجع الأهل أولًا",
+        body: "المكان هو ICS Al Mushrif في أبوظبي، والمواعيد المعروضة عامة وتُراجع قبل تأكيد أي موعد.",
+      },
+      {
+        title: "توقعات واضحة قبل الحجز",
+        body: "الموقع لا يعرض أسعارًا ثابتة، والتقييم الأولي يساعد على فهم نقطة البداية قبل مراجعة المسار والتوفر.",
+      },
+      {
+        title: "خطوة أولى بسيطة",
+        body: "أجب عن ثلاثة أسئلة قصيرة، ثم افتح واتساب الحجز برسالة تحتوي إجاباتك ليراجعها الفريق.",
+      },
+    ],
+    en: [
+      {
+        title: "What parents should review first",
+        body: "The location is ICS Al Mushrif in Abu Dhabi, and the hours shown are general and reviewed before any appointment is confirmed.",
+      },
+      {
+        title: "Clear expectations before booking",
+        body: "The website does not publish static prices, and the initial assessment helps clarify the starting point before the path and availability are reviewed.",
+      },
+      {
+        title: "A simple first step",
+        body: "Answer three short questions, then open booking WhatsApp with a message containing your answers for the team to review.",
+      },
+    ],
+  },
+  faq: [
+    {
+      question: {
+        ar: "أين تقام حصص سباحة الأطفال؟",
+        en: "Where are the kids swimming sessions held?",
+      },
+      answer: {
+        ar: "داخل ICS Al Mushrif في أبوظبي فقط، في مسبح نصف أولمبي مغطى ومدفأ مع حبال مسارات. لا تُعرض مواقع أخرى على هذه الصفحة.",
+        en: "At ICS Al Mushrif in Abu Dhabi only, in a warm, covered, heated semi-Olympic pool with lane ropes. No other locations are offered on this page.",
+      },
+    },
+    {
+      question: {
+        ar: "ما ساعات التوفر العامة؟",
+        en: "What are the general availability hours?",
+      },
+      answer: {
+        ar: "السبت والأحد من 10:00 صباحًا إلى 10:00 مساءً، ومن الاثنين إلى الجمعة من 4:00 عصرًا إلى 9:00 مساءً. هذه ساعات عامة وليست ضمانًا لتوفر المسبح؛ يُؤكد الموعد بعد مراجعة الجدول.",
+        en: "Saturday and Sunday from 10:00 AM to 10:00 PM, and Monday to Friday from 4:00 PM to 9:00 PM. These are general hours, not a guarantee of pool availability; the appointment is confirmed after the schedule is reviewed.",
+      },
+    },
+    {
+      question: {
+        ar: "هل يمكن البدء إذا كان الطفل جديدًا على الماء؟",
+        en: "Can a child start with no water experience?",
+      },
+      answer: {
+        ar: "نعم، نبدأ من مستوى راحة الطفل الحالي. الأسئلة الثلاثة تساعد على فهم نقطة البداية، ثم يراجع الفريق التدرج المناسب قبل تأكيد الموعد.",
+        en: "Yes, we start from the child’s current comfort level. The three questions help clarify the starting point, then the team reviews a suitable progression before confirming the appointment.",
+      },
+    },
+    {
+      question: {
+        ar: "ماذا يحدث بعد الأسئلة الثلاثة؟",
+        en: "What happens after the three questions?",
+      },
+      answer: {
+        ar: "ستظهر توصية أولية وزر واحد لواتساب الحجز. يفتح الزر رسالة تحتوي إجاباتك الثلاث، ويراجع الفريق المسار والتوفر قبل تأكيد الموعد.",
+        en: "You will see an initial recommendation and one booking WhatsApp button. The button opens a message containing your three answers, and the team reviews the path and availability before confirming the appointment.",
+      },
+    },
+    {
+      question: {
+        ar: "هل تظهر الأسعار على الموقع؟",
+        en: "Are prices shown on the website?",
+      },
+      answer: {
+        ar: "لا نعرض أسعارًا ثابتة على الموقع. تُراجع التفاصيل المناسبة للمسار والموعد مباشرة مع الفريق قبل تأكيد أي حجز.",
+        en: "We do not publish static prices on the website. The details suitable for the path and appointment are reviewed directly with the team before any booking is confirmed.",
+      },
+    },
+    {
+      question: {
+        ar: "هل إرسال رسالة واتساب يؤكد الموعد؟",
+        en: "Does sending a WhatsApp message confirm the appointment?",
+      },
+      answer: {
+        ar: "لا، إرسال الرسالة هو طلب تقييم فقط. لا يصبح الموعد مؤكدًا إلا بعد مراجعة الفريق للمسار والتوفر والتواصل معك.",
+        en: "No, sending the message is an assessment request only. The appointment is not confirmed until the team reviews the path and availability and contacts you.",
+      },
+    },
+    {
+      question: {
+        ar: "ماذا يراجع الأهل قبل الحجز؟",
+        en: "What should parents review before booking?",
+      },
+      answer: {
+        ar: "راجع الموقع والمواعيد العامة ومستوى راحة الطفل وهدفه. بعد ذلك ابدأ التقييم السريع، وسيتابع الفريق معك التفاصيل قبل تأكيد الموعد.",
+        en: "Review the location, general hours, the child’s comfort level and the goal. Then start the quick assessment, and the team will follow up on the details before confirming the appointment.",
+      },
+    },
+  ],
+  assessment: {
+    title: {
+      ar: "اعرف الخطوة الأنسب لطفلك في 3 خطوات",
+      en: "Find the suitable next step for your child in 3 steps",
+    },
+    body: {
+      ar: "اختر عمر الطفل ومستوى الراحة في الماء والهدف. بعد ثلاث نقرات ستظهر توصية أولية وزر واحد لواتساب الحجز.",
+      en: "Choose the child’s age, comfort in the water and goal. After three taps, you will see an initial recommendation and one booking WhatsApp button.",
+    },
+    steps: [
+      {
+        key: "age",
+        shortLabel: { ar: "العمر", en: "Age" },
+        title: { ar: "ما عمر الطفل؟", en: "What is the child’s age?" },
+        options: [
+          { value: "3-5", label: { ar: "3–5 سنوات", en: "3–5 years" } },
+          { value: "6-9", label: { ar: "6–9 سنوات", en: "6–9 years" } },
+          { value: "10-14", label: { ar: "10–14 سنة", en: "10–14 years" } },
+        ],
+      },
+      {
+        key: "comfort",
+        shortLabel: { ar: "الراحة", en: "Comfort" },
+        title: {
+          ar: "ما مستوى راحة الطفل في الماء؟",
+          en: "What is the child’s comfort level in the water?",
+        },
+        options: [
+          { value: "new", label: { ar: "أول تجربة في الماء", en: "First water experience" } },
+          { value: "beginner", label: { ar: "مبتدئ", en: "Beginner" } },
+          { value: "basics", label: { ar: "يعرف الأساسيات", en: "Knows the basics" } },
+        ],
+      },
+      {
+        key: "goal",
+        shortLabel: { ar: "الهدف", en: "Goal" },
+        title: {
+          ar: "ما الهدف الأساسي للأهل الآن؟",
+          en: "What is the main goal for parents right now?",
+        },
+        options: [
+          {
+            value: "readiness",
+            label: { ar: "الاستعداد للحصة الأولى", en: "Prepare for the first lesson" },
+          },
+          {
+            value: "confidence",
+            label: { ar: "بناء الثقة المائية", en: "Build water confidence" },
+          },
+          { value: "learn", label: { ar: "تعلم السباحة", en: "Learn to swim" } },
+        ],
+      },
+    ],
+    ageNotes: {
+      "3-5": {
+        ar: "المسار مناسب للأطفال في سن 3–5 سنوات مع تدرج هادئ وواضح.",
+        en: "This path suits children aged 3–5 with a calm, clear progression.",
+      },
+      "6-9": {
+        ar: "المسار مناسب للأطفال في سن 6–9 سنوات مع خطوات منظمة وواضحة.",
+        en: "This path suits children aged 6–9 with structured, clear steps.",
+      },
+      "10-14": {
+        ar: "المسار مناسب للأطفال في سن 10–14 سنة مع تركيز على المهارة والاستقلالية.",
+        en: "This path suits children aged 10–14 with a focus on skill and independence.",
+      },
+    },
+    comfortNotes: {
+      new: {
+        ar: "نبدأ بتعرف هادئ على الماء وبناء الراحة قبل أي تحدٍ.",
+        en: "We begin with a calm introduction to the water and build comfort before any challenge.",
+      },
+      beginner: {
+        ar: "نبني الأساسيات: التنفس والطفو والحركة المنظمة.",
+        en: "We build the fundamentals: breathing, floating and structured movement.",
+      },
+      basics: {
+        ar: "نبني على الأساسيات ونضيف التحكم والتقنية تدريجيًا.",
+        en: "We build on the basics and add control and technique gradually.",
+      },
+    },
+    goalTitles: {
+      readiness: {
+        ar: "خطة الاستعداد للحصة الأولى",
+        en: "First-Lesson Readiness Plan",
+      },
+      confidence: {
+        ar: "مسار الثقة المائية للأطفال",
+        en: "Kids Water-Confidence Path",
+      },
+      learn: {
+        ar: "مسار تعلم السباحة للأطفال",
+        en: "Kids Learn-to-Swim Path",
+      },
+    },
+    bookingIntro: {
+      ar: "أريد حجز تقييم أولي مجاني لسباحة الأطفال في المشرف.",
+      en: "I would like to book a free initial assessment for kids swimming in Al Mushrif.",
+    },
+  },
+};
+
 export const PROGRAM_CAMPAIGNS = {
   "kids-swimming-al-mushrif": kidsSwimming,
   "adults-swimming-abu-dhabi": adultsSwimming,
   "people-of-determination-swimming": peopleOfDetermination,
+  "private-swimming-al-mushrif": privateSwimming,
+  "parent-swim-guide-abu-dhabi": parentSwimGuide,
 } satisfies Record<ProgramCampaignId, ProgramCampaign>;
 
 export interface ProgramRecommendation {

@@ -2,15 +2,18 @@ import { Link } from "@tanstack/react-router";
 import {
   ArrowLeft,
   ArrowRight,
+  BookOpen,
   CheckCircle2,
   Clock3,
   HeartHandshake,
+  HelpCircle,
   MapPin,
   MessageCircle,
   RotateCcw,
   ShieldCheck,
   Target,
   ThermometerSun,
+  UserRound,
   Users,
   Waves,
 } from "lucide-react";
@@ -51,6 +54,9 @@ const sharedCopy = {
     bookingNote:
       "لا نعرض أسعارًا ثابتة على الموقع. يفتح الزر واتساب الحجز برسالة تحتوي إجاباتك الثلاث، ثم يراجع الفريق المسار المناسب والتوفر قبل تأكيد الموعد.",
     restart: "تعديل الإجابات",
+    faqEyebrow: "قبل الحجز",
+    faqTitle: "أسئلة شائعة قبل التقييم",
+    faqBody: "إجابات قصيرة تساعدك على معرفة ما يحدث قبل الحجز وبعده.",
     howTitle: "ماذا يحدث بعد التقييم؟",
     locationTitle: "المكان والمواعيد",
     locationBody: "داخل ICS Al Mushrif في أبوظبي. نراجع توفر المسبح والموعد قبل تأكيد الحجز.",
@@ -80,6 +86,9 @@ const sharedCopy = {
     bookingNote:
       "We do not publish static prices on the website. The button opens booking WhatsApp with a message containing your three answers; the team then reviews the suitable path and availability before confirming the appointment.",
     restart: "Edit answers",
+    faqEyebrow: "Before booking",
+    faqTitle: "Pre-assessment FAQ",
+    faqBody: "Short answers to help you know what happens before and after booking.",
     howTitle: "What happens after the assessment?",
     locationTitle: "Location and hours",
     locationBody:
@@ -96,6 +105,8 @@ const highlightIcons = {
   "kids-swimming-al-mushrif": [Waves, ThermometerSun, Users],
   "adults-swimming-abu-dhabi": [HeartHandshake, Waves, Target],
   "people-of-determination-swimming": [ShieldCheck, Waves, ThermometerSun],
+  "private-swimming-al-mushrif": [UserRound, ThermometerSun, Target],
+  "parent-swim-guide-abu-dhabi": [BookOpen, HelpCircle, Users],
 } as const;
 
 const location = TRAINING_LOCATIONS[0];
@@ -281,6 +292,43 @@ export function ProgramLandingPage({
           })}
         </div>
       </section>
+
+      {campaign.faq ? (
+        <section className="bg-muted/55 py-14 sm:py-16">
+          <div className="mx-auto max-w-4xl px-5 sm:px-6">
+            <div className="text-center">
+              <p className="text-xs font-black uppercase tracking-[0.2em] text-primary">
+                {text.faqEyebrow}
+              </p>
+              <h2 className="mt-3 text-3xl font-black sm:text-4xl">{text.faqTitle}</h2>
+              <p className="mx-auto mt-4 max-w-2xl leading-8 text-muted-foreground">
+                {text.faqBody}
+              </p>
+            </div>
+            <div className="mt-8 grid gap-3">
+              {campaign.faq.map((item) => (
+                <details
+                  key={item.question[language]}
+                  className="group rounded-2xl border border-border bg-card p-5"
+                >
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-black [&::-webkit-details-marker]:hidden">
+                    {item.question[language]}
+                    <span
+                      aria-hidden="true"
+                      className="text-xl text-primary transition group-open:rotate-45"
+                    >
+                      +
+                    </span>
+                  </summary>
+                  <p className="mt-3 border-t border-border pt-3 text-sm leading-7 text-muted-foreground">
+                    {item.answer[language]}
+                  </p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
+      ) : null}
 
       <section id="assessment" className="scroll-mt-24 bg-muted/55 py-14 sm:py-20">
         <div className="mx-auto max-w-3xl px-5 sm:px-6">

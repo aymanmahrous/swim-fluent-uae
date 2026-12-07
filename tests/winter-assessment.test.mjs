@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { MANAGEMENT_WHATSAPP_NUMBER } from "../src/platform/public-business-config.ts";
 import {
   WINTER_AGE_OPTIONS,
   WINTER_COMFORT_OPTIONS,
@@ -50,7 +51,7 @@ test("the WhatsApp message carries all three answers to the booking number", () 
 
   assert.equal(parsed.origin, "https://wa.me");
   assert.equal(parsed.pathname, "/971588219130");
-  assert.ok(!url.includes("971551378660"));
+  assert.ok(!url.includes(MANAGEMENT_WHATSAPP_NUMBER));
 
   const message = parsed.searchParams.get("text");
   assert.ok(message);
