@@ -13,8 +13,8 @@ This document defines the public Local SEO values that may be used in reviewed p
 - Booking AI WhatsApp, E.164: **+971588219130**
 - Booking AI WhatsApp, display: **0588 219 130**
 - Booking use: **All booking, evaluation, pre-form, mobile-bar, location, lesson, coach-page, chatbot and post-booking WhatsApp CTAs**
-- Management/contact phone, E.164: **+971551378660**
-- Management/contact display: **0551 378 660**
+- Management/contact phone, E.164: **+971562290270**
+- Management/contact display: **056 229 0270**
 - Management use: **General contact and management display only. It must not be used as a booking WhatsApp CTA. JSON-LD for this number uses `contactType: "customer service"`, never `"booking"`.**
 - Official email: **ayman@relaxfixuae.com**
 - Canonical website: **https://www.relaxfixuae.com/**
@@ -62,7 +62,7 @@ Evidence receipt for the original owner-approved locations and hours: `docs/seo/
 - All booking/evaluation WhatsApp links use **0588 219 130 / +971 58 821 9130**.
 - Do **not** publish static price amounts (including 450, 400, 150 or 250 AED) on public pages. Visitors are matched to the suitable program through booking WhatsApp after the assessment request.
 - Public chatbot pricing answers must explain that static prices are not published and direct the visitor to booking WhatsApp.
-- The management/contact number **0551 378 660 / +971 55 137 8660** is for general contact and management display only.
+- The management/contact number **056 229 0270 / +971 56 229 0270** is for general contact and management display only.
 
 ## Approved descriptions
 

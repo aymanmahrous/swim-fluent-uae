@@ -3,6 +3,7 @@ import test from "node:test";
 import {
   BOOKING_WHATSAPP_DISPLAY,
   BOOKING_WHATSAPP_NUMBER,
+  MANAGEMENT_WHATSAPP_DISPLAY,
   MANAGEMENT_WHATSAPP_E164,
   MANAGEMENT_WHATSAPP_NUMBER,
   OPERATIONAL_EMAIL,
@@ -40,8 +41,9 @@ test("only ICS Al Mushrif is public and bookable", () => {
 test("booking and management WhatsApp numbers remain separated", () => {
   assert.equal(BOOKING_WHATSAPP_NUMBER, "971588219130");
   assert.equal(BOOKING_WHATSAPP_DISPLAY, "0588 219 130");
-  assert.equal(MANAGEMENT_WHATSAPP_NUMBER, "971551378660");
-  assert.equal(MANAGEMENT_WHATSAPP_E164, "+971551378660");
+  assert.equal(MANAGEMENT_WHATSAPP_NUMBER, "971562290270");
+  assert.equal(MANAGEMENT_WHATSAPP_DISPLAY, "056 229 0270");
+  assert.equal(MANAGEMENT_WHATSAPP_E164, "+971562290270");
   assert.equal(OPERATIONAL_EMAIL, "ayman@relaxfixuae.com");
 
   assert.equal(operationalWhatsAppUrl(), "https://wa.me/971588219130");

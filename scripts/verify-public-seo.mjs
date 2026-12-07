@@ -141,8 +141,9 @@ for (const needle of [
   'OPERATIONAL_EMAIL = "ayman@relaxfixuae.com"',
   'BOOKING_WHATSAPP_NUMBER = "971588219130"',
   'BOOKING_WHATSAPP_DISPLAY = "0588 219 130"',
-  'MANAGEMENT_WHATSAPP_NUMBER = "971551378660"',
-  'MANAGEMENT_WHATSAPP_DISPLAY = "0551 378 660"',
+  'MANAGEMENT_WHATSAPP_NUMBER = "971562290270"',
+  'MANAGEMENT_WHATSAPP_DISPLAY = "056 229 0270"',
+  'MANAGEMENT_WHATSAPP_E164 = "+971562290270"',
   "groupMaxSize: 4",
   "groupChildPriceAED: 450",
   "siblingChildPriceAED: 400",
@@ -159,6 +160,9 @@ for (const needle of [
   'end: "21:00"',
 ]) {
   requireText(publicConfig, needle, "central public business configuration");
+}
+for (const needle of ["971551378660", "0551 378 660"]) {
+  forbidText(publicConfig, needle, "retired management contact number");
 }
 for (const needle of ["najda-street", "ics-al-falah", "ics-khalifa"]) {
   const block = publicConfig.slice(publicConfig.indexOf(`id: "${needle}"`));
@@ -217,11 +221,13 @@ requireText(englishWinterRoute, '<WinterSwimmingPage language="en" />', "English
 requireText(seo, "publicProgramHead(", "program campaign SEO head");
 requireText(seo, "campaignId: ProgramCampaignId", "program campaign SEO id");
 requireText(seo, "PROGRAM_CAMPAIGNS[campaignId]", "program campaign SEO lookup");
+requireText(seo, "campaign.faq", "program FAQ schema input");
+requireText(seo, '...(faqNode ? [faqNode] : [])', "program FAQ schema node");
 const programCampaigns = await text("src/platform/program-campaigns.ts");
-for (const needle of ["Kids Swimming in Al Mushrif | Kids Swimming Coaching Abu Dhabi", "سباحة الأطفال في المشرف | تدريب سباحة للأطفال في أبوظبي", "Adults Swimming & Fear of Water in Abu Dhabi", "سباحة البالغين والخوف من الماء في أبوظبي", "People of Determination Aquatic Training in Abu Dhabi", "تدريب مائي ورياضي لأصحاب الهمم في أبوظبي"]) {
+for (const needle of ["Kids Swimming in Al Mushrif | Kids Swimming Coaching Abu Dhabi", "سباحة الأطفال في المشرف | تدريب سباحة للأطفال في أبوظبي", "Adults Swimming & Fear of Water in Abu Dhabi", "سباحة البالغين والخوف من الماء في أبوظبي", "People of Determination Aquatic Training in Abu Dhabi", "تدريب مائي ورياضي لأصحاب الهمم في أبوظبي", "Private & Calm 1-on-1 Swim Coaching in Al Mushrif", "تدريب سباحة خاص وفردي 1 على 1 في المشرف", "Parent Guide & Pre-Assessment FAQ in Abu Dhabi", "دليل الأهل وأسئلة ما قبل التقييم لسباحة الأطفال في أبوظبي"]) {
   requireText(programCampaigns, needle, "program campaign SEO title");
 }
-for (const [campaignId, path] of [["kids-swimming-al-mushrif", "kids-swimming-al-mushrif"], ["adults-swimming-abu-dhabi", "adults-swimming-abu-dhabi"], ["people-of-determination-swimming", "people-of-determination-swimming"]]) {
+for (const [campaignId, path] of [["kids-swimming-al-mushrif", "kids-swimming-al-mushrif"], ["adults-swimming-abu-dhabi", "adults-swimming-abu-dhabi"], ["people-of-determination-swimming", "people-of-determination-swimming"], ["private-swimming-al-mushrif", "private-swimming-al-mushrif"], ["parent-swim-guide-abu-dhabi", "parent-swim-guide-abu-dhabi"]]) {
   const arabicCampaignRoute = await text(`src/routes/${path}.tsx`);
   requireText(arabicCampaignRoute, `publicProgramHead("${campaignId}", "ar")`, `Arabic ${campaignId} route head`);
   requireText(arabicCampaignRoute, `<ProgramLandingPage campaignId="${campaignId}" language="ar" />`, `Arabic ${campaignId} route component`);
@@ -278,9 +284,15 @@ for (const needle of [
   '"/en/adults-swimming-abu-dhabi": "/adults-swimming-abu-dhabi"',
   '"/people-of-determination-swimming": "/en/people-of-determination-swimming"',
   '"/en/people-of-determination-swimming": "/people-of-determination-swimming"',
+  '"/private-swimming-al-mushrif": "/en/private-swimming-al-mushrif"',
+  '"/en/private-swimming-al-mushrif": "/private-swimming-al-mushrif"',
+  '"/parent-swim-guide-abu-dhabi": "/en/parent-swim-guide-abu-dhabi"',
+  '"/en/parent-swim-guide-abu-dhabi": "/parent-swim-guide-abu-dhabi"',
   'label: "kidsNav"',
   'label: "adultsNav"',
   'label: "podNav"',
+  'label: "privateNav"',
+  'label: "parentGuideNav"',
   "const programLinks = PROGRAM_LINKS.map",
   "href={link.href}",
   "<html lang={pageLang}",
@@ -321,6 +333,10 @@ for (const needle of [
   "https://www.relaxfixuae.com/en/adults-swimming-abu-dhabi</loc>",
   "https://www.relaxfixuae.com/people-of-determination-swimming</loc>",
   "https://www.relaxfixuae.com/en/people-of-determination-swimming</loc>",
+  "https://www.relaxfixuae.com/private-swimming-al-mushrif</loc>",
+  "https://www.relaxfixuae.com/en/private-swimming-al-mushrif</loc>",
+  "https://www.relaxfixuae.com/parent-swim-guide-abu-dhabi</loc>",
+  "https://www.relaxfixuae.com/en/parent-swim-guide-abu-dhabi</loc>",
   "https://www.relaxfixuae.com/locations/ics-mushrif</loc>",
   'hreflang="ar-AE"',
   'hreflang="en-AE"',
@@ -333,7 +349,7 @@ for (const needle of ["/os", "/staff", "/admin", "/api/", "/locations/najda-stre
 }
 const sitemapRoute = await text("src/routes/sitemap[.]xml.ts");
 requireText(sitemapRoute, "https://www.relaxfixuae.com/winter-swimming-al-mushrif</loc>", "server winter sitemap");
-for (const needle of ["https://www.relaxfixuae.com/kids-swimming-al-mushrif</loc>", "https://www.relaxfixuae.com/en/kids-swimming-al-mushrif</loc>", "https://www.relaxfixuae.com/adults-swimming-abu-dhabi</loc>", "https://www.relaxfixuae.com/en/adults-swimming-abu-dhabi</loc>", "https://www.relaxfixuae.com/people-of-determination-swimming</loc>", "https://www.relaxfixuae.com/en/people-of-determination-swimming</loc>"]) {
+for (const needle of ["https://www.relaxfixuae.com/kids-swimming-al-mushrif</loc>", "https://www.relaxfixuae.com/en/kids-swimming-al-mushrif</loc>", "https://www.relaxfixuae.com/adults-swimming-abu-dhabi</loc>", "https://www.relaxfixuae.com/en/adults-swimming-abu-dhabi</loc>", "https://www.relaxfixuae.com/people-of-determination-swimming</loc>", "https://www.relaxfixuae.com/en/people-of-determination-swimming</loc>", "https://www.relaxfixuae.com/private-swimming-al-mushrif</loc>", "https://www.relaxfixuae.com/en/private-swimming-al-mushrif</loc>", "https://www.relaxfixuae.com/parent-swim-guide-abu-dhabi</loc>", "https://www.relaxfixuae.com/en/parent-swim-guide-abu-dhabi</loc>"]) {
   requireText(sitemapRoute, needle, "server program sitemap");
 }
 requireText(sitemapRoute, "https://www.relaxfixuae.com/locations/ics-mushrif</loc>", "server sitemap");

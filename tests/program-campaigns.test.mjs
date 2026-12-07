@@ -6,16 +6,19 @@ import {
   programAssessmentWhatsAppUrl,
   programRecommendation,
 } from "../src/platform/program-campaigns.ts";
+import { MANAGEMENT_WHATSAPP_NUMBER } from "../src/platform/public-business-config.ts";
 
 const campaignIds = Object.keys(PROGRAM_CAMPAIGNS);
 const forbiddenClaims =
   /rehabilitation|therapy|treatment|diagnosis|adaptive|mobility support|التأهيل|إعادة تأهيل|علاج|تشخيص/iu;
 
-test("the three program campaigns expose bilingual paths and a three-step assessment", () => {
+test("the program campaigns expose bilingual paths and a three-step assessment", () => {
   assert.deepEqual(campaignIds, [
     "kids-swimming-al-mushrif",
     "adults-swimming-abu-dhabi",
     "people-of-determination-swimming",
+    "private-swimming-al-mushrif",
+    "parent-swim-guide-abu-dhabi",
   ]);
 
   const paths = new Set();
@@ -91,7 +94,7 @@ test("WhatsApp URLs use the booking number and carry all three answers", () => {
 
       assert.equal(parsed.origin, "https://wa.me");
       assert.equal(parsed.pathname, "/971588219130");
-      assert.ok(!url.includes("971551378660"));
+      assert.ok(!url.includes(MANAGEMENT_WHATSAPP_NUMBER));
 
       const message = parsed.searchParams.get("text");
       assert.ok(message);
@@ -116,4 +119,44 @@ test("the People of Determination Arabic flow uses only the approved service wor
   assert.match(message, /الهدف: تدريب مائي منظم/);
   assert.match(message, /تدريب مائي ورياضي فردي آمن ومنظّم/);
   assert.doesNotMatch(message, forbiddenClaims);
+});
+
+test("the new Al Mushrif conversion pages use the approved paths and parent FAQ", () => {
+  assert.deepEqual(PROGRAM_CAMPAIGNS["private-swimming-al-mushrif"].paths, {
+    ar: "/private-swimming-al-mushrif",
+    en: "/en/private-swimming-al-mushrif",
+  });
+  assert.deepEqual(PROGRAM_CAMPAIGNS["parent-swim-guide-abu-dhabi"].paths, {
+    ar: "/parent-swim-guide-abu-dhabi",
+    en: "/en/parent-swim-guide-abu-dhabi",
+  });
+  assert.equal("faq" in PROGRAM_CAMPAIGNS["private-swimming-al-mushrif"], false);
+
+  const faq = PROGRAM_CAMPAIGNS["parent-swim-guide-abu-dhabi"].faq;
+  assert.ok(faq);
+  assert.ok(faq.length >= 5);
+  for (const item of faq) {
+    assert.ok(item.question.ar.length > 0);
+    assert.ok(item.question.en.length > 0);
+    assert.ok(item.answer.ar.length > 0);
+    assert.ok(item.answer.en.length > 0);
+  }
+});
+
+test("new conversion page copy stays within the approved Al Mushrif academy truth", () => {
+  const newCampaignIds = ["private-swimming-al-mushrif", "parent-swim-guide-abu-dhabi"];
+  const forbiddenClaims =
+    /rehabilitation|therapy|treatment|diagnosis|adaptive|mobility support|التأهيل|إعادة تأهيل|علاج|تشخيص/iu;
+  const staticPrice = /(?:AED\s*\d|\d+\s*(?:AED|درهم))/iu;
+
+  for (const campaignId of newCampaignIds) {
+    const campaign = PROGRAM_CAMPAIGNS[campaignId];
+    const copy = JSON.stringify(campaign);
+
+    assert.match(copy, /ICS Al Mushrif/);
+    assert.doesNotMatch(copy, /Al Falah|Khalifa City|Al Danah|ICS Al Najda/);
+    assert.doesNotMatch(copy, forbiddenClaims);
+    assert.doesNotMatch(copy, staticPrice);
+    assert.doesNotMatch(copy, /testimonial|شهادة عميل/iu);
+  }
 });

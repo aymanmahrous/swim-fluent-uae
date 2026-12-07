@@ -456,6 +456,23 @@ export function publicProgramHead(campaignId: ProgramCampaignId, lang: PublicLan
   const arabicUrl = `${SITE_URL}${campaign.paths.ar}`;
   const englishUrl = `${SITE_URL}${campaign.paths.en}`;
   const homeUrl = lang === "en" ? `${SITE_URL}/en` : `${SITE_URL}/`;
+  const faqNode = campaign.faq
+    ? {
+        "@type": "FAQPage",
+        "@id": `${url}#faq`,
+        url: `${url}#faq`,
+        inLanguage: lang === "en" ? "en-AE" : "ar-AE",
+        isPartOf: { "@id": WEBSITE_ID },
+        mainEntity: campaign.faq.map((item) => ({
+          "@type": "Question",
+          name: item.question[lang],
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: item.answer[lang],
+          },
+        })),
+      }
+    : null;
   const jsonLd = JSON.stringify({
     "@context": "https://schema.org",
     "@graph": [
@@ -507,6 +524,7 @@ export function publicProgramHead(campaignId: ProgramCampaignId, lang: PublicLan
         description: copy.description,
         about: { "@id": `${url}#service` },
         breadcrumb: { "@id": `${url}#breadcrumb` },
+        ...(faqNode ? { mainEntity: { "@id": `${url}#faq` } } : {}),
         isPartOf: { "@id": WEBSITE_ID },
         inLanguage: lang === "en" ? "en-AE" : "ar-AE",
         primaryImageOfPage: {
@@ -515,6 +533,7 @@ export function publicProgramHead(campaignId: ProgramCampaignId, lang: PublicLan
           caption: copy.imageAlt,
         },
       },
+      ...(faqNode ? [faqNode] : []),
     ],
   }).replace(/</g, "\\u003c");
 

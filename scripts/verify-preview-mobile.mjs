@@ -229,7 +229,7 @@ try {
           link.href.includes("wa.me/971588219130"),
         ),
         hasManagementWhatsAppLink: [...document.querySelectorAll("a[href]")].some((link) =>
-          link.href.includes("wa.me/971551378660"),
+          link.href.includes("wa.me/971562290270"),
         ),
         hasFreeAssessmentCta: document.body.innerText.includes(
           document.documentElement.lang === "ar"
