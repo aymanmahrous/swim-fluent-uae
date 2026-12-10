@@ -207,6 +207,12 @@ function Nav() {
   const languageSwitchHref = languageSwitchTarget
     ? `${languageSwitchTarget}${location.searchStr}${location.hash}`
     : null;
+  const mobileQuickLinks = [
+    { href: isPublicHome ? "#programs" : `${publicHome}#programs`, label: tr("programsNav") },
+    { href: isPublicHome ? "#pricing" : `${publicHome}#pricing`, label: tr("pricingNav") },
+    { href: isPublicHome ? "#faq" : `${publicHome}#faq`, label: tr("viewPricing") },
+    { href: isPublicHome ? "#contact" : `${publicHome}#contact`, label: tr("contactNav") },
+  ];
 
   return (
     <header className="sticky top-0 z-50 border-b border-border/60 bg-background/90 backdrop-blur-xl">
@@ -283,6 +289,21 @@ function Nav() {
           )}
         </nav>
       </div>
+      {isPublicHome && (
+        <nav aria-label={tr("quickNav")} className="border-t border-border/60 md:hidden">
+          <div className="mx-auto grid max-w-7xl grid-cols-4 px-2">
+            {mobileQuickLinks.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                className="inline-flex min-h-10 items-center justify-center px-1 py-2 text-xs font-bold text-muted-foreground transition hover:bg-muted hover:text-foreground"
+              >
+                {link.label}
+              </a>
+            ))}
+          </div>
+        </nav>
+      )}
     </header>
   );
 }

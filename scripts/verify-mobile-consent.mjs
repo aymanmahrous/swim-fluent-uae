@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 
 const bannerSource = readFileSync("src/components/consent-banner.tsx", "utf8");
+const consentStorageSource = readFileSync("src/platform/analytics-consent.ts", "utf8");
 const mobileBarSource = readFileSync("src/components/mobile-conversion-bar.tsx", "utf8");
 const rootSource = readFileSync("src/routes/__root.tsx", "utf8");
 
@@ -30,9 +31,9 @@ if (bannerZ <= mobileBarZ) {
 }
 
 // 3. Verify banner has a safe-area-aware bottom offset to avoid overlapping mobile bar
-// The mobile bar is fixed at bottom-0, so the banner needs a bottom offset of at least
-// bottom-24 (6rem) worth of clearance on mobile, accounting for the device safe area.
-if (!bannerSource.includes("bottom-[calc(5.75rem+env(safe-area-inset-bottom))]") && !bannerSource.includes("bottom-24")) {
+// The mobile bar is fixed at bottom-0, so the banner needs a safe-area-aware offset
+// that keeps it above the bar and clear of the primary hero CTAs on mobile.
+if (!bannerSource.includes("bottom-[calc(5rem+env(safe-area-inset-bottom))]") && !bannerSource.includes("bottom-24")) {
   throw new Error(
     "mobile-consent: consent banner must use a safe-area-aware bottom offset on mobile to avoid overlapping the mobile conversion bar"
   );
@@ -51,7 +52,7 @@ if (
 
 // 5. Verify the settings/reopen button is accessible on mobile
 if (
-  !bannerSource.includes("fixed bottom-[calc(5.75rem+env(safe-area-inset-bottom))] start-3") &&
+  !bannerSource.includes("fixed bottom-[calc(5rem+env(safe-area-inset-bottom))] start-3") &&
   !bannerSource.includes("fixed bottom-24 start-4")
 ) {
   throw new Error(
@@ -64,9 +65,23 @@ if (!rootSource.includes("<ConsentBanner />")) {
   throw new Error("mobile-consent: ConsentBanner must be mounted in the root layout");
 }
 
-// 7. Verify AnalyticsConsentBridge is also mounted (denies consent on load for all users)
+// 7. Verify AnalyticsConsentBridge is also mounted (reads the stored decision before applying consent)
 if (!rootSource.includes("<AnalyticsConsentBridge />")) {
   throw new Error("mobile-consent: AnalyticsConsentBridge must be mounted in the root layout");
+}
+
+// 7a. Verify the decision is persisted and floating controls stay out of the booking form
+if (
+  !consentStorageSource.includes("localStorage.setItem") ||
+  !consentStorageSource.includes("readAnalyticsConsentDecision")
+) {
+  throw new Error("mobile-consent: the consent decision must be persisted and readable");
+}
+if (!bannerSource.includes("useBookingFormEngaged")) {
+  throw new Error("mobile-consent: the consent controls must hide while the booking form is in view");
+}
+if (!bannerSource.includes("readAnalyticsConsentDecision")) {
+  throw new Error("mobile-consent: the consent banner must restore a stored decision");
 }
 
 // 8. Verify mobile bar uses the consent-gated public CTA pipeline (not hardcoded PII)
