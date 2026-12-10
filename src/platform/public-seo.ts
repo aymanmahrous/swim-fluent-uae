@@ -94,6 +94,7 @@ const FAQ_KEYS = [
   ["faqQ5", "faqA5"],
   ["faqQ6", "faqA6"],
   ["faqQ7", "faqA7"],
+  ["faqQ8", "faqA8"],
 ] as const;
 
 function faqStructuredData(lang: PublicLanguage) {

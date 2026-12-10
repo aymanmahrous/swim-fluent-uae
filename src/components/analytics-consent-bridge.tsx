@@ -7,26 +7,23 @@ import {
   capturePublicAttributionAfterConsent,
   clearPublicAttribution,
 } from "../platform/public-attribution";
-
-export const ANALYTICS_CONSENT_EVENT = "relaxfix:analytics-consent";
-
-export type AnalyticsConsentDecision = "accepted" | "rejected";
-
-export function publishAnalyticsConsentDecision(
-  decision: AnalyticsConsentDecision,
-): void {
-  if (typeof window === "undefined") return;
-
-  window.dispatchEvent(
-    new CustomEvent<AnalyticsConsentDecision>(ANALYTICS_CONSENT_EVENT, {
-      detail: decision,
-    }),
-  );
-}
+import {
+  ANALYTICS_CONSENT_EVENT,
+  readAnalyticsConsentDecision,
+  type AnalyticsConsentDecision,
+} from "../platform/analytics-consent";
 
 export function AnalyticsConsentBridge() {
   useEffect(() => {
-    denyAnalyticsConsent();
+    const storedDecision = readAnalyticsConsentDecision();
+
+    if (storedDecision === "accepted") {
+      capturePublicAttributionAfterConsent(window.location.search);
+      grantAnalyticsConsent();
+    } else {
+      clearPublicAttribution();
+      denyAnalyticsConsent();
+    }
 
     const handleDecision = (event: Event) => {
       const decision = (event as CustomEvent<AnalyticsConsentDecision>).detail;

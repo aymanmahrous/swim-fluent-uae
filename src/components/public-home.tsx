@@ -24,6 +24,7 @@ import { toast } from "sonner";
 import heroAvif from "../assets/hero-pool.avif";
 import heroImg from "../assets/hero-pool.jpg";
 import heroWebp from "../assets/hero-pool.webp";
+import { BookingWhatsAppNote } from "./booking-whatsapp-note";
 import { useLang, type TranslationKey } from "../lib/i18n";
 import {
   buildWhatsAppMessage,
@@ -213,10 +214,30 @@ function Home() {
     }
   }
 
-  const programs: Array<{ icon: typeof Waves; title: TranslationKey; body: TranslationKey }> = [
-    { icon: Waves, title: "programLearn", body: "programLearnD" },
-    { icon: HeartHandshake, title: "programConfidence", body: "programConfidenceD" },
-    { icon: Dumbbell, title: "programPerformance", body: "programPerformanceD" },
+  const programs: Array<{
+    icon: typeof Waves;
+    title: TranslationKey;
+    body: TranslationKey;
+    href: string;
+  }> = [
+    {
+      icon: Waves,
+      title: "programLearn",
+      body: "programLearnD",
+      href: lang === "ar" ? "/kids-swimming-al-mushrif" : "/en/kids-swimming-al-mushrif",
+    },
+    {
+      icon: HeartHandshake,
+      title: "programConfidence",
+      body: "programConfidenceD",
+      href: lang === "ar" ? "/adults-swimming-abu-dhabi" : "/en/adults-swimming-abu-dhabi",
+    },
+    {
+      icon: Dumbbell,
+      title: "programPerformance",
+      body: "programPerformanceD",
+      href: lang === "ar" ? "/private-swimming-al-mushrif" : "/en/private-swimming-al-mushrif",
+    },
   ];
 
   return (
@@ -269,7 +290,7 @@ function Home() {
                 {tr("heroLocationsCta")}
               </a>
             </div>
-            <p className="mt-5 text-sm font-semibold text-gold">{offer}</p>
+            <BookingWhatsAppNote tone="dark" className="mt-5" />
           </div>
 
           <div className="hidden lg:block">
@@ -364,24 +385,37 @@ function Home() {
         </div>
       </section>
 
-      <section id="programs" className="mx-auto max-w-7xl px-6 py-24">
+      <section id="programs" className="mx-auto max-w-7xl scroll-mt-28 px-6 py-24">
         <div className="mx-auto max-w-3xl text-center">
           <SectionEyebrow>{tr("tagline")}</SectionEyebrow>
           <h2 className="mt-4 text-3xl font-black sm:text-5xl">{tr("programsTitle")}</h2>
           <p className="mt-5 text-base leading-7 text-muted-foreground sm:text-lg">{tr("programsBody")}</p>
         </div>
         <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {programs.map(({ icon: Icon, title, body }, index) => (
+          {programs.map(({ icon: Icon, title, body, href }, index) => (
             <article
               key={title}
-              className="group relative overflow-hidden rounded-[1.75rem] border border-border bg-card p-6 shadow-sm transition duration-300 hover:-translate-y-2 hover:shadow-elegant"
+              className="group relative overflow-hidden rounded-[1.75rem] border border-border bg-card shadow-sm transition duration-300 hover:-translate-y-2 hover:shadow-elegant"
             >
-              <div aria-hidden="true" className="absolute end-4 top-3 text-7xl font-black text-primary/15">0{index + 1}</div>
-              <div className="relative grid h-14 w-14 place-items-center rounded-2xl bg-deep text-aqua transition group-hover:scale-105">
-                <Icon className="h-7 w-7" />
-              </div>
-              <h3 className="relative mt-7 text-xl font-black">{tr(title)}</h3>
-              <p className="relative mt-3 text-sm leading-7 text-muted-foreground">{tr(body)}</p>
+              <a href={href} className="relative flex h-full flex-col p-6">
+                <div
+                  aria-hidden="true"
+                  className="absolute end-4 top-3 text-7xl font-black text-primary/15"
+                >
+                  0{index + 1}
+                </div>
+                <div className="relative grid h-14 w-14 place-items-center rounded-2xl bg-deep text-aqua transition group-hover:scale-105">
+                  <Icon className="h-7 w-7" />
+                </div>
+                <h3 className="relative mt-7 text-xl font-black">{tr(title)}</h3>
+                <p className="relative mt-3 text-sm leading-7 text-muted-foreground">
+                  {tr(body)}
+                </p>
+                <span className="relative mt-auto inline-flex items-center gap-1 pt-6 text-sm font-black text-primary">
+                  {tr("learnMore")}
+                  <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1" />
+                </span>
+              </a>
             </article>
           ))}
         </div>
@@ -421,7 +455,7 @@ function Home() {
         </div>
       </section>
 
-      <section id="book" className="relative scroll-mt-24 bg-muted/55 py-24">
+      <section id="book" className="relative scroll-mt-28 bg-muted/55 py-24">
         <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/30 to-transparent" />
         <div className="mx-auto max-w-5xl px-6">
           <div className="mx-auto max-w-3xl text-center">
@@ -499,6 +533,7 @@ function Home() {
                       </button>
                     )}
                   </div>
+                  <BookingWhatsAppNote align="center" className="mt-4" />
                 </div>
               </form>
             )}
@@ -506,13 +541,13 @@ function Home() {
         </div>
       </section>
 
-      <section id="faq" className="mx-auto max-w-4xl px-6 py-24">
+      <section id="faq" className="mx-auto max-w-4xl scroll-mt-28 px-6 py-24">
         <div className="mx-auto max-w-3xl text-center">
           <SectionEyebrow>{tr("faqTitle")}</SectionEyebrow>
           <h2 className="mt-4 text-3xl font-black sm:text-5xl">{tr("faqTitle")}</h2>
         </div>
         <div className="mt-10 space-y-3">
-          {(["1", "2", "3", "4", "5", "6", "7"] as const).map((index) => (
+          {(["1", "2", "3", "4", "5", "6", "7", "8"] as const).map((index) => (
             <details
               key={index}
               className="group rounded-2xl border border-border bg-card p-5 open:shadow-sm"

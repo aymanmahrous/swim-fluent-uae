@@ -179,7 +179,7 @@ test("the heated pool page carries the approved pool, hours and contact facts", 
   assert.match(copy, /10:00 AM to 10:00 PM/);
   assert.match(copy, /10:00 صباحًا إلى 10:00 مساءً/);
   assert.match(copy, /0588 219 130/);
-  assert.match(copy, /056 229 0270/);
+  assert.match(copy, /\+971 56 229 0270/);
   assert.ok(campaign.standards);
   assert.ok(campaign.standards.items.length >= 4);
   assert.equal(campaign.managementPhone, true);

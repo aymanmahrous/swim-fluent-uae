@@ -80,6 +80,15 @@ export const t = {
   winterNav: { ar: "سباحة الشتاء", en: "Winter swimming" },
   heatedPoolNav: { ar: "المسبح الدافئ والسلامة", en: "Heated pool & safety" },
   programsNav: { ar: "البرامج", en: "Programs" },
+  pricingNav: { ar: "الأسعار", en: "Pricing" },
+  contactNav: { ar: "التواصل", en: "Contact" },
+  quickNav: { ar: "تنقل سريع", en: "Quick navigation" },
+  learnMore: { ar: "اعرف المزيد", en: "Learn more" },
+  bookingWhatsapp: { ar: "واتساب الحجز", en: "Booking WhatsApp" },
+  postSubmitNote: {
+    ar: "بعد الإرسال نراجع طلبك ونتواصل معك عبر واتساب لتأكيد الموعد.",
+    en: "After you submit, we review your request and contact you on WhatsApp to confirm the appointment.",
+  },
   kidsNav: { ar: "سباحة الأطفال", en: "Kids swimming" },
   adultsNav: { ar: "البالغون والخوف من الماء", en: "Adults & fear of water" },
   podNav: { ar: "أصحاب الهمم", en: "People of Determination" },
@@ -153,6 +162,11 @@ export const t = {
   faqA6: { ar: "تقام الحصص في موقع واحد معتمد حاليًا في أبوظبي: ICS Al Mushrif.", en: "Sessions are currently held at one approved Abu Dhabi location: ICS Al Mushrif." },
   faqQ7: { ar: "هل يعني إرسال النموذج تأكيد الموعد؟", en: "Does submitting the form confirm my appointment?" },
   faqA7: { ar: "لا، إرسال النموذج هو طلب حجز فقط، ولا يعني تأكيد الموعد تلقائيًا. سيتواصل الفريق معك لتأكيد الموعد.", en: "No, submitting the form is a booking request only and does not automatically confirm an appointment. Our team will contact you to confirm." },
+  faqQ8: { ar: "كم تبلغ تكلفة البرنامج؟", en: "How much does the program cost?" },
+  faqA8: {
+    ar: "تُحدد الرسوم بشفافية حسب عمر المتدرب ومستواه والبرنامج المناسب بعد التقييم الأولي المجاني في فرع المشرف – أبوظبي. لا نعرض رقمًا ثابتًا قبل فهم نقطة البداية، وسيوضح الفريق التفاصيل قبل أي حجز مؤكد.",
+    en: "Fees are set transparently based on the learner’s age, level, and suitable program after the free initial assessment at the Al Mushrif branch in Abu Dhabi. We do not show a fixed number before understanding the starting point; the team explains the details before any confirmed booking.",
+  },
 } satisfies Dict;
 
 export type TranslationKey = keyof typeof t;

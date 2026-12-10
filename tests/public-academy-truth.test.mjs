@@ -42,7 +42,7 @@ test("booking and management WhatsApp numbers remain separated", () => {
   assert.equal(BOOKING_WHATSAPP_NUMBER, "971588219130");
   assert.equal(BOOKING_WHATSAPP_DISPLAY, "0588 219 130");
   assert.equal(MANAGEMENT_WHATSAPP_NUMBER, "971562290270");
-  assert.equal(MANAGEMENT_WHATSAPP_DISPLAY, "056 229 0270");
+  assert.equal(MANAGEMENT_WHATSAPP_DISPLAY, "+971 56 229 0270");
   assert.equal(MANAGEMENT_WHATSAPP_E164, "+971562290270");
   assert.equal(OPERATIONAL_EMAIL, "ayman@relaxfixuae.com");
 

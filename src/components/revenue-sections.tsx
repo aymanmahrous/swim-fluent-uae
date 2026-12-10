@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { Clock3, ExternalLink, Mail, MapPin, MessageCircle, Users } from "lucide-react";
 import { useLang } from "../lib/i18n";
+import { BookingWhatsAppNote } from "./booking-whatsapp-note";
 import {
   GENERAL_AVAILABILITY,
   MANAGEMENT_WHATSAPP_DISPLAY,
@@ -79,7 +80,7 @@ export function RevenueSections() {
 
   return (
     <>
-      <section id="pricing" className="bg-deep py-24 text-white">
+      <section id="pricing" className="scroll-mt-28 bg-deep py-24 text-white">
         <div className="mx-auto max-w-7xl px-6">
           <p className="text-xs font-black uppercase tracking-[0.2em] text-aqua">{copy.eyebrow}</p>
           <div className="mt-4 grid gap-8 lg:grid-cols-[1.1fr_.9fr] lg:items-end">
@@ -117,12 +118,13 @@ export function RevenueSections() {
                 <MessageCircle className="h-4 w-4" aria-hidden="true" />
                 {copy.assessmentCta}
               </a>
+              <BookingWhatsAppNote tone="dark" align="center" className="mt-3" />
             </div>
           </div>
         </div>
       </section>
 
-      <section id="locations" className="mx-auto max-w-7xl px-6 py-24">
+      <section id="locations" className="mx-auto max-w-7xl scroll-mt-28 px-6 py-24">
         <div className="max-w-3xl">
           <p className="text-xs font-black uppercase tracking-[0.2em] text-deep">{copy.locations}</p>
           <h2 className="mt-4 text-3xl font-black sm:text-5xl">{copy.locations}</h2>
@@ -177,7 +179,7 @@ export function RevenueSections() {
         </div>
       </section>
 
-      <section id="contact" className="bg-muted/55 py-20">
+      <section id="contact" className="scroll-mt-28 bg-muted/55 py-20">
         <div className="mx-auto grid max-w-7xl gap-6 px-6 lg:grid-cols-2">
           <div>
             <h2 className="text-3xl font-black sm:text-5xl">{copy.contact}</h2>

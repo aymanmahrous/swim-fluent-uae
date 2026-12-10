@@ -1,6 +1,9 @@
 import { CalendarCheck2, MessageCircle } from "lucide-react";
 import { useLang } from "../lib/i18n";
-import { operationalWhatsAppUrl } from "../platform/public-business-config";
+import {
+  BOOKING_WHATSAPP_DISPLAY,
+  operationalWhatsAppUrl,
+} from "../platform/public-business-config";
 import { emitPublicCtaClick } from "../platform/public-cta-events";
 
 export function MobileConversionBar() {
@@ -20,10 +23,20 @@ export function MobileConversionBar() {
             target="_blank"
             rel="noreferrer"
             onClick={() => emitPublicCtaClick("floating_whatsapp", lang)}
-            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-emerald-700 px-3 py-3 text-center text-xs font-black text-white transition hover:bg-emerald-800 sm:text-sm"
+            aria-label={
+              isArabic
+                ? `تقييم مجاني عبر واتساب ${BOOKING_WHATSAPP_DISPLAY}`
+                : `Free assessment via WhatsApp ${BOOKING_WHATSAPP_DISPLAY}`
+            }
+            className="inline-flex min-h-12 flex-col items-center justify-center gap-0.5 rounded-xl bg-emerald-700 px-3 py-2.5 text-center text-xs font-black text-white transition hover:bg-emerald-800 sm:text-sm"
           >
-            <MessageCircle className="h-5 w-5 shrink-0" aria-hidden="true" />
-            {isArabic ? "تقييم مجاني عبر واتساب" : "Free assessment via WhatsApp"}
+            <span className="inline-flex items-center gap-2">
+              <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
+              {isArabic ? "تقييم مجاني" : "Free assessment"}
+            </span>
+            <span dir="ltr" className="text-[10px] font-bold text-white/85">
+              {BOOKING_WHATSAPP_DISPLAY}
+            </span>
           </a>
           <a
             href="#book"

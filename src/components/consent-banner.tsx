@@ -1,10 +1,13 @@
 import { BarChart3, Settings2, X } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useBookingFormEngaged } from "../hooks/use-booking-form-engaged";
 import { useLang } from "../lib/i18n";
 import {
+  ANALYTICS_CONSENT_UI_EVENT,
   publishAnalyticsConsentDecision,
+  readAnalyticsConsentDecision,
   type AnalyticsConsentDecision,
-} from "./analytics-consent-bridge";
+} from "../platform/analytics-consent";
 
 export type ConsentChoice = AnalyticsConsentDecision;
 
@@ -15,9 +18,11 @@ const copy = {
   ar: {
     title: "قياس استخدام الموقع",
     description:
-      "نطلب إذنك لقياس التفاعل مع الموقع وتحسين الخدمة. القياس اختياري، ومرفوض افتراضيًا، ولا يؤثر رفضه في استخدام الموقع أو الحجز.",
+      "القياس اختياري، ومرفوض افتراضيًا، ولا يؤثر رفضه في استخدام الموقع أو الحجز.",
     accept: "السماح بالقياس",
+    acceptShort: "سماح",
     reject: "رفض القياس",
+    rejectShort: "رفض",
     privacy: "سياسة الخصوصية",
     settings: "إعدادات القياس",
     close: "إغلاق إعدادات القياس",
@@ -25,9 +30,11 @@ const copy = {
   en: {
     title: "Website measurement",
     description:
-      "We ask for permission to measure website interactions and improve the service. Measurement is optional, denied by default, and rejecting it does not affect website or booking access.",
+      "Measurement is optional, denied by default, and rejecting it does not affect website or booking access.",
     accept: "Accept measurement",
+    acceptShort: "Accept",
     reject: "Reject measurement",
+    rejectShort: "Reject",
     privacy: "Privacy policy",
     settings: "Measurement settings",
     close: "Close measurement settings",
@@ -36,10 +43,26 @@ const copy = {
 
 export function ConsentBanner() {
   const { lang } = useLang();
+  const bookingFormEngaged = useBookingFormEngaged();
   const [decision, setDecision] = useState<ConsentChoice | null>(null);
-  const [open, setOpen] = useState(true);
+  const [open, setOpen] = useState(false);
+  const [ready, setReady] = useState(false);
   const text = copy[lang];
   const privacyHref = lang === "ar" ? "/privacy" : "/en/privacy";
+
+  useEffect(() => {
+    const storedDecision = readAnalyticsConsentDecision();
+    setDecision(storedDecision);
+    setOpen(storedDecision === null);
+    setReady(true);
+  }, []);
+
+  useEffect(() => {
+    if (!ready) return;
+    window.dispatchEvent(
+      new CustomEvent<boolean>(ANALYTICS_CONSENT_UI_EVENT, { detail: open }),
+    );
+  }, [open, ready]);
 
   const choose = (nextDecision: ConsentChoice) => {
     setDecision(nextDecision);
@@ -47,12 +70,14 @@ export function ConsentBanner() {
     setOpen(false);
   };
 
+  if (!ready || bookingFormEngaged) return null;
+
   if (!open) {
     return (
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="fixed bottom-[calc(5.75rem+env(safe-area-inset-bottom))] start-3 z-[70] inline-flex min-h-11 items-center gap-2 rounded-full border border-border bg-background px-3 py-2 text-xs font-black shadow-xl transition hover:border-primary md:bottom-4 md:start-4"
+        className="fixed bottom-[calc(5rem+env(safe-area-inset-bottom))] start-3 z-[70] inline-flex min-h-11 items-center gap-2 rounded-full border border-border bg-background px-3 py-2 text-xs font-black shadow-xl transition hover:border-primary md:bottom-4 md:start-4"
         aria-label={text.settings}
       >
         <Settings2 className="h-4 w-4" />
@@ -63,53 +88,65 @@ export function ConsentBanner() {
 
   return (
     <section
-      className="fixed inset-x-3 bottom-[calc(5.75rem+env(safe-area-inset-bottom))] z-[70] mx-auto max-w-2xl rounded-2xl border border-border bg-background/97 p-3 shadow-2xl backdrop-blur-xl sm:p-4 md:bottom-3"
+      className="fixed inset-x-3 bottom-[calc(5rem+env(safe-area-inset-bottom))] z-[70] mx-auto max-w-xl rounded-2xl border border-border bg-background/97 p-1 shadow-2xl backdrop-blur-xl sm:p-3 md:inset-x-auto md:bottom-24 md:end-3 md:mx-0 md:max-w-md"
       aria-label={text.title}
+      aria-describedby="analytics-consent-description"
       role="region"
     >
-      <div className="flex items-start gap-3">
-        <div className="hidden h-10 w-10 shrink-0 place-items-center rounded-2xl bg-primary/10 text-primary sm:grid">
-          <BarChart3 className="h-5 w-5" />
-        </div>
-        <div className="min-w-0 flex-1">
-          <div className="flex items-start justify-between gap-3">
-            <h2 className="text-base font-black sm:text-lg">{text.title}</h2>
-            {decision && (
-              <button
-                type="button"
-                onClick={() => setOpen(false)}
-                className="rounded-full p-1.5 text-muted-foreground transition hover:bg-muted"
-                aria-label={text.close}
-              >
-                <X className="h-4 w-4" />
-              </button>
-            )}
-          </div>
-          <p className="mt-1 text-xs leading-5 text-muted-foreground sm:text-sm sm:leading-6">{text.description}</p>
-          <div className="mt-3 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
-            <button
-              type="button"
-              onClick={() => choose("accepted")}
-              className="min-h-11 rounded-xl bg-deep px-3 py-2 text-xs font-black text-white transition hover:-translate-y-0.5 sm:px-4 sm:text-sm"
-            >
-              {text.accept}
-            </button>
-            <button
-              type="button"
-              onClick={() => choose("rejected")}
-              className="min-h-11 rounded-xl border border-border px-3 py-2 text-xs font-black transition hover:border-primary hover:bg-primary/5 sm:px-4 sm:text-sm"
-            >
-              {text.reject}
-            </button>
-            <a
-              href={privacyHref}
-              className="col-span-2 inline-flex min-h-11 items-center justify-center px-3 py-2 text-xs font-bold text-primary underline-offset-4 hover:underline sm:text-sm"
-            >
-              {text.privacy}
-            </a>
-          </div>
+      <div className="flex flex-row items-center gap-2">
+        <BarChart3 className="hidden h-4 w-4 shrink-0 text-primary sm:block" aria-hidden="true" />
+        <h2 className="min-w-0 flex-1 truncate text-[11px] font-black sm:text-sm">
+          {text.title}
+        </h2>
+        <a
+          href={privacyHref}
+          className="shrink-0 whitespace-nowrap text-[10px] font-bold text-primary underline-offset-4 hover:underline sm:hidden"
+        >
+          {text.privacy}
+        </a>
+        {decision && (
+          <button
+            type="button"
+            onClick={() => setOpen(false)}
+            className="rounded-full p-1 text-muted-foreground transition hover:bg-muted"
+            aria-label={text.close}
+          >
+            <X className="h-4 w-4" aria-hidden="true" />
+          </button>
+        )}
+        <div className="flex shrink-0 flex-wrap items-center justify-end gap-1.5 sm:flex-row">
+          <button
+            type="button"
+            onClick={() => choose("accepted")}
+            aria-label={text.accept}
+            className="min-h-11 rounded-xl bg-deep px-2.5 py-2 text-[11px] font-black text-white transition hover:-translate-y-0.5 sm:text-xs"
+          >
+            <span className="sm:hidden">{text.acceptShort}</span>
+            <span className="hidden sm:inline">{text.accept}</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => choose("rejected")}
+            aria-label={text.reject}
+            className="min-h-11 rounded-xl border border-border px-2.5 py-2 text-[11px] font-black transition hover:border-primary hover:bg-primary/5 sm:text-xs"
+          >
+            <span className="sm:hidden">{text.rejectShort}</span>
+            <span className="hidden sm:inline">{text.reject}</span>
+          </button>
         </div>
       </div>
+      <p
+        id="analytics-consent-description"
+        className="sr-only mt-1.5 text-[11px] leading-4 text-muted-foreground sm:not-sr-only sm:block sm:text-xs sm:leading-5"
+      >
+        {text.description}{" "}
+        <a
+          href={privacyHref}
+          className="hidden whitespace-nowrap font-bold text-primary underline-offset-4 hover:underline sm:inline"
+        >
+          {text.privacy}
+        </a>
+      </p>
     </section>
   );
 }

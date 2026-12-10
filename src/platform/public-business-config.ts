@@ -8,7 +8,7 @@ export const BOOKING_WHATSAPP_URL = `https://wa.me/${BOOKING_WHATSAPP_NUMBER}`;
 
 // Management and general-contact display only. Not a booking destination.
 export const MANAGEMENT_WHATSAPP_NUMBER = "971562290270";
-export const MANAGEMENT_WHATSAPP_DISPLAY = "056 229 0270";
+export const MANAGEMENT_WHATSAPP_DISPLAY = "+971 56 229 0270";
 export const MANAGEMENT_WHATSAPP_E164 = "+971562290270";
 
 // Public booking aliases used by existing CTAs.

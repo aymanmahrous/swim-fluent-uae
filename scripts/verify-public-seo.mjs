@@ -97,7 +97,7 @@ requireText(publicHomeText, 'htmlFor="booking-full-name"', "booking full-name la
 requireText(publicHomeText, 'id="booking-full-name"', "booking full-name accessible name");
 requireText(publicHomeText, 'htmlFor="booking-phone"', "booking phone label association");
 requireText(publicHomeText, 'id="booking-phone"', "booking phone accessible name");
-requireText(publicHomeText, 'className="relative scroll-mt-24 bg-muted/55 py-24"', "booking sticky-header scroll offset");
+requireText(publicHomeText, 'className="relative scroll-mt-28 bg-muted/55 py-24"', "booking sticky-header scroll offset");
 requireText(publicHomeText, 'htmlFor="booking-location"', "booking location label association");
 requireText(publicHomeText, 'id="booking-location"', "booking location accessible name");
 requireText(publicHomeText, 'htmlFor="booking-other-location"', "booking other-location label association");
@@ -142,7 +142,7 @@ for (const needle of [
   'BOOKING_WHATSAPP_NUMBER = "971588219130"',
   'BOOKING_WHATSAPP_DISPLAY = "0588 219 130"',
   'MANAGEMENT_WHATSAPP_NUMBER = "971562290270"',
-  'MANAGEMENT_WHATSAPP_DISPLAY = "056 229 0270"',
+  'MANAGEMENT_WHATSAPP_DISPLAY = "+971 56 229 0270"',
   'MANAGEMENT_WHATSAPP_E164 = "+971562290270"',
   "groupMaxSize: 4",
   "groupChildPriceAED: 450",

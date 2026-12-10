@@ -1,5 +1,7 @@
 import { MessageCircle, Send, X } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { useBookingFormEngaged } from "../hooks/use-booking-form-engaged";
+import { useIsMobile } from "../hooks/use-mobile";
 import { useLang } from "../lib/i18n";
 import {
   businessWhatsAppUrl,
@@ -19,6 +21,11 @@ import {
 } from "../platform/chatbot-knowledge";
 import { TRAINING_LOCATIONS } from "../platform/public-business-config";
 import { emitPublicCtaClick } from "../platform/public-cta-events";
+import {
+  ANALYTICS_CONSENT_EVENT,
+  ANALYTICS_CONSENT_UI_EVENT,
+  readAnalyticsConsentDecision,
+} from "../platform/analytics-consent";
 
 type Goal = "learn" | "confidence" | "performance";
 type Learner = "child" | "adult";
@@ -46,8 +53,12 @@ function track(name: string, metadata: Record<string, string> = {}) {
 
 export function SalesAssistant() {
   const { lang, dir } = useLang();
+  const isMobile = useIsMobile();
+  const bookingFormEngaged = useBookingFormEngaged();
   const settingsQuery = useBusinessSettings();
   const settings = settingsQuery.data ?? fallbackBusinessSettings;
+  const [consentDecided, setConsentDecided] = useState(false);
+  const [consentBannerOpen, setConsentBannerOpen] = useState(false);
   const [open, setOpen] = useState(false);
   const [mode, setMode] = useState<AssistantMode>("answers");
   const [state, setState] = useState<AssistantState>({});
@@ -156,6 +167,27 @@ export function SalesAssistant() {
   const progressPercent = Math.round((completedAnswers / 3) * 100);
   const knowledge = answer?.intent ? chatbotKnowledgeFor(answer.intent) : null;
   const answerCopy = knowledge && answer ? knowledge.answer[answer.language] : null;
+
+  useEffect(() => {
+    const updateConsentState = () => {
+      setConsentDecided(readAnalyticsConsentDecision() !== null);
+    };
+    updateConsentState();
+
+    const handleConsentDecision = () => setConsentDecided(true);
+    const handleConsentBanner = (event: Event) => {
+      setConsentBannerOpen(Boolean((event as CustomEvent<boolean>).detail));
+    };
+    window.addEventListener(ANALYTICS_CONSENT_EVENT, handleConsentDecision);
+    window.addEventListener(ANALYTICS_CONSENT_UI_EVENT, handleConsentBanner);
+    return () => {
+      window.removeEventListener(ANALYTICS_CONSENT_EVENT, handleConsentDecision);
+      window.removeEventListener(ANALYTICS_CONSENT_UI_EVENT, handleConsentBanner);
+    };
+  }, []);
+
+  const hideOpener =
+    bookingFormEngaged || (isMobile && (consentBannerOpen || !consentDecided));
 
   useEffect(() => {
     if (!open) return;
@@ -304,18 +336,22 @@ export function SalesAssistant() {
 
   return (
     <>
-      <button
-        ref={openerRef}
-        type="button"
-        onClick={openAssistant}
-        aria-label={copy.open}
-        aria-haspopup="dialog"
-        aria-expanded={open}
-        className="fixed bottom-24 end-3 z-[80] inline-flex h-14 items-center gap-2 rounded-full bg-deep px-4 text-white shadow-elegant transition hover:-translate-y-1 md:bottom-6"
-      >
-        <MessageCircle className="h-5 w-5 shrink-0" />
-        <span className="text-xs font-black">{isArabic ? "مساعد البرنامج" : "Program assistant"}</span>
-      </button>
+      {!hideOpener && (
+        <button
+          ref={openerRef}
+          type="button"
+          onClick={openAssistant}
+          aria-label={copy.open}
+          aria-haspopup="dialog"
+          aria-expanded={open}
+          className="fixed bottom-24 end-3 z-[80] inline-flex h-14 items-center gap-2 rounded-full bg-deep px-4 text-white shadow-elegant transition hover:-translate-y-1 md:bottom-6"
+        >
+          <MessageCircle className="h-5 w-5 shrink-0" />
+          <span className="text-xs font-black">
+            {isArabic ? "مساعد البرنامج" : "Program assistant"}
+          </span>
+        </button>
+      )}
 
       {open && (
         <div
