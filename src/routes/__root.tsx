@@ -8,17 +8,17 @@ import {
   useLocation,
   useRouter,
 } from "@tanstack/react-router";
-import { ChevronDown, Languages, MessageCircle, Waves } from "lucide-react";
-import { useEffect, type ReactNode } from "react";
-import { AnalyticsConsentBridge } from "../components/analytics-consent-bridge";
+import { ChevronDown, Languages, Menu, MessageCircle, Settings2, Waves, X } from "lucide-react";
+import { useEffect, useState, type ReactNode } from "react";
+import {
+  AnalyticsConsentBridge,
+  openAnalyticsConsentSettings,
+} from "../components/analytics-consent-bridge";
 import { ConsentBanner } from "../components/consent-banner";
 import { Toaster } from "../components/ui/sonner";
 import { LangProvider, useLang, type Lang } from "../lib/i18n";
 import { reportLovableError } from "../lib/lovable-error-reporting";
-import {
-  fallbackBusinessSettings,
-  useBusinessSettings,
-} from "../platform/business-settings";
+import { fallbackBusinessSettings, useBusinessSettings } from "../platform/business-settings";
 import { MANAGEMENT_WHATSAPP_E164 } from "../platform/public-business-config";
 import appCss from "../styles.css?url";
 
@@ -195,6 +195,7 @@ function Nav() {
   const { lang, setLang, tr } = useLang();
   const location = useLocation();
   const pathname = location.pathname;
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const settingsQuery = useBusinessSettings();
   const settings = settingsQuery.data ?? fallbackBusinessSettings;
   const isPublicHome = pathname === "/" || pathname === "/en";
@@ -204,9 +205,27 @@ function Nav() {
     label: tr(link.label),
   }));
   const languageSwitchTarget = localizedLanguageSwitchTarget(pathname);
+  const locationHash = location.hash
+    ? location.hash.startsWith("#")
+      ? location.hash
+      : `#${location.hash}`
+    : "";
   const languageSwitchHref = languageSwitchTarget
-    ? `${languageSwitchTarget}${location.searchStr}${location.hash}`
+    ? `${languageSwitchTarget}${location.searchStr}${locationHash}`
     : null;
+
+  useEffect(() => {
+    setMobileMenuOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setMobileMenuOpen(false);
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [mobileMenuOpen]);
 
   return (
     <header className="sticky top-0 z-50 border-b border-border/60 bg-background/90 backdrop-blur-xl">
@@ -245,22 +264,21 @@ function Nav() {
           </details>
           <a
             href={isPublicHome ? "#programs" : `${publicHome}#programs`}
-            className="hidden rounded-xl px-3 py-2 text-sm font-bold transition hover:bg-muted md:inline-flex"
+            className="hidden rounded-xl px-3 py-2 text-sm font-bold transition hover:bg-muted lg:inline-flex"
           >
             {tr("viewPrograms")}
           </a>
           <a
             href={isPublicHome ? "#faq" : `${publicHome}#faq`}
-            className="hidden rounded-xl px-3 py-2 text-sm font-bold transition hover:bg-muted md:inline-flex"
+            className="hidden rounded-xl px-3 py-2 text-sm font-bold transition hover:bg-muted lg:inline-flex"
           >
             {tr("viewPricing")}
           </a>
           <a
             href={isPublicHome ? "#book" : `${publicHome}#book`}
-            aria-label={tr("book")}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-deep px-2.5 py-2 text-xs font-black text-white transition hover:-translate-y-0.5 sm:gap-2 sm:px-4 sm:py-2.5 sm:text-sm"
+            className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl bg-deep px-2.5 py-2 text-xs font-black text-white transition hover:-translate-y-0.5 sm:gap-2 sm:px-4 sm:py-2.5 sm:text-sm"
           >
-            <Waves className="h-4 w-4" /> <span className="hidden sm:inline">{tr("book")}</span>
+            <Waves className="h-4 w-4" /> <span>{tr("bookNow")}</span>
           </a>
           {languageSwitchHref ? (
             <a
@@ -269,20 +287,74 @@ function Nav() {
               aria-label={lang === "ar" ? "View English version" : "عرض النسخة العربية"}
             >
               <Languages className="h-4 w-4" />
-              <span className="text-xs font-black">{lang === "ar" ? "EN" : "ع"}</span>
+              <span className="text-xs font-black">{lang === "ar" ? "English" : "العربية"}</span>
             </a>
           ) : (
             <button
+              type="button"
               onClick={() => setLang(lang === "ar" ? "en" : "ar")}
               className="flex items-center gap-1.5 rounded-xl border border-border px-2.5 py-2 transition hover:border-primary hover:bg-primary/5 sm:px-3 sm:py-2.5"
-              aria-label="Switch language"
+              aria-label={lang === "ar" ? "Switch to English" : "التبديل إلى العربية"}
             >
               <Languages className="h-4 w-4" />
-              <span className="text-xs font-black">{lang === "ar" ? "EN" : "ع"}</span>
+              <span className="text-xs font-black">{lang === "ar" ? "English" : "العربية"}</span>
             </button>
           )}
+          <button
+            type="button"
+            onClick={() => setMobileMenuOpen((current) => !current)}
+            aria-expanded={mobileMenuOpen}
+            aria-controls="public-mobile-menu"
+            aria-label={mobileMenuOpen ? tr("closeMenu") : tr("menu")}
+            className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-border transition hover:border-primary hover:bg-primary/5 lg:hidden"
+          >
+            {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
         </nav>
       </div>
+      {mobileMenuOpen && (
+        <div
+          id="public-mobile-menu"
+          className="border-t border-border/70 bg-background/97 backdrop-blur-xl lg:hidden"
+        >
+          <nav
+            aria-label={tr("programsNav")}
+            className="mx-auto grid max-w-7xl gap-1 px-3 py-4 sm:px-6"
+          >
+            <a
+              href={publicHome}
+              onClick={() => setMobileMenuOpen(false)}
+              className="rounded-xl px-3 py-2.5 text-sm font-black transition hover:bg-muted"
+            >
+              {tr("home")}
+            </a>
+            {programLinks.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                onClick={() => setMobileMenuOpen(false)}
+                className="rounded-xl px-3 py-2.5 text-sm font-bold transition hover:bg-muted"
+              >
+                {link.label}
+              </a>
+            ))}
+            <a
+              href={`${publicHome}#faq`}
+              onClick={() => setMobileMenuOpen(false)}
+              className="rounded-xl px-3 py-2.5 text-sm font-bold transition hover:bg-muted"
+            >
+              {tr("viewPricing")}
+            </a>
+            <a
+              href={`${publicHome}#book`}
+              onClick={() => setMobileMenuOpen(false)}
+              className="mt-1 rounded-xl bg-deep px-3 py-2.5 text-sm font-black text-white"
+            >
+              {tr("bookNow")}
+            </a>
+          </nav>
+        </div>
+      )}
     </header>
   );
 }
@@ -321,7 +393,23 @@ function Footer() {
               </a>
             ))}
           </nav>
-          <p className="mt-2 text-xs text-white/45">{tr("footer")}</p>
+          <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm font-bold text-white/65">
+            <a
+              href={lang === "ar" ? "/privacy" : "/en/privacy"}
+              className="transition hover:text-white"
+            >
+              {tr("privacy")}
+            </a>
+            <button
+              type="button"
+              onClick={openAnalyticsConsentSettings}
+              className="inline-flex items-center gap-1.5 transition hover:text-white"
+            >
+              <Settings2 className="h-4 w-4" aria-hidden="true" />
+              {tr("measurementSettings")}
+            </button>
+          </div>
+          <p className="mt-3 text-xs text-white/45">{tr("footer")}</p>
         </div>
 
         {canContact && (

@@ -407,4 +407,51 @@ requireText(publicHome, "buildWhatsAppMessage(booking, lang)", "localized post-b
 const locationRoute = await text("src/routes/locations.$locationId.tsx");
 requireText(locationRoute, "otherLocations.length > 0", "single-branch location page avoids an empty other-locations section");
 
+const publicHomeUx = await text("src/components/public-home.tsx");
+for (const needle of [
+  "missingLabels",
+  "requiredHint",
+  "completeRequired",
+  "categoriesForGender",
+  "isCategoryCompatible",
+  "bookingCategoryLabel",
+  "bookingTrainingLabel",
+  "bookingDateLabel",
+  "bookingTimeLabel",
+  'aria-live="polite"',
+]) {
+  requireText(publicHomeUx, needle, "booking guidance and localization");
+}
+forbidText(publicHomeUx, 'SectionEyebrow>{tr("faqTitle")}', "duplicate FAQ eyebrow heading");
+requireText(publicHomeUx, "text-[10px] font-bold leading-tight sm:text-xs", "mobile wizard step labels");
+requireText(publicHomeUx, "دقيقة", "localized session duration");
+
+const revenueUx = await text("src/components/revenue-sections.tsx");
+requireText(revenueUx, "locationsEyebrow", "locations section eyebrow");
+requireText(revenueUx, "TRAINING_LOCATIONS.length > 1", "single-location grid width");
+
+for (const needle of [
+  'aria-controls="public-mobile-menu"',
+  "aria-expanded={mobileMenuOpen}",
+  'tr("bookNow")',
+  'tr("measurementSettings")',
+  "openAnalyticsConsentSettings",
+  "{programLinks.map((link) => (",
+]) {
+  requireText(rootRoute, needle, "mobile navigation and footer settings");
+}
+
+for (const [label, xml] of [
+  ["static", sitemap],
+  ["server", sitemapRoute],
+]) {
+  forbidText(xml, "https://relaxfixuae.com", `${label} sitemap non-canonical host`);
+  for (const match of xml.matchAll(/<loc>([^<]+)<\/loc>/g)) {
+    checks += 1;
+    if (!match[1].startsWith("https://www.relaxfixuae.com/")) {
+      throw new Error(`${label} sitemap contains a non-canonical or redirecting URL: ${match[1]}`);
+    }
+  }
+}
+
 console.log(`Public SEO verification passed (${checks} assertions).`);

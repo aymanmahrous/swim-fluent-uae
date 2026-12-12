@@ -2,12 +2,95 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { TRAINING_LOCATIONS, operationalWhatsAppUrl } from "../platform/public-business-config";
 import { emitPublicCtaClick } from "../platform/public-cta-events";
 import { SITE_URL } from "../platform/public-seo";
+import { useLang } from "../lib/i18n";
 
 const PAGE_URL = `${SITE_URL}/coach-ayman`;
 const COACH_IMAGE_URL = `${SITE_URL}/coach-ayman.webp`;
 const TITLE = "Coach Ayman | Swimming Coach in Abu Dhabi | Relax Fix UAE";
 const DESCRIPTION =
   "Meet Coach Ayman, swimming coach in Abu Dhabi. Private and small-group lessons at the approved ICS Al Mushrif training location.";
+
+const copy = {
+  ar: {
+    breadcrumbAria: "مسار الصفحة",
+    breadcrumbCurrent: "كوتش أيمن",
+    eyebrow: "مدرب سباحة · أبوظبي",
+    title: "كوتش أيمن — تدريب سباحة في أبوظبي",
+    intro:
+      "يقدّم كوتش أيمن تدريب السباحة في أبوظبي. يعتمد أسلوبه على الوضوح والانضباط والتدرج الهادئ، ليساعد المتدرب على فهم الماء وتحسين التحكم في الجسم وبناء ثقة تدوم خطوة بخطوة.",
+    cta: "احجز تقييمك الأولي المجاني عبر واتساب",
+    programs: "استكشف البرامج",
+    lessons: "دروس السباحة في أبوظبي",
+    imageAlt: "كوتش أيمن، مدرب سباحة في أبوظبي",
+    caption: "كوتش أيمن · Relax Fix UAE · أبوظبي",
+    glanceTitle: "لمحة سريعة",
+    glance: [
+      ["الخبرة", "تدريب سباحة في أبوظبي"],
+      ["اللغات", "العربية والإنجليزية"],
+      ["صيغ الحصص", "خاصة ومجموعات صغيرة"],
+      ["حجم المجموعة", "حتى 4 متدربين"],
+      ["المنطقة", "أبوظبي، الإمارات"],
+    ],
+    approachTitle: "أسلوب التدريب",
+    approach: [
+      {
+        title: "نقطة بداية واضحة",
+        body: "يبدأ المسار بفهم مستوى المتدرب الحالي وهدفه قبل تأكيد البرنامج المناسب.",
+      },
+      {
+        title: "تدرج هادئ",
+        body: "تُبنى الثقة في الماء تدريجيًا دون دفع المتدرب إلى حركات لا يكون مستعدًا لها.",
+      },
+      {
+        title: "تركيز في التوجيه",
+        body: "الحصص الخاصة والمجموعات الصغيرة تتيح توجيهًا أوضح، مع حد أقصى أربعة متدربين في المجموعة.",
+      },
+    ],
+    locationsTitle: "مواقع تدريب كوتش أيمن",
+    locationLine: "أبوظبي · تفاصيل موقع التدريب ورابط Google Maps",
+    whatsappMessage: "مرحبًا، أريد حجز تقييم أولي مجاني لتدريب السباحة مع كوتش أيمن.",
+  },
+  en: {
+    breadcrumbAria: "Breadcrumb",
+    breadcrumbCurrent: "Coach Ayman",
+    eyebrow: "Swimming Coach · Abu Dhabi",
+    title: "Coach Ayman — Swimming Coaching in Abu Dhabi",
+    intro:
+      "Coach Ayman provides swimming coaching in Abu Dhabi. His coaching approach focuses on clarity, discipline and calm progression, helping learners understand the water, improve body control and build lasting confidence step by step.",
+    cta: "Book your free initial assessment via WhatsApp",
+    programs: "View programs",
+    lessons: "Swimming lessons in Abu Dhabi",
+    imageAlt: "Coach Ayman, swimming coach at Relax Fix UAE in Abu Dhabi",
+    caption: "Coach Ayman · Relax Fix UAE · Abu Dhabi",
+    glanceTitle: "At a glance",
+    glance: [
+      ["Experience", "Swimming coaching in Abu Dhabi"],
+      ["Languages", "Arabic & English"],
+      ["Lesson formats", "Private & small group"],
+      ["Group capacity", "Up to 4 learners"],
+      ["Area", "Abu Dhabi, UAE"],
+    ],
+    approachTitle: "Coaching approach",
+    approach: [
+      {
+        title: "Clear starting point",
+        body: "The learning path starts by understanding the learner’s current level and goal before confirming the right lesson path.",
+      },
+      {
+        title: "Calm progression",
+        body: "Water confidence is built progressively rather than by rushing the learner through movements before they are ready.",
+      },
+      {
+        title: "Focused coaching",
+        body: "Private lessons and small groups allow clearer guidance, with group capacity limited to four learners.",
+      },
+    ],
+    locationsTitle: "Coach Ayman training locations",
+    locationLine: "Abu Dhabi · View training-location details and Google Maps link",
+    whatsappMessage:
+      "Hello, I would like to book a free initial assessment for swimming coaching with Coach Ayman.",
+  },
+} as const;
 
 export const Route = createFileRoute("/coach-ayman")({
   head: () => {
@@ -23,7 +106,12 @@ export const Route = createFileRoute("/coach-ayman")({
           description: DESCRIPTION,
           jobTitle: "Swimming Coach",
           worksFor: { "@id": `${SITE_URL}/#organization` },
-          knowsAbout: ["Swimming coaching", "Water confidence", "Beginner swimming", "Kids swimming lessons"],
+          knowsAbout: [
+            "Swimming coaching",
+            "Water confidence",
+            "Beginner swimming",
+            "Kids swimming lessons",
+          ],
           areaServed: { "@type": "City", name: "Abu Dhabi" },
         },
         {
@@ -67,7 +155,10 @@ export const Route = createFileRoute("/coach-ayman")({
         { property: "og:url", content: PAGE_URL },
         { property: "og:site_name", content: "Relax Fix UAE" },
         { property: "og:image", content: COACH_IMAGE_URL },
-        { property: "og:image:alt", content: "Coach Ayman, swimming coach at Relax Fix UAE in Abu Dhabi" },
+        {
+          property: "og:image:alt",
+          content: "Coach Ayman, swimming coach at Relax Fix UAE in Abu Dhabi",
+        },
         { property: "og:image:type", content: "image/webp" },
         { name: "twitter:card", content: "summary_large_image" },
         { name: "twitter:image", content: COACH_IMAGE_URL },
@@ -80,32 +171,54 @@ export const Route = createFileRoute("/coach-ayman")({
 });
 
 function CoachAymanPage() {
-  const whatsapp = operationalWhatsAppUrl(
-    "Hello, I would like to book a free initial assessment for swimming coaching with Coach Ayman.",
-  );
+  const { lang, dir } = useLang();
+  const isArabic = lang === "ar";
+  const text = copy[lang];
+  const whatsapp = operationalWhatsAppUrl(text.whatsappMessage);
+  const homeHref = isArabic ? "/" : "/en";
+  const programsHref = isArabic ? "/#programs" : "/en#programs";
 
   return (
-    <main className="mx-auto max-w-5xl px-5 py-12 sm:px-6">
-      <nav aria-label="Breadcrumb" className="mb-6 text-sm text-muted-foreground">
-        <Link to="/" className="font-semibold text-primary hover:underline">Relax Fix UAE</Link>
+    <main
+      lang={isArabic ? "ar-AE" : "en-AE"}
+      dir={dir}
+      className="mx-auto max-w-5xl px-5 py-12 sm:px-6"
+    >
+      <nav aria-label={text.breadcrumbAria} className="mb-6 text-sm text-muted-foreground">
+        <Link to={homeHref} className="font-semibold text-primary hover:underline">
+          Relax Fix UAE
+        </Link>
         <span aria-hidden="true"> · </span>
-        <span>Coach Ayman</span>
+        <span>{text.breadcrumbCurrent}</span>
       </nav>
 
       <section className="grid gap-8 lg:grid-cols-[1.2fr_.8fr] lg:items-start">
         <div>
-          <p className="text-sm font-black text-primary">Swimming Coach · Abu Dhabi</p>
-          <h1 className="mt-3 text-4xl font-black tracking-tight sm:text-5xl">Coach Ayman — Swimming Coaching in Abu Dhabi</h1>
-          <p className="mt-6 text-lg leading-8 text-muted-foreground">
-            Coach Ayman provides swimming coaching in Abu Dhabi. His coaching approach focuses on clarity, discipline and calm progression, helping learners understand the water, improve body control and build lasting confidence step by step.
-          </p>
-          <p lang="ar" dir="rtl" className="mt-5 rounded-2xl border border-border bg-muted/40 p-5 text-lg leading-8">
-            كوتش أيمن يقدم تدريب السباحة في أبوظبي. أسلوب التدريب يعتمد على الوضوح والانضباط والهدوء، مع بناء الثقة في الماء خطوة بخطوة حسب نقطة بداية كل متدرب.
-          </p>
+          <p className="text-sm font-black text-primary">{text.eyebrow}</p>
+          <h1 className="mt-3 text-4xl font-black tracking-tight sm:text-5xl">{text.title}</h1>
+          <p className="mt-6 text-lg leading-8 text-muted-foreground">{text.intro}</p>
           <div className="mt-7 flex flex-wrap gap-3">
-            <a href={whatsapp} target="_blank" rel="noreferrer" onClick={() => emitPublicCtaClick("booking_section_whatsapp", "en")} className="rounded-xl bg-deep px-5 py-3 font-black text-white">Book your free initial assessment via WhatsApp</a>
-            <a href="/en#programs" className="rounded-xl border border-border px-5 py-3 font-black hover:bg-muted">View programs</a>
-            <Link to="/swimming-lessons-abu-dhabi" className="rounded-xl border border-border px-5 py-3 font-black hover:bg-muted">Swimming lessons in Abu Dhabi</Link>
+            <a
+              href={whatsapp}
+              target="_blank"
+              rel="noreferrer"
+              onClick={() => emitPublicCtaClick("booking_section_whatsapp", lang)}
+              className="rounded-xl bg-deep px-5 py-3 font-black text-white"
+            >
+              {text.cta}
+            </a>
+            <a
+              href={programsHref}
+              className="rounded-xl border border-border px-5 py-3 font-black hover:bg-muted"
+            >
+              {text.programs}
+            </a>
+            <Link
+              to="/swimming-lessons-abu-dhabi"
+              className="rounded-xl border border-border px-5 py-3 font-black hover:bg-muted"
+            >
+              {text.lessons}
+            </Link>
           </div>
         </div>
 
@@ -113,7 +226,7 @@ function CoachAymanPage() {
           <figure className="overflow-hidden rounded-3xl border border-border bg-card shadow-sm">
             <img
               src="/coach-ayman.webp"
-              alt="Coach Ayman, swimming coach at Relax Fix UAE in Abu Dhabi"
+              alt={text.imageAlt}
               width={600}
               height={750}
               className="aspect-[4/5] w-full object-cover"
@@ -121,39 +234,52 @@ function CoachAymanPage() {
               decoding="async"
             />
             <figcaption className="px-5 py-4 text-sm font-bold text-muted-foreground">
-              Coach Ayman · Relax Fix UAE · Abu Dhabi
+              {text.caption}
             </figcaption>
           </figure>
 
           <aside className="rounded-3xl border border-border bg-card p-6 shadow-sm">
-            <h2 className="text-xl font-black">At a glance</h2>
+            <h2 className="text-xl font-black">{text.glanceTitle}</h2>
             <dl className="mt-5 space-y-4 text-sm">
-              <div><dt className="font-bold text-muted-foreground">Experience</dt><dd className="mt-1 font-black">Swimming coaching in Abu Dhabi</dd></div>
-              <div><dt className="font-bold text-muted-foreground">Languages</dt><dd className="mt-1 font-black">Arabic & English</dd></div>
-              <div><dt className="font-bold text-muted-foreground">Lesson formats</dt><dd className="mt-1 font-black">Private & small group</dd></div>
-              <div><dt className="font-bold text-muted-foreground">Group capacity</dt><dd className="mt-1 font-black">Up to 4 learners</dd></div>
-              <div><dt className="font-bold text-muted-foreground">Area</dt><dd className="mt-1 font-black">Abu Dhabi, UAE</dd></div>
+              {text.glance.map(([label, value]) => (
+                <div key={label}>
+                  <dt className="font-bold text-muted-foreground">{label}</dt>
+                  <dd className="mt-1 font-black">{value}</dd>
+                </div>
+              ))}
             </dl>
           </aside>
         </div>
       </section>
 
       <section className="mt-16">
-        <h2 className="text-3xl font-black">Coaching approach</h2>
+        <h2 className="text-3xl font-black">{text.approachTitle}</h2>
         <div className="mt-6 grid gap-5 md:grid-cols-3">
-          <article className="rounded-2xl border border-border p-6"><h3 className="font-black">Clear starting point</h3><p className="mt-3 leading-7 text-muted-foreground">The learning path starts by understanding the learner’s current level and goal before confirming the right lesson path.</p></article>
-          <article className="rounded-2xl border border-border p-6"><h3 className="font-black">Calm progression</h3><p className="mt-3 leading-7 text-muted-foreground">Water confidence is built progressively rather than by rushing the learner through movements before they are ready.</p></article>
-          <article className="rounded-2xl border border-border p-6"><h3 className="font-black">Focused coaching</h3><p className="mt-3 leading-7 text-muted-foreground">Private lessons and small groups allow clearer guidance, with group capacity limited to four learners.</p></article>
+          {text.approach.map((item) => (
+            <article key={item.title} className="rounded-2xl border border-border p-6">
+              <h3 className="font-black">{item.title}</h3>
+              <p className="mt-3 leading-7 text-muted-foreground">{item.body}</p>
+            </article>
+          ))}
         </div>
       </section>
 
       <section className="mt-16">
-        <h2 className="text-3xl font-black">Coach Ayman training locations</h2>
-        <div className="mt-6 grid gap-4 sm:grid-cols-2">
+        <h2 className="text-3xl font-black">{text.locationsTitle}</h2>
+        <div
+          className={`mt-6 grid gap-4 ${TRAINING_LOCATIONS.length > 1 ? "sm:grid-cols-2" : "max-w-xl"}`}
+        >
           {TRAINING_LOCATIONS.map((location) => (
-            <Link key={location.id} to="/locations/$locationId" params={{ locationId: location.id }} className="rounded-2xl border border-border bg-card p-5 transition hover:border-primary hover:bg-primary/5">
-              <h3 className="font-black">{location.displayName}</h3>
-              <p className="mt-2 text-sm text-muted-foreground">Abu Dhabi · View training-location details and Google Maps link</p>
+            <Link
+              key={location.id}
+              to="/locations/$locationId"
+              params={{ locationId: location.id }}
+              className="rounded-2xl border border-border bg-card p-5 transition hover:border-primary hover:bg-primary/5"
+            >
+              <h3 className="font-black" dir="ltr">
+                {location.displayName}
+              </h3>
+              <p className="mt-2 text-sm text-muted-foreground">{text.locationLine}</p>
             </Link>
           ))}
         </div>

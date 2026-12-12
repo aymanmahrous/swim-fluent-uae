@@ -53,20 +53,35 @@ if (!bannerSource.includes("setOpen(true)")) {
   throw new Error("consent-tests: consent settings must be reopenable (setOpen(true))");
 }
 
-// 7. Verify bridge starts with consent denied
+// 7. Verify the saved choice is read on page load
+if (!bridgeSource.includes("readStoredAnalyticsConsentDecision();")) {
+  throw new Error("consent-tests: bridge must read the saved consent choice on mount");
+}
+if (!bridgeSource.includes('storedDecision === "accepted"')) {
+  throw new Error("consent-tests: bridge must apply a saved accepted choice");
+}
 if (!bridgeSource.includes("denyAnalyticsConsent();")) {
-  throw new Error("consent-tests: bridge must deny analytics consent on mount");
+  throw new Error("consent-tests: bridge must deny analytics consent when not accepted");
+}
+if (!bannerSource.includes("readStoredAnalyticsConsentDecision();")) {
+  throw new Error("consent-tests: banner must read the saved consent choice before opening");
 }
 
-// 8. Verify bridge grants on accepted, denies on rejected
+// 8. Verify the choice is persisted and the bridge grants/denies it
+if (!bridgeSource.includes("ANALYTICS_CONSENT_STORAGE_KEY")) {
+  throw new Error("consent-tests: durable consent storage key is missing");
+}
+if (!bridgeSource.includes("window.localStorage.getItem")) {
+  throw new Error("consent-tests: saved consent choice is not read from localStorage");
+}
+if (!bridgeSource.includes("window.localStorage.setItem")) {
+  throw new Error("consent-tests: consent choice is not saved to localStorage");
+}
 if (!bridgeSource.includes('decision === "accepted"')) {
   throw new Error('consent-tests: bridge must check for "accepted" decision');
 }
 if (!bridgeSource.includes("grantAnalyticsConsent();")) {
   throw new Error("consent-tests: bridge must grant analytics consent on accepted");
-}
-if (!bridgeSource.includes("denyAnalyticsConsent();")) {
-  throw new Error("consent-tests: bridge must deny analytics consent when not accepted");
 }
 
 // 9. Verify both components are mounted in root
@@ -77,12 +92,23 @@ if (!rootSource.includes("<ConsentBanner />")) {
   throw new Error("consent-tests: ConsentBanner is not mounted in root");
 }
 
-// 10. Verify no forbidden persistence patterns
-const forbidden = ["localStorage", "sessionStorage", "document.cookie", "cookieStore", "indexedDB"];
+// 10. Verify only the approved preference storage is used
+const forbidden = ["sessionStorage", "document.cookie", "cookieStore", "indexedDB"];
 for (const term of forbidden) {
   if (bannerSource.includes(term) || bridgeSource.includes(term)) {
     throw new Error(`consent-tests: forbidden persistence pattern found: ${JSON.stringify(term)}`);
   }
+}
+
+// 11. Verify the footer owns the reopen control instead of a floating pill
+if (!rootSource.includes("openAnalyticsConsentSettings")) {
+  throw new Error("consent-tests: footer measurement-settings control is missing");
+}
+if (!rootSource.includes('tr("measurementSettings")')) {
+  throw new Error("consent-tests: footer measurement-settings label is missing");
+}
+if (bannerSource.includes("fixed bottom-[calc(5.75rem")) {
+  throw new Error("consent-tests: floating consent settings pill must not remain");
 }
 
 console.log("Consent tests verification passed.");

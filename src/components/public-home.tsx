@@ -26,6 +26,15 @@ import heroImg from "../assets/hero-pool.jpg";
 import heroWebp from "../assets/hero-pool.webp";
 import { useLang, type TranslationKey } from "../lib/i18n";
 import {
+  bookingCategoryLabel,
+  bookingDateLabel,
+  bookingGenderLabel,
+  bookingTimeLabel,
+  bookingTrainingLabel,
+  categoriesForGender,
+  isCategoryCompatible,
+} from "../lib/booking-format";
+import {
   buildWhatsAppMessage,
   generateSlotsForDubaiDate,
   type Booking,
@@ -134,6 +143,7 @@ function Home() {
         ? Boolean(
             form.gender &&
               form.category &&
+              isCategoryCompatible(form.gender, form.category) &&
               form.location &&
               (!isOther || form.otherLocation.trim().length >= 2) &&
               form.swamBefore &&
@@ -143,6 +153,25 @@ function Home() {
         : step === 3
           ? Boolean(form.requestedDate && form.slot)
           : form.agree;
+
+  const missingLabels: string[] = [];
+  if (step === 1) {
+    if (form.name.trim().length < 2) missingLabels.push(tr("fullName"));
+    if (!form.phone.trim()) missingLabels.push(tr("phone"));
+  } else if (step === 2) {
+    if (!form.gender) missingLabels.push(tr("gender"));
+    if (!form.category) missingLabels.push(tr("category"));
+    if (!form.location) missingLabels.push(tr("neighborhood"));
+    if (isOther && form.otherLocation.trim().length < 2) missingLabels.push(tr("otherLabel"));
+    if (!form.swamBefore) missingLabels.push(tr("swamBefore"));
+    if (!form.afraid) missingLabels.push(tr("afraid"));
+    if (!form.trainingType) missingLabels.push(tr("trainingType"));
+  } else if (step === 3) {
+    if (!form.requestedDate) missingLabels.push(tr("selectDate"));
+    if (!form.slot) missingLabels.push(tr("slot"));
+  } else if (!form.agree) {
+    missingLabels.push(tr("agree"));
+  }
 
   function goNext() {
     if (!canContinue) return;
@@ -280,7 +309,11 @@ function Home() {
                 <Metric
                   icon={CalendarDays}
                   label={tr("session")}
-                  value={`${settings.sessionDurationMinutes} min`}
+                  value={
+                  lang === "ar"
+                    ? `${settings.sessionDurationMinutes} دقيقة`
+                    : `${settings.sessionDurationMinutes} min`
+                }
                 />
                 <Metric icon={Target} label={tr("abuDhabi")} value={tr("coverage")} />
                 <Metric icon={Award} label={tr("coachTitle")} value={tr("feat1")} />
@@ -428,6 +461,7 @@ function Home() {
             <SectionEyebrow>{offer}</SectionEyebrow>
             <h2 className="mt-4 text-3xl font-black sm:text-5xl">{tr("bookSession")}</h2>
             <p className="mt-4 text-muted-foreground">{tr("wizardIntro")}</p>
+            <p className="mt-2 text-xs font-semibold text-muted-foreground">{tr("requiredHint")}</p>
           </div>
 
           <div className="mt-10 overflow-hidden rounded-[2rem] border border-border bg-card shadow-elegant">
@@ -470,7 +504,19 @@ function Home() {
                   )}
                   {step === 4 && <ConfirmStep form={form} setForm={setForm} />}
 
-                  <div className="mt-10 flex items-center justify-between gap-3 border-t border-border pt-6">
+                  {!canContinue && (
+                    <p
+                      id="booking-required-guidance"
+                      className="mt-8 rounded-xl border border-amber-300/70 bg-amber-50 px-4 py-3 text-sm font-semibold leading-6 text-amber-900"
+                      aria-live="polite"
+                    >
+                      {tr("completeRequired")}{" "}
+                      {missingLabels.length > 0
+                        ? missingLabels.join(lang === "ar" ? "، " : ", ")
+                        : tr("requiredHint")}
+                    </p>
+                  )}
+                  <div className="mt-6 flex items-center justify-between gap-3 border-t border-border pt-6">
                     <button
                       type="button"
                       onClick={() => setStep((current) => Math.max(1, current - 1))}
@@ -484,6 +530,7 @@ function Home() {
                         type="button"
                         onClick={goNext}
                         disabled={!canContinue}
+                        aria-describedby={!canContinue ? "booking-required-guidance" : undefined}
                         className="inline-flex items-center gap-2 rounded-xl bg-deep px-6 py-3 text-sm font-black text-white transition hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-40"
                       >
                         {tr("next")} <ArrowRight className="h-4 w-4 rtl:rotate-180" />
@@ -492,6 +539,7 @@ function Home() {
                       <button
                         type="submit"
                         disabled={!canContinue || isSubmitting || !settingsReady}
+                        aria-describedby={!canContinue ? "booking-required-guidance" : undefined}
                         className="inline-flex items-center gap-2 rounded-xl gradient-gold px-6 py-3 text-sm font-black text-deep shadow-gold transition hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-40"
                       >
                         {isSubmitting ? (lang === "ar" ? "جارٍ الحفظ..." : "Saving...") : tr("submit")}
@@ -508,8 +556,7 @@ function Home() {
 
       <section id="faq" className="mx-auto max-w-4xl px-6 py-24">
         <div className="mx-auto max-w-3xl text-center">
-          <SectionEyebrow>{tr("faqTitle")}</SectionEyebrow>
-          <h2 className="mt-4 text-3xl font-black sm:text-5xl">{tr("faqTitle")}</h2>
+          <h2 className="text-3xl font-black sm:text-5xl">{tr("faqTitle")}</h2>
         </div>
         <div className="mt-10 space-y-3">
           {(["1", "2", "3", "4", "5", "6", "7"] as const).map((index) => (
@@ -575,7 +622,7 @@ function WizardProgress({ step }: { step: number }) {
               >
                 {complete ? <Check className="h-4 w-4" /> : number}
               </div>
-              <div className={`mt-2 hidden text-xs font-bold sm:block ${active ? "text-foreground" : "text-muted-foreground"}`}>
+              <div className={`mt-2 text-[10px] font-bold leading-tight sm:text-xs ${active ? "text-foreground" : "text-muted-foreground"}`}>
                 {tr(label)}
               </div>
             </div>
@@ -635,24 +682,39 @@ function AboutStep({ form, setForm }: StepProps) {
 function ProfileGoalStep({ form, setForm, locations }: StepProps & { locations: string[] }) {
   const { tr } = useLang();
   const isOther = form.location === "Other";
+  const categoryOptions: Array<[string, string]> = categoriesForGender(form.gender).map(
+    (value) => [
+      value,
+      value === "Boy" ? tr("boy") : value === "Girl" ? tr("girl") : tr("adult"),
+    ],
+  );
   return (
     <div className="space-y-7 animate-float-in">
-      <ChoiceGroup
-        label={tr("gender")}
-        name="gender"
-        value={form.gender}
-        options={[["Male", tr("male")], ["Female", tr("female")]]}
-        onChange={(gender) => setForm((value) => ({ ...value, gender }))}
-      />
+      <div>
+        <ChoiceGroup
+          label={tr("gender")}
+          name="gender"
+          value={form.gender}
+          options={[["Male", tr("male")], ["Female", tr("female")]]}
+          onChange={(gender) =>
+            setForm((value) => ({
+              ...value,
+              gender,
+              category: isCategoryCompatible(gender, value.category) ? value.category : "",
+            }))
+          }
+        />
+        {!form.gender && (
+          <p className="mt-2 text-xs font-semibold text-muted-foreground">
+            {tr("selectGenderFirst")}
+          </p>
+        )}
+      </div>
       <ChoiceGroup
         label={tr("category")}
         name="category"
         value={form.category}
-        options={[
-          ["Boy", tr("boy")],
-          ["Girl", tr("girl")],
-          ["Adult", tr("adult")],
-        ]}
+        options={categoryOptions}
         onChange={(category) => setForm((value) => ({ ...value, category }))}
       />
       <div>
@@ -762,6 +824,11 @@ function TimeStep({
       </fieldset>
       <fieldset>
         <legend className={labelClass}>{tr("slot")} *</legend>
+        {!form.requestedDate && (
+          <p className="mb-3 rounded-xl bg-muted/60 px-4 py-3 text-xs font-semibold text-muted-foreground">
+            {tr("selectDateFirst")}
+          </p>
+        )}
         <div className="grid grid-cols-3 gap-2 sm:grid-cols-5">
           {slots.map((slot) => (
             <button
@@ -769,13 +836,13 @@ function TimeStep({
               key={slot}
               aria-pressed={form.slot === slot}
               onClick={() => setForm((value) => ({ ...value, slot }))}
-              className={`rounded-xl border-2 px-3 py-3 font-mono text-sm font-bold transition ${
+              className={`rounded-xl border-2 px-3 py-3 text-sm font-bold transition ${
                 form.slot === slot
                   ? "border-deep bg-deep text-white"
                   : "border-border bg-background hover:border-primary"
               }`}
             >
-              {slot}
+              {bookingTimeLabel(slot, lang)}
             </button>
           ))}
         </div>
@@ -785,15 +852,16 @@ function TimeStep({
 }
 
 function ConfirmStep({ form, setForm }: StepProps) {
-  const { tr } = useLang();
+  const { tr, lang } = useLang();
   const summary = [
     [tr("fullName"), form.name],
     [tr("phone"), form.phone],
-    [tr("category"), form.category],
+    [tr("gender"), bookingGenderLabel(form.gender, lang)],
+    [tr("category"), bookingCategoryLabel(form.category, lang)],
     [tr("neighborhood"), form.location === "Other" ? form.otherLocation : form.location],
-    [tr("trainingType"), form.trainingType],
-    [tr("selectDate"), form.requestedDate],
-    [tr("slot"), form.slot],
+    [tr("trainingType"), bookingTrainingLabel(form.trainingType, lang)],
+    [tr("selectDate"), bookingDateLabel(form.requestedDate, lang)],
+    [tr("slot"), bookingTimeLabel(form.slot, lang)],
   ];
   return (
     <div className="space-y-6 animate-float-in">

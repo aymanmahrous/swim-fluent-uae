@@ -8,7 +8,7 @@ const whatsappSurfaceContracts = [
   ["src/components/revenue-sections.tsx", 'emitPublicCtaClick("booking_section_whatsapp", lang)'],
   ["src/components/public-home.tsx", 'emitPublicCtaClick("booking_section_whatsapp", lang)'],
   ["src/components/sales-assistant.tsx", 'emitPublicCtaClick("floating_whatsapp"'],
-  ["src/routes/locations.$locationId.tsx", 'emitPublicCtaClick("booking_section_whatsapp", "ar")'],
+  ["src/routes/locations.$locationId.tsx", 'emitPublicCtaClick("booking_section_whatsapp", lang)'],
 ];
 
 const requiredEventFragments = [

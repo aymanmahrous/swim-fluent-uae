@@ -10,6 +10,11 @@ export const t = {
   slogan: { ar: "كوتش أيمن معكم.. فلا خوف عليكم!", en: "Coach Ayman is with you — fear stays behind." },
   offer: { ar: "احجز تقييمك الأولي المجاني عبر واتساب", en: "Book your free initial assessment via WhatsApp" },
   book: { ar: "ابدأ رحلة السباحة", en: "Start Your Swim Journey" },
+  bookNow: { ar: "احجز الآن", en: "Book now" },
+  menu: { ar: "القائمة", en: "Menu" },
+  closeMenu: { ar: "إغلاق القائمة", en: "Close menu" },
+  privacy: { ar: "سياسة الخصوصية", en: "Privacy policy" },
+  measurementSettings: { ar: "إعدادات القياس", en: "Measurement settings" },
   home: { ar: "الرئيسية", en: "Home" },
   admin: { ar: "لوحة التحكم", en: "Admin" },
   bookSession: { ar: "احجز تقييمك أو حصتك", en: "Book Your Assessment or Session" },
@@ -125,6 +130,10 @@ export const t = {
   coachBody: { ar: "أسلوب التدريب يجمع بين الوضوح والانضباط والهدوء. الهدف ليس تنفيذ حركة فقط، بل فهم الماء والسيطرة على الجسم وبناء ثقة يمكن الحفاظ عليها.", en: "The coaching approach combines clarity, discipline, and calm. The goal is not just to copy a movement, but to understand the water, control the body, and build lasting confidence." },
   coachQuote: { ar: "الخوف لا يُكسر بالقوة. يُفهم أولاً، ثم نتحرك خطوة صحيحة بعد خطوة.", en: "Fear is not beaten by force. We understand it first, then take one correct step at a time." },
   wizardIntro: { ar: "أربع خطوات قصيرة تساعدنا على فهمك قبل التواصل.", en: "Four short steps help us understand you before we contact you." },
+  requiredHint: { ar: "الحقول المعلّمة بعلامة * مطلوبة قبل المتابعة.", en: "Fields marked with * are required before continuing." },
+  completeRequired: { ar: "أكمل الحقول المطلوبة:", en: "Complete the required fields:" },
+  selectGenderFirst: { ar: "اختر الجنس أولًا لتظهر لك الفئة المناسبة فقط.", en: "Choose gender first to see only the matching category." },
+  selectDateFirst: { ar: "اختر اليوم أولًا لعرض الأوقات المتاحة.", en: "Choose a day first to see available times." },
   stepAbout: { ar: "بياناتك", en: "About You" },
   stepProfile: { ar: "الحالة", en: "Profile" },
   stepProfileGoal: { ar: "الحالة والتدريب", en: "Profile & Coaching" },
@@ -171,6 +180,26 @@ interface LangProviderProps {
 }
 
 const LangCtx = createContext<Ctx | null>(null);
+const LAST_PUBLIC_LANGUAGE_KEY = "relaxfix:public-language";
+
+function savedLanguage(key: string): Lang | null {
+  if (typeof window === "undefined") return null;
+  try {
+    const value = localStorage.getItem(key);
+    return value === "ar" || value === "en" ? value : null;
+  } catch {
+    return null;
+  }
+}
+
+function storeLanguage(key: string, value: Lang): void {
+  if (typeof window === "undefined") return;
+  try {
+    localStorage.setItem(key, value);
+  } catch {
+    // The language still applies to this page view when storage is unavailable.
+  }
+}
 
 export function LangProvider({
   children,
@@ -182,10 +211,11 @@ export function LangProvider({
   useEffect(() => {
     if (!persistPreference) {
       setLangState(initialLang);
+      storeLanguage(LAST_PUBLIC_LANGUAGE_KEY, initialLang);
       return;
     }
-    const saved = (typeof window !== "undefined" && localStorage.getItem("lang")) as Lang | null;
-    if (saved === "ar" || saved === "en") setLangState(saved);
+    const remembered = savedLanguage(LAST_PUBLIC_LANGUAGE_KEY) ?? savedLanguage("lang");
+    if (remembered) setLangState(remembered);
   }, [initialLang, persistPreference]);
 
   useEffect(() => {
@@ -196,7 +226,10 @@ export function LangProvider({
 
   const setLang = (l: Lang) => {
     setLangState(l);
-    if (persistPreference && typeof window !== "undefined") localStorage.setItem("lang", l);
+    if (persistPreference) {
+      storeLanguage("lang", l);
+      storeLanguage(LAST_PUBLIC_LANGUAGE_KEY, l);
+    }
   };
 
   const tr = (key: TranslationKey) => t[key]?.[lang] ?? String(key);
