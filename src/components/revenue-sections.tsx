@@ -35,6 +35,7 @@ export function RevenueSections() {
         assessmentCta: "احجز تقييمك الأولي المجاني عبر واتساب",
         locationFacility: "مسابح بدرجة حرارة متحكم بها + توفر محدود",
         locationsTrust: "داخل مدرسة ICS المشرف - بيئة آمنة ومغلقة للأطفال",
+        locationsEyebrow: "أبوظبي · المشرف",
         locations: "موقع التدريب",
         locationsIntro: "موقع التدريب المعتمد حاليًا هو ICS Al Mushrif. أرسل طلب تقييم أولي وسنراجع مستوى المتدرب وتوفر الموقع والموعد قبل تأكيد الحجز.",
         swimmingLessonsLink: "دروس السباحة في أبوظبي",
@@ -61,6 +62,7 @@ export function RevenueSections() {
         assessmentCta: "Book your free initial assessment via WhatsApp",
         locationFacility: "Temperature-controlled pools + limited availability",
         locationsTrust: "Inside ICS Al Mushrif — a safe, enclosed environment for children",
+        locationsEyebrow: "Abu Dhabi · Al Mushrif",
         locations: "Training location",
         locationsIntro: "The currently approved training location is ICS Al Mushrif. Submit an initial assessment request and we will review the learner’s level, location availability and appointment time before confirming the booking.",
         swimmingLessonsLink: "Swimming lessons in Abu Dhabi",
@@ -124,7 +126,7 @@ export function RevenueSections() {
 
       <section id="locations" className="mx-auto max-w-7xl px-6 py-24">
         <div className="max-w-3xl">
-          <p className="text-xs font-black uppercase tracking-[0.2em] text-deep">{copy.locations}</p>
+          <p className="text-xs font-black uppercase tracking-[0.2em] text-deep">{copy.locationsEyebrow}</p>
           <h2 className="mt-4 text-3xl font-black sm:text-5xl">{copy.locations}</h2>
           <p className="mt-5 text-base leading-8 text-muted-foreground">{copy.locationsIntro}</p>
           <p className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-sm font-black">
@@ -137,7 +139,7 @@ export function RevenueSections() {
           </p>
           <p className="mt-3 text-sm font-bold leading-7 text-deep">{copy.locationsTrust}</p>
         </div>
-        <div className="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+        <div className={`mt-10 grid gap-5 ${TRAINING_LOCATIONS.length > 1 ? "md:grid-cols-2 xl:grid-cols-3" : "max-w-xl"}`}>
           {TRAINING_LOCATIONS.map((location) => {
             const status = statusCopy[location.status];
             const message = isArabic
