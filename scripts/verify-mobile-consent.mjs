@@ -16,25 +16,28 @@ if (!bannerZMatch) {
 const bannerZ = parseInt(bannerZMatch[1], 10);
 if (bannerZ < 60) {
   throw new Error(
-    `mobile-consent: consent banner z-index (${bannerZ}) must be high enough to appear above the mobile bar`
+    `mobile-consent: consent banner z-index (${bannerZ}) must be high enough to appear above the mobile bar`,
   );
 }
 
-// 2. Verify consent banner is positioned above mobile conversion bar
+// 2. Verify consent banner sits above the mobile conversion bar
 // Mobile bar uses z-50 (50), banner must be higher
 const mobileBarZ = mobileBarZMatchResult ? parseInt(mobileBarZMatchResult[1], 10) : 50;
 if (bannerZ <= mobileBarZ) {
   throw new Error(
-    `mobile-consent: consent banner z-index (${bannerZ}) must exceed mobile conversion bar z-index (${mobileBarZ})`
+    `mobile-consent: consent banner z-index (${bannerZ}) must exceed mobile conversion bar z-index (${mobileBarZ})`,
   );
 }
 
-// 3. Verify banner has a safe-area-aware bottom offset to avoid overlapping mobile bar
-// The mobile bar is fixed at bottom-0, so the banner needs a bottom offset of at least
-// bottom-24 (6rem) worth of clearance on mobile, accounting for the device safe area.
-if (!bannerSource.includes("bottom-[calc(5.75rem+env(safe-area-inset-bottom))]") && !bannerSource.includes("bottom-24")) {
+// 3. Verify the banner is anchored below the sticky header, clear of hero CTAs
+if (!bannerSource.includes("top-[calc(4.5rem+0.5rem)]")) {
   throw new Error(
-    "mobile-consent: consent banner must use a safe-area-aware bottom offset on mobile to avoid overlapping the mobile conversion bar"
+    "mobile-consent: consent banner must sit below the sticky header and clear of hero CTAs",
+  );
+}
+if (bannerSource.includes("bottom-[calc(5.75rem")) {
+  throw new Error(
+    "mobile-consent: consent banner must not overlap the mobile conversion bar or hero CTAs",
   );
 }
 
@@ -45,18 +48,16 @@ if (
   !bannerSource.includes("grid-cols-2")
 ) {
   throw new Error(
-    "mobile-consent: consent banner must stack controls on mobile and switch to a row layout on larger screens"
+    "mobile-consent: consent banner must stack controls on mobile and switch to a row layout on larger screens",
   );
 }
 
-// 5. Verify the settings/reopen button is accessible on mobile
-if (
-  !bannerSource.includes("fixed bottom-[calc(5.75rem+env(safe-area-inset-bottom))] start-3") &&
-  !bannerSource.includes("fixed bottom-24 start-4")
-) {
-  throw new Error(
-    "mobile-consent: the collapsed consent settings button must use a safe-area-aware mobile position"
-  );
+// 5. Verify the settings/reopen button lives in the footer, not over page actions
+if (!rootSource.includes("openAnalyticsConsentSettings")) {
+  throw new Error("mobile-consent: the footer must own the measurement-settings control");
+}
+if (bannerSource.includes("fixed bottom")) {
+  throw new Error("mobile-consent: consent settings must not float over hero CTAs");
 }
 
 // 6. Verify consent banner is mounted in root (applies to all pages including mobile)
@@ -84,7 +85,7 @@ if (
 // 9. Verify mobile bar does not bypass the public analytics boundary
 if (mobileBarSource.includes("window.gtag") || mobileBarSource.includes("ga(")) {
   throw new Error(
-    "mobile-consent: mobile conversion bar must not call gtag or ga() directly; use emitPublicCtaClick"
+    "mobile-consent: mobile conversion bar must not call gtag or ga() directly; use emitPublicCtaClick",
   );
 }
 

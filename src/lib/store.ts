@@ -1,3 +1,11 @@
+import {
+  bookingCategoryLabel,
+  bookingDateLabel,
+  bookingGenderLabel,
+  bookingTimeLabel,
+  bookingTrainingLabel,
+} from "./booking-format.ts";
+
 export interface Booking {
   id: string;
   createdAt: string;
@@ -45,8 +53,7 @@ export function generateSlotsForDubaiDate(dateString: string, duration = 45): st
 }
 
 export function buildWhatsAppMessage(booking: Booking, language: "ar" | "en" = "en"): string {
-  const location =
-    booking.location === "Other" ? `${booking.otherLocation}` : booking.location;
+  const location = booking.location === "Other" ? `${booking.otherLocation}` : booking.location;
 
   const message =
     language === "ar"
@@ -54,24 +61,24 @@ export function buildWhatsAppMessage(booking: Booking, language: "ar" | "en" = "
         `الخوف من الماء: ${booking.fearOfWater ? "نعم" : "لا"}\n` +
         `الاسم: ${booking.name}\n` +
         `الهاتف: ${booking.phone}\n` +
-        `الجنس: ${booking.gender}\n` +
-        `الفئة: ${booking.category}\n` +
+        `الجنس: ${bookingGenderLabel(booking.gender, "ar")}\n` +
+        `الفئة: ${bookingCategoryLabel(booking.category, "ar")}\n` +
         `الموقع: ${location}\n` +
         `سبح من قبل: ${booking.swamBefore ? "نعم" : "لا"}\n` +
-        `نوع التدريب: ${booking.trainingType}\n` +
-        `التاريخ المطلوب: ${booking.requestedDate}\n` +
-        `الوقت المبدئي: ${booking.slot}\n`
+        `نوع التدريب: ${bookingTrainingLabel(booking.trainingType, "ar")}\n` +
+        `التاريخ المطلوب: ${bookingDateLabel(booking.requestedDate, "ar")}\n` +
+        `الوقت المبدئي: ${bookingTimeLabel(booking.slot, "ar")}\n`
       : `New Assessment Request - Relax Fix UAE\n\n` +
         `Fear of water: ${booking.fearOfWater ? "Yes" : "No"}\n` +
         `Name: ${booking.name}\n` +
         `Phone: ${booking.phone}\n` +
-        `Gender: ${booking.gender}\n` +
-        `Category: ${booking.category}\n` +
+        `Gender: ${bookingGenderLabel(booking.gender, "en")}\n` +
+        `Category: ${bookingCategoryLabel(booking.category, "en")}\n` +
         `Location: ${location}\n` +
         `Swam before: ${booking.swamBefore ? "Yes" : "No"}\n` +
-        `Training: ${booking.trainingType}\n` +
-        `Requested date: ${booking.requestedDate}\n` +
-        `Preliminary time: ${booking.slot}\n`;
+        `Training: ${bookingTrainingLabel(booking.trainingType, "en")}\n` +
+        `Requested date: ${bookingDateLabel(booking.requestedDate, "en")}\n` +
+        `Preliminary time: ${bookingTimeLabel(booking.slot, "en")}\n`;
 
   return encodeURIComponent(message);
 }

@@ -6,16 +6,16 @@ const rootSource = readFileSync("src/routes/__root.tsx", "utf8");
 const analyticsSource = readFileSync("src/platform/public-analytics.ts", "utf8");
 
 const requiredBannerFragments = [
-  'ar: {',
-  'en: {',
+  "ar: {",
+  "en: {",
   '"السماح بالقياس"',
   '"رفض القياس"',
   '"Accept measurement"',
   '"Reject measurement"',
   'choose("accepted")',
   'choose("rejected")',
-  'setOpen(true)',
-  'decision &&',
+  "setOpen(true)",
+  "decision &&",
   'lang === "ar" ? "/privacy" : "/en/privacy"',
 ];
 
@@ -31,6 +31,10 @@ const requiredBridgeFragments = [
   "grantAnalyticsConsent();",
   "window.addEventListener(ANALYTICS_CONSENT_EVENT",
   "window.removeEventListener(ANALYTICS_CONSENT_EVENT",
+  "ANALYTICS_CONSENT_STORAGE_KEY",
+  "readStoredAnalyticsConsentDecision",
+  "window.localStorage.getItem",
+  "window.localStorage.setItem",
 ];
 
 for (const fragment of requiredBridgeFragments) {
@@ -40,7 +44,6 @@ for (const fragment of requiredBridgeFragments) {
 }
 
 const forbiddenFragments = [
-  "localStorage",
   "sessionStorage",
   "document.cookie",
   "cookieStore",
@@ -55,11 +58,24 @@ for (const fragment of forbiddenFragments) {
     bridgeSource.includes(fragment) ||
     rootSource.includes(fragment)
   ) {
-    throw new Error(`bilingual consent UI: forbidden persistence or activation ${JSON.stringify(fragment)}`);
+    throw new Error(
+      `bilingual consent UI: forbidden persistence or activation ${JSON.stringify(fragment)}`,
+    );
   }
 }
 
-if (!rootSource.includes("<AnalyticsConsentBridge />") || !rootSource.includes("<ConsentBanner />")) {
+for (const fragment of ["localStorage", "document.cookie", "cookieStore", "indexedDB"]) {
+  if (bannerSource.includes(fragment) || rootSource.includes(fragment)) {
+    throw new Error(
+      `bilingual consent UI: persistence must stay in the consent adapter ${JSON.stringify(fragment)}`,
+    );
+  }
+}
+
+if (
+  !rootSource.includes("<AnalyticsConsentBridge />") ||
+  !rootSource.includes("<ConsentBanner />")
+) {
   throw new Error("bilingual consent UI: root mounting contract is missing");
 }
 
@@ -68,7 +84,9 @@ for (const fragment of [
   'const productionAnalyticsEnabled = import.meta.env.VITE_ENABLE_GA4 === "true";',
 ]) {
   if (!analyticsSource.includes(fragment)) {
-    throw new Error(`bilingual consent UI: disabled-by-default gate is missing ${JSON.stringify(fragment)}`);
+    throw new Error(
+      `bilingual consent UI: disabled-by-default gate is missing ${JSON.stringify(fragment)}`,
+    );
   }
 }
 
@@ -78,7 +96,9 @@ for (const fragment of [
   "if (!configuration) return false;",
 ]) {
   if (!analyticsSource.includes(fragment)) {
-    throw new Error(`bilingual consent UI: consent-before-initialization gate is missing ${JSON.stringify(fragment)}`);
+    throw new Error(
+      `bilingual consent UI: consent-before-initialization gate is missing ${JSON.stringify(fragment)}`,
+    );
   }
 }
 

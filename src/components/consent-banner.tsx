@@ -1,8 +1,10 @@
-import { BarChart3, Settings2, X } from "lucide-react";
-import { useState } from "react";
+import { BarChart3, X } from "lucide-react";
+import { useEffect, useState } from "react";
 import { useLang } from "../lib/i18n";
 import {
+  ANALYTICS_CONSENT_OPEN_EVENT,
   publishAnalyticsConsentDecision,
+  readStoredAnalyticsConsentDecision,
   type AnalyticsConsentDecision,
 } from "./analytics-consent-bridge";
 
@@ -19,7 +21,6 @@ const copy = {
     accept: "السماح بالقياس",
     reject: "رفض القياس",
     privacy: "سياسة الخصوصية",
-    settings: "إعدادات القياس",
     close: "إغلاق إعدادات القياس",
   },
   en: {
@@ -29,7 +30,6 @@ const copy = {
     accept: "Accept measurement",
     reject: "Reject measurement",
     privacy: "Privacy policy",
-    settings: "Measurement settings",
     close: "Close measurement settings",
   },
 } as const;
@@ -37,9 +37,19 @@ const copy = {
 export function ConsentBanner() {
   const { lang } = useLang();
   const [decision, setDecision] = useState<ConsentChoice | null>(null);
-  const [open, setOpen] = useState(true);
+  const [open, setOpen] = useState(false);
   const text = copy[lang];
   const privacyHref = lang === "ar" ? "/privacy" : "/en/privacy";
+
+  useEffect(() => {
+    const storedDecision = readStoredAnalyticsConsentDecision();
+    setDecision(storedDecision);
+    setOpen(storedDecision === null);
+
+    const handleOpenSettings = () => setOpen(true);
+    window.addEventListener(ANALYTICS_CONSENT_OPEN_EVENT, handleOpenSettings);
+    return () => window.removeEventListener(ANALYTICS_CONSENT_OPEN_EVENT, handleOpenSettings);
+  }, []);
 
   const choose = (nextDecision: ConsentChoice) => {
     setDecision(nextDecision);
@@ -47,23 +57,11 @@ export function ConsentBanner() {
     setOpen(false);
   };
 
-  if (!open) {
-    return (
-      <button
-        type="button"
-        onClick={() => setOpen(true)}
-        className="fixed bottom-[calc(5.75rem+env(safe-area-inset-bottom))] start-3 z-[70] inline-flex min-h-11 items-center gap-2 rounded-full border border-border bg-background px-3 py-2 text-xs font-black shadow-xl transition hover:border-primary md:bottom-4 md:start-4"
-        aria-label={text.settings}
-      >
-        <Settings2 className="h-4 w-4" />
-        {text.settings}
-      </button>
-    );
-  }
+  if (!open) return null;
 
   return (
     <section
-      className="fixed inset-x-3 bottom-[calc(5.75rem+env(safe-area-inset-bottom))] z-[70] mx-auto max-w-2xl rounded-2xl border border-border bg-background/97 p-3 shadow-2xl backdrop-blur-xl sm:p-4 md:bottom-3"
+      className="fixed inset-x-3 top-[calc(4.5rem+0.5rem)] z-[70] mx-auto max-h-[calc(100vh-5.5rem)] max-w-2xl overflow-y-auto rounded-2xl border border-border bg-background/97 p-3 shadow-2xl backdrop-blur-xl sm:p-4 md:top-[calc(4.5rem+0.75rem)]"
       aria-label={text.title}
       role="region"
     >
@@ -85,7 +83,9 @@ export function ConsentBanner() {
               </button>
             )}
           </div>
-          <p className="mt-1 text-xs leading-5 text-muted-foreground sm:text-sm sm:leading-6">{text.description}</p>
+          <p className="mt-1 text-xs leading-5 text-muted-foreground sm:text-sm sm:leading-6">
+            {text.description}
+          </p>
           <div className="mt-3 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
             <button
               type="button"

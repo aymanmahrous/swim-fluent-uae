@@ -6,21 +6,54 @@ import {
 } from "../platform/public-business-config";
 import { emitPublicCtaClick } from "../platform/public-cta-events";
 import { SITE_URL } from "../platform/public-seo";
+import { useLang } from "../lib/i18n";
+
+const seoCopy = {
+  pageTitle: (name: string) => `تعليم السباحة في ${name}، أبوظبي | كوتش أيمن | Relax Fix UAE`,
+  description: (name: string) =>
+    `حصص سباحة وثقة مائية في ${name} بأبوظبي مع كوتش أيمن، بحصص خاصة أو مجموعات صغيرة بحد أقصى 4 متدربين، حسب التقييم والتوفر.`,
+  heading: (name: string) => `تعليم السباحة في ${name}، أبوظبي`,
+  body: (name: string) =>
+    `تدريب سباحة وثقة مائية في موقع ${name} داخل أبوظبي مع كوتش أيمن. تتوفر حصص خاصة أو مجموعات صغيرة بحد أقصى 4 متدربين، ويبدأ المسار بطلب تقييم أولي ثم مراجعة الموعد المناسب حسب التوفر.`,
+} as const;
 
 const copy = {
   ar: {
-    pageTitle: (name: string) => `تعليم السباحة في ${name}، أبوظبي | كوتش أيمن | Relax Fix UAE`,
-    description: (name: string) =>
-      `حصص سباحة وثقة مائية في ${name} بأبوظبي مع كوتش أيمن، بحصص خاصة أو مجموعات صغيرة بحد أقصى 4 متدربين، حسب التقييم والتوفر.`,
-    heading: (name: string) => `تعليم السباحة في ${name}، أبوظبي`,
-    body: (name: string) =>
-      `تدريب سباحة وثقة مائية في موقع ${name} داخل أبوظبي مع كوتش أيمن. تتوفر حصص خاصة أو مجموعات صغيرة بحد أقصى 4 متدربين، ويبدأ المسار بطلب تقييم أولي ثم مراجعة الموعد المناسب حسب التوفر.`,
+    breadcrumbAria: "مسار الصفحة",
+    breadcrumbCurrent: "تفاصيل موقع التدريب",
+    tagline: "Relax Fix UAE · كوتش أيمن · أبوظبي",
+    locationLabel: "موقع التدريب",
+    country: "أبوظبي، الإمارات العربية المتحدة",
+    summary: "كوتش أيمن · تدريب سباحة في أبوظبي · حصص خاصة ومجموعات صغيرة حتى 4 متدربين",
     cta: "احجز تقييمك الأولي المجاني عبر واتساب",
     map: "عرض الموقع على الخريطة",
-    pricing: "الأسئلة الشائعة",
-    home: "العودة إلى Relax Fix UAE",
+    faq: "الأسئلة الشائعة",
+    learnMore: "اعرف أكثر عن التدريب في أبوظبي",
+    lessonsLink: "دروس السباحة في أبوظبي",
+    coachLink: "كوتش أيمن",
     otherLocations: "مواقع تدريب أخرى في أبوظبي",
-    locationLabel: "موقع التدريب",
+    home: "العودة إلى Relax Fix UAE",
+    whatsappMessage: (name: string) =>
+      `مرحبًا، أرغب في حجز تقييم أولي مجاني لتعليم السباحة في ${name} - أبوظبي.`,
+  },
+  en: {
+    breadcrumbAria: "Breadcrumb",
+    breadcrumbCurrent: "Training location details",
+    tagline: "Relax Fix UAE · Coach Ayman · Abu Dhabi",
+    locationLabel: "Training location",
+    country: "Abu Dhabi, United Arab Emirates",
+    summary:
+      "Coach Ayman · Swimming coaching in Abu Dhabi · Private lessons and small groups of up to 4 learners",
+    cta: "Book your free initial assessment via WhatsApp",
+    map: "View location on Google Maps",
+    faq: "FAQ",
+    learnMore: "Learn more about coaching in Abu Dhabi",
+    lessonsLink: "Swimming lessons in Abu Dhabi",
+    coachLink: "Coach Ayman",
+    otherLocations: "Other training locations in Abu Dhabi",
+    home: "Back to Relax Fix UAE",
+    whatsappMessage: (name: string) =>
+      `Hello, I would like to book a free initial assessment for swimming lessons at ${name}, Abu Dhabi.`,
   },
 } as const;
 
@@ -43,8 +76,8 @@ export const Route = createFileRoute("/locations/$locationId")({
     const url = `${SITE_URL}/locations/${location.id}`;
     const locationId = `${url}#location`;
     const serviceId = `${url}#swimming-service`;
-    const title = copy.ar.pageTitle(location.displayName);
-    const description = copy.ar.description(location.displayName);
+    const title = seoCopy.pageTitle(location.displayName);
+    const description = seoCopy.description(location.displayName);
     const jsonLd = JSON.stringify({
       "@context": "https://schema.org",
       "@graph": [
@@ -148,28 +181,41 @@ export const Route = createFileRoute("/locations/$locationId")({
 
 function LocalLocationPage() {
   const { location, otherLocations } = Route.useLoaderData();
-  const whatsapp = operationalWhatsAppUrl(
-    `مرحبًا، أرغب في حجز تقييم أولي مجاني لتعليم السباحة في ${location.displayName} - أبوظبي.`,
-  );
+  const { lang, dir } = useLang();
+  const isArabic = lang === "ar";
+  const text = copy[lang];
+  const whatsapp = operationalWhatsAppUrl(text.whatsappMessage(location.displayName));
+  const homeHref = isArabic ? "/" : "/en";
+  const heading = isArabic
+    ? seoCopy.heading(location.displayName)
+    : `Swimming Lessons in ${location.displayName}, Abu Dhabi`;
+  const body = isArabic
+    ? seoCopy.body(location.displayName)
+    : `Swimming and water-confidence coaching at ${location.displayName} in Abu Dhabi with Coach Ayman. Private lessons and small groups of up to 4 learners are available; the path starts with an initial assessment request, followed by a review of the suitable appointment and availability.`;
 
   return (
-    <main dir="rtl" lang="ar-AE" className="mx-auto max-w-3xl px-5 py-12">
-      <nav aria-label="مسار الصفحة" className="mb-6 text-sm text-muted-foreground">
-        <Link to="/" className="font-semibold text-primary hover:underline">
+    <main lang={isArabic ? "ar-AE" : "en-AE"} dir={dir} className="mx-auto max-w-3xl px-5 py-12">
+      <nav aria-label={text.breadcrumbAria} className="mb-6 text-sm text-muted-foreground">
+        <Link to={homeHref} className="font-semibold text-primary hover:underline">
           Relax Fix UAE
         </Link>
         <span aria-hidden="true"> · </span>
-        <span>{location.displayName}</span>
+        <span>{text.breadcrumbCurrent}</span>
       </nav>
 
-      <p className="mb-3 text-sm font-medium">Relax Fix UAE · Coach Ayman · Abu Dhabi</p>
-      <h1 className="text-3xl font-bold tracking-tight">{copy.ar.heading(location.displayName)}</h1>
-      <p className="mt-5 text-lg leading-8">{copy.ar.body(location.displayName)}</p>
+      <p className="mb-3 text-sm font-medium">{text.tagline}</p>
+      <h1 className="text-3xl font-bold tracking-tight">{heading}</h1>
+      <p className="mt-5 text-lg leading-8">{body}</p>
 
-      <section className="mt-7 rounded-2xl border border-border bg-muted/30 p-5" aria-label={copy.ar.locationLabel}>
-        <h2 className="text-lg font-black">{location.displayName}</h2>
-        <p className="mt-2 text-sm leading-6 text-muted-foreground">أبوظبي، الإمارات العربية المتحدة</p>
-        <p className="mt-2 text-sm leading-6 text-muted-foreground">كوتش أيمن · تدريب سباحة في أبوظبي · حصص خاصة ومجموعات صغيرة حتى 4 متدربين</p>
+      <section
+        className="mt-7 rounded-2xl border border-border bg-muted/30 p-5"
+        aria-label={text.locationLabel}
+      >
+        <h2 className="text-lg font-black" dir="ltr">
+          {location.displayName}
+        </h2>
+        <p className="mt-2 text-sm leading-6 text-muted-foreground">{text.country}</p>
+        <p className="mt-2 text-sm leading-6 text-muted-foreground">{text.summary}</p>
       </section>
 
       <div className="mt-8 flex flex-wrap gap-3">
@@ -178,9 +224,9 @@ function LocalLocationPage() {
           href={whatsapp}
           target="_blank"
           rel="noreferrer"
-          onClick={() => emitPublicCtaClick("booking_section_whatsapp", "ar")}
+          onClick={() => emitPublicCtaClick("booking_section_whatsapp", lang)}
         >
-          {copy.ar.cta}
+          {text.cta}
         </a>
         <a
           className="rounded-lg border px-5 py-3 font-semibold"
@@ -188,21 +234,30 @@ function LocalLocationPage() {
           target="_blank"
           rel="noreferrer"
         >
-          {copy.ar.map}
+          {text.map}
         </a>
-        <a className="rounded-lg border px-5 py-3 font-semibold" href="/#faq">
-          {copy.ar.pricing}
+        <a
+          className="rounded-lg border px-5 py-3 font-semibold"
+          href={isArabic ? "/#faq" : "/en#faq"}
+        >
+          {text.faq}
         </a>
       </div>
 
       <section className="mt-12 rounded-2xl border border-primary/15 bg-primary/5 p-5">
-        <h2 className="text-lg font-black">اعرف أكثر عن التدريب في أبوظبي</h2>
+        <h2 className="text-lg font-black">{text.learnMore}</h2>
         <div className="mt-4 flex flex-wrap gap-3">
-          <Link to="/swimming-lessons-abu-dhabi" className="rounded-xl bg-deep px-4 py-3 text-sm font-black text-white">
-            Swimming Lessons Abu Dhabi
+          <Link
+            to="/swimming-lessons-abu-dhabi"
+            className="rounded-xl bg-deep px-4 py-3 text-sm font-black text-white"
+          >
+            {text.lessonsLink}
           </Link>
-          <Link to="/coach-ayman" className="rounded-xl border border-border bg-card px-4 py-3 text-sm font-black">
-            كوتش أيمن · Coach Ayman
+          <Link
+            to="/coach-ayman"
+            className="rounded-xl border border-border bg-card px-4 py-3 text-sm font-black"
+          >
+            {text.coachLink}
           </Link>
         </div>
       </section>
@@ -210,8 +265,10 @@ function LocalLocationPage() {
       <section className="mt-12 border-t border-border pt-8">
         {otherLocations.length > 0 && (
           <>
-            <h2 className="text-xl font-black">{copy.ar.otherLocations}</h2>
-            <div className="mt-4 grid gap-3 sm:grid-cols-3">
+            <h2 className="text-xl font-black">{text.otherLocations}</h2>
+            <div
+              className={`mt-4 grid gap-3 ${otherLocations.length > 1 ? "sm:grid-cols-3" : "max-w-sm"}`}
+            >
               {otherLocations.map((item) => (
                 <Link
                   key={item.id}
@@ -226,10 +283,10 @@ function LocalLocationPage() {
           </>
         )}
         <Link
-          to="/"
+          to={homeHref}
           className={`${otherLocations.length > 0 ? "mt-6 " : ""}inline-flex font-bold text-primary hover:underline`}
         >
-          {copy.ar.home}
+          {text.home}
         </Link>
       </section>
     </main>
