@@ -4,6 +4,7 @@ import {
   BOOKING_WHATSAPP_NUMBER,
   MANAGEMENT_WHATSAPP_DISPLAY,
   OPERATIONAL_EMAIL,
+  PUBLIC_BRAND,
   TRAINING_LOCATIONS,
 } from "./public-business-config";
 
@@ -65,7 +66,7 @@ export function sanitizePublicOpeningOffer(value: string | null, language: "ar" 
 }
 
 export const fallbackBusinessSettings: BusinessSettings = {
-  businessName: "Relax Fix UAE",
+  businessName: PUBLIC_BRAND.en,
   coachName: "Coach Ayman",
   whatsappNumber: BOOKING_WHATSAPP_NUMBER,
   publicPhone: MANAGEMENT_WHATSAPP_DISPLAY,

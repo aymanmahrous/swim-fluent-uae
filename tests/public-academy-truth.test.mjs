@@ -7,6 +7,7 @@ import {
   MANAGEMENT_WHATSAPP_E164,
   MANAGEMENT_WHATSAPP_NUMBER,
   OPERATIONAL_EMAIL,
+  PUBLIC_BRAND,
   TRAINING_LOCATIONS,
   operationalWhatsAppUrl,
 } from "../src/platform/public-business-config.ts";
@@ -55,12 +56,12 @@ test("post-booking WhatsApp message follows the active language", () => {
   const arabic = decodeURIComponent(buildWhatsAppMessage(booking, "ar"));
   const english = decodeURIComponent(buildWhatsAppMessage(booking, "en"));
 
-  assert.match(arabic, /طلب تقييم جديد - Relax Fix UAE/);
+  assert.match(arabic, new RegExp(`طلب تقييم جديد - ${PUBLIC_BRAND.ar}`));
   assert.match(arabic, /الاسم: Test Learner/);
   assert.match(arabic, /الموقع: ICS Al Mushrif/);
   assert.match(arabic, /الخوف من الماء: نعم/);
 
-  assert.match(english, /New Assessment Request - Relax Fix UAE/);
+  assert.match(english, new RegExp(`New Assessment Request - ${PUBLIC_BRAND.en}`));
   assert.match(english, /Name: Test Learner/);
   assert.match(english, /Location: ICS Al Mushrif/);
   assert.match(english, /Fear of water: Yes/);

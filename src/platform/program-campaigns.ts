@@ -1,5 +1,5 @@
 import { heatedPoolCampaign } from "./heated-pool-campaign.ts";
-import { operationalWhatsAppUrl } from "./public-business-config.ts";
+import { PUBLIC_BRAND, operationalWhatsAppUrl } from "./public-business-config.ts";
 
 export type ProgramLanguage = "ar" | "en";
 
@@ -106,7 +106,7 @@ const kidsSwimming: ProgramCampaign = {
   },
   seo: {
     ar: {
-      title: "سباحة الأطفال في المشرف | تدريب سباحة للأطفال في أبوظبي — Relax Fix UAE",
+      title: `سباحة الأطفال في المشرف | تدريب سباحة للأطفال في أبوظبي — ${PUBLIC_BRAND.ar}`,
       description:
         "تدريب سباحة للأطفال في المشرف بأبوظبي داخل مسبح نصف أولمبي مغطى ومدفأ مع حبال مسارات، مع تقييم سريع من 3 أسئلة وحجز عبر واتساب.",
       breadcrumb: "سباحة الأطفال — المشرف",
@@ -116,7 +116,7 @@ const kidsSwimming: ProgramCampaign = {
         "تدريب سباحة للأطفال يبدأ من مستوى الراحة في الماء ويبني الثقة والحركة والمهارة بخطوات منظمة داخل موقع ICS Al Mushrif.",
     },
     en: {
-      title: "Kids Swimming in Al Mushrif | Kids Swimming Coaching Abu Dhabi — Relax Fix UAE",
+      title: `Kids Swimming in Al Mushrif | Kids Swimming Coaching Abu Dhabi — ${PUBLIC_BRAND.en}`,
       description:
         "Kids swimming coaching in Al Mushrif, Abu Dhabi, in a warm, covered, heated semi-Olympic pool with lane ropes, with a 3-question assessment and WhatsApp booking.",
       breadcrumb: "Kids Swimming — Al Mushrif",
@@ -278,7 +278,7 @@ const adultsSwimming: ProgramCampaign = {
   },
   seo: {
     ar: {
-      title: "سباحة البالغين والخوف من الماء في أبوظبي | المشرف — Relax Fix UAE",
+      title: `سباحة البالغين والخوف من الماء في أبوظبي | المشرف — ${PUBLIC_BRAND.ar}`,
       description:
         "تدريب سباحة للبالغين في المشرف بأبوظبي مع مسار هادئ ومنظم للتعامل مع الخوف من الماء وبناء الثقة، وتقييم سريع من 3 أسئلة وحجز عبر واتساب.",
       breadcrumb: "سباحة البالغين — أبوظبي",
@@ -288,7 +288,7 @@ const adultsSwimming: ProgramCampaign = {
         "تدريب سباحة للبالغين يبدأ من مستوى الراحة الحالي ويبني الثقة والحركة والتقنية بخطوات منظمة داخل موقع ICS Al Mushrif.",
     },
     en: {
-      title: "Adults Swimming & Fear of Water in Abu Dhabi | Al Mushrif — Relax Fix UAE",
+      title: `Adults Swimming & Fear of Water in Abu Dhabi | Al Mushrif — ${PUBLIC_BRAND.en}`,
       description:
         "Adult swimming coaching in Al Mushrif, Abu Dhabi, with a calm structured path for fear of water and building confidence, a 3-question assessment and WhatsApp booking.",
       breadcrumb: "Adults Swimming — Abu Dhabi",
@@ -449,7 +449,7 @@ const peopleOfDetermination: ProgramCampaign = {
   },
   seo: {
     ar: {
-      title: "تدريب مائي ورياضي لأصحاب الهمم في أبوظبي | المشرف — Relax Fix UAE",
+      title: `تدريب مائي ورياضي لأصحاب الهمم في أبوظبي | المشرف — ${PUBLIC_BRAND.ar}`,
       description:
         "تدريب مائي ورياضي فردي آمن ومنظّم لأصحاب الهمم داخل مسبح نصف أولمبي مغطى ومدفأ في المشرف بأبوظبي، مع تقييم سريع من 3 أسئلة وحجز عبر واتساب.",
       breadcrumb: "أصحاب الهمم — المشرف",
@@ -459,7 +459,7 @@ const peopleOfDetermination: ProgramCampaign = {
         "تدريب مائي ورياضي فردي آمن ومنظّم لأصحاب الهمم داخل موقع ICS Al Mushrif.",
     },
     en: {
-      title: "People of Determination Aquatic Training in Abu Dhabi | Al Mushrif — Relax Fix UAE",
+      title: `People of Determination Aquatic Training in Abu Dhabi | Al Mushrif — ${PUBLIC_BRAND.en}`,
       description:
         "Safe, structured one-to-one aquatic and sports training for People of Determination at a warm, covered, heated semi-Olympic pool in Al Mushrif, Abu Dhabi, with a 3-question assessment and WhatsApp booking.",
       breadcrumb: "People of Determination — Al Mushrif",
@@ -618,7 +618,7 @@ const privateSwimming: ProgramCampaign = {
   },
   seo: {
     ar: {
-      title: "تدريب سباحة خاص وفردي 1 على 1 في المشرف | أبوظبي — Relax Fix UAE",
+      title: `تدريب سباحة خاص وفردي 1 على 1 في المشرف | أبوظبي — ${PUBLIC_BRAND.ar}`,
       description:
         "تدريب سباحة خاص وهادئ 1 على 1 في مسبح نصف أولمبي مغطى ومدفأ مع حبال مسارات داخل ICS Al Mushrif بأبوظبي، مع تقييم سريع من 3 أسئلة وحجز عبر واتساب.",
       breadcrumb: "تدريب خاص 1 على 1 — المشرف",
@@ -628,7 +628,7 @@ const privateSwimming: ProgramCampaign = {
         "تدريب سباحة فردي هادئ يبدأ من نقطة البداية الحالية ويبني الثقة والحركة والتقنية بخطوات واضحة داخل موقع ICS Al Mushrif.",
     },
     en: {
-      title: "Private & Calm 1-on-1 Swim Coaching in Al Mushrif | Abu Dhabi — Relax Fix UAE",
+      title: `Private & Calm 1-on-1 Swim Coaching in Al Mushrif | Abu Dhabi — ${PUBLIC_BRAND.en}`,
       description:
         "Private, calm 1-on-1 swim coaching in a warm, covered, heated semi-Olympic pool with lane ropes at ICS Al Mushrif, Abu Dhabi, with a 3-question assessment and WhatsApp booking.",
       breadcrumb: "Private 1-on-1 Coaching — Al Mushrif",
@@ -796,7 +796,7 @@ const parentSwimGuide: ProgramCampaign = {
   },
   seo: {
     ar: {
-      title: "دليل الأهل وأسئلة ما قبل التقييم لسباحة الأطفال في أبوظبي | المشرف — Relax Fix UAE",
+      title: `دليل الأهل وأسئلة ما قبل التقييم لسباحة الأطفال في أبوظبي | المشرف — ${PUBLIC_BRAND.ar}`,
       description:
         "دليل واضح للأهل قبل تقييم سباحة الأطفال في المشرف بأبوظبي: المكان والمواعيد العامة، وما يحدث بعد الأسئلة الثلاثة، وأسئلة شائعة قبل الحجز عبر واتساب.",
       breadcrumb: "دليل الأهل — أبوظبي",
@@ -806,7 +806,7 @@ const parentSwimGuide: ProgramCampaign = {
         "دليل للأهل يجمع المكان والمواعيد العامة وخطوات التقييم الأولي والأسئلة الشائعة قبل حجز سباحة الأطفال في ICS Al Mushrif.",
     },
     en: {
-      title: "Parent Guide & Pre-Assessment FAQ in Abu Dhabi | Kids Swimming — Relax Fix UAE",
+      title: `Parent Guide & Pre-Assessment FAQ in Abu Dhabi | Kids Swimming — ${PUBLIC_BRAND.en}`,
       description:
         "A clear parent guide before a kids swimming assessment in Al Mushrif, Abu Dhabi: the location and general hours, what happens after the three questions, and pre-booking FAQs.",
       breadcrumb: "Parent Guide — Abu Dhabi",

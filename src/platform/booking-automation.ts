@@ -3,6 +3,7 @@ import {
   BUSINESS_TIMEZONE,
   N8N_TECHNICAL_ACCOUNT,
   OPERATIONAL_EMAIL,
+  PUBLIC_BRAND,
   TRAINING_LOCATIONS,
   isWithinGeneralAvailability,
 } from "./public-business-config";
@@ -73,8 +74,8 @@ type Template = { subject: string; body: string };
 type TemplatePair = { ar: Template; en: Template };
 
 const signature = {
-  ar: `فريق Relax Fix UAE\n${OPERATIONAL_EMAIL}`,
-  en: `Relax Fix UAE Team\n${OPERATIONAL_EMAIL}`,
+  ar: `فريق ${PUBLIC_BRAND.ar}\n${OPERATIONAL_EMAIL}`,
+  en: `${PUBLIC_BRAND.en} Team\n${OPERATIONAL_EMAIL}`,
 };
 
 export const bookingEmailTemplates: Record<

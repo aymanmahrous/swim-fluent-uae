@@ -1,14 +1,18 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { TRAINING_LOCATIONS, operationalWhatsAppUrl } from "../platform/public-business-config";
+import {
+  PUBLIC_BRAND,
+  TRAINING_LOCATIONS,
+  operationalWhatsAppUrl,
+} from "../platform/public-business-config";
 import { emitPublicCtaClick } from "../platform/public-cta-events";
 import { SITE_URL } from "../platform/public-seo";
 import { useLang } from "../lib/i18n";
 
 const PAGE_URL = `${SITE_URL}/coach-ayman`;
 const COACH_IMAGE_URL = `${SITE_URL}/coach-ayman.webp`;
-const TITLE = "Coach Ayman | Swimming Coach in Abu Dhabi | Relax Fix UAE";
+const TITLE = "Coach Ayman | Swimming Coach in Abu Dhabi | Relax Fix Swimming Academy";
 const DESCRIPTION =
-  "Meet Coach Ayman, swimming coach in Abu Dhabi. Private and small-group lessons at the approved ICS Al Mushrif training location.";
+  "Meet Coach Ayman, swimming coach in Abu Dhabi at Relax Fix Swimming Academy. Private and small-group lessons at the approved ICS Al Mushrif training location.";
 
 const copy = {
   ar: {
@@ -21,8 +25,8 @@ const copy = {
     cta: "احجز تقييمك الأولي المجاني عبر واتساب",
     programs: "استكشف البرامج",
     lessons: "دروس السباحة في أبوظبي",
-    imageAlt: "كوتش أيمن، مدرب سباحة في أبوظبي",
-    caption: "كوتش أيمن · Relax Fix UAE · أبوظبي",
+    imageAlt: `كوتش أيمن، مدرب سباحة في ${PUBLIC_BRAND.ar} بأبوظبي`,
+    caption: `كوتش أيمن · ${PUBLIC_BRAND.ar} · أبوظبي`,
     glanceTitle: "لمحة سريعة",
     glance: [
       ["الخبرة", "تدريب سباحة في أبوظبي"],
@@ -60,8 +64,8 @@ const copy = {
     cta: "Book your free initial assessment via WhatsApp",
     programs: "View programs",
     lessons: "Swimming lessons in Abu Dhabi",
-    imageAlt: "Coach Ayman, swimming coach at Relax Fix UAE in Abu Dhabi",
-    caption: "Coach Ayman · Relax Fix UAE · Abu Dhabi",
+    imageAlt: `Coach Ayman, swimming coach at ${PUBLIC_BRAND.en} in Abu Dhabi`,
+    caption: `Coach Ayman · ${PUBLIC_BRAND.en} · Abu Dhabi`,
     glanceTitle: "At a glance",
     glance: [
       ["Experience", "Swimming coaching in Abu Dhabi"],
@@ -126,7 +130,7 @@ export const Route = createFileRoute("/coach-ayman")({
             url: COACH_IMAGE_URL,
             width: 600,
             height: 750,
-            caption: "Coach Ayman, swimming coach at Relax Fix UAE in Abu Dhabi",
+            caption: `Coach Ayman, swimming coach at ${PUBLIC_BRAND.en} in Abu Dhabi`,
           },
           isPartOf: { "@id": `${SITE_URL}/#website` },
           inLanguage: ["en-AE", "ar-AE"],
@@ -135,7 +139,7 @@ export const Route = createFileRoute("/coach-ayman")({
           "@type": "BreadcrumbList",
           "@id": `${PAGE_URL}#breadcrumb`,
           itemListElement: [
-            { "@type": "ListItem", position: 1, name: "Relax Fix UAE", item: SITE_URL },
+            { "@type": "ListItem", position: 1, name: PUBLIC_BRAND.en, item: SITE_URL },
             { "@type": "ListItem", position: 2, name: "Coach Ayman", item: PAGE_URL },
           ],
         },
@@ -153,11 +157,11 @@ export const Route = createFileRoute("/coach-ayman")({
         { property: "og:description", content: DESCRIPTION },
         { property: "og:type", content: "profile" },
         { property: "og:url", content: PAGE_URL },
-        { property: "og:site_name", content: "Relax Fix UAE" },
+        { property: "og:site_name", content: PUBLIC_BRAND.en },
         { property: "og:image", content: COACH_IMAGE_URL },
         {
           property: "og:image:alt",
-          content: "Coach Ayman, swimming coach at Relax Fix UAE in Abu Dhabi",
+          content: `Coach Ayman, swimming coach at ${PUBLIC_BRAND.en} in Abu Dhabi`,
         },
         { property: "og:image:type", content: "image/webp" },
         { name: "twitter:card", content: "summary_large_image" },
@@ -186,7 +190,7 @@ function CoachAymanPage() {
     >
       <nav aria-label={text.breadcrumbAria} className="mb-6 text-sm text-muted-foreground">
         <Link to={homeHref} className="font-semibold text-primary hover:underline">
-          Relax Fix UAE
+          {PUBLIC_BRAND[lang]}
         </Link>
         <span aria-hidden="true"> · </span>
         <span>{text.breadcrumbCurrent}</span>

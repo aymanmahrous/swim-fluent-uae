@@ -24,6 +24,9 @@ import {
   GENERAL_AVAILABILITY,
   MANAGEMENT_WHATSAPP_DISPLAY,
   MANAGEMENT_WHATSAPP_E164,
+  PUBLIC_BRAND,
+  PUBLIC_LOCATION,
+  PUBLIC_POOL,
   TRAINING_LOCATIONS,
 } from "../platform/public-business-config";
 import { emitPublicCtaClick } from "../platform/public-cta-events";
@@ -38,7 +41,7 @@ import {
 
 const sharedCopy = {
   ar: {
-    home: "Relax Fix UAE",
+    home: PUBLIC_BRAND.ar,
     quickCta: "ابدأ التقييم السريع",
     locationCta: "المكان والمواعيد",
     assessmentEyebrow: "تقييم سريع من 3 أسئلة",
@@ -62,7 +65,7 @@ const sharedCopy = {
     faqBody: "إجابات قصيرة تساعدك على معرفة ما يحدث قبل الحجز وبعده.",
     howTitle: "ماذا يحدث بعد التقييم؟",
     locationTitle: "المكان والمواعيد",
-    locationBody: "داخل ICS Al Mushrif في أبوظبي. نراجع توفر المسبح والموعد قبل تأكيد الحجز.",
+    locationBody: `داخل ${PUBLIC_LOCATION.ar}، في ${PUBLIC_POOL.ar}. نراجع توفر المسبح والموعد قبل تأكيد الحجز.`,
     hoursTitle: "ساعات التوفر العامة",
     hoursNote:
       "هذه ساعات توفر عامة وليست ضمانًا لتوفر المسبح. لا يُؤكد الموعد إلا بعد مراجعة الجدول والتعارضات.",
@@ -70,7 +73,7 @@ const sharedCopy = {
     locationDetailsCta: "تفاصيل موقع المشرف",
   },
   en: {
-    home: "Relax Fix UAE",
+    home: PUBLIC_BRAND.en,
     quickCta: "Start the quick assessment",
     locationCta: "Location and hours",
     assessmentEyebrow: "3-question quick assessment",
@@ -95,7 +98,7 @@ const sharedCopy = {
     howTitle: "What happens after the assessment?",
     locationTitle: "Location and hours",
     locationBody:
-      "Inside ICS Al Mushrif in Abu Dhabi. Pool availability and the appointment time are reviewed before confirmation.",
+      `Inside ${PUBLIC_LOCATION.en}, in a warm indoor pool with lane ropes. Pool availability and the appointment time are reviewed before confirmation.`,
     hoursTitle: "General availability",
     hoursNote:
       "These are general availability hours, not a guarantee of pool availability. An appointment is confirmed only after the schedule and conflicts are reviewed.",

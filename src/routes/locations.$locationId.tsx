@@ -1,6 +1,8 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import {
   GENERAL_AVAILABILITY,
+  PUBLIC_BRAND,
+  PUBLIC_POOL,
   TRAINING_LOCATIONS,
   operationalWhatsAppUrl,
 } from "../platform/public-business-config";
@@ -9,22 +11,22 @@ import { SITE_URL } from "../platform/public-seo";
 import { useLang } from "../lib/i18n";
 
 const seoCopy = {
-  pageTitle: (name: string) => `تعليم السباحة في ${name}، أبوظبي | كوتش أيمن | Relax Fix UAE`,
+  pageTitle: (name: string) => `تعليم السباحة في ${name}، أبوظبي | أكاديمية ريلاكس فيكس للسباحة`,
   description: (name: string) =>
-    `حصص سباحة وثقة مائية في ${name} بأبوظبي مع كوتش أيمن، بحصص خاصة أو مجموعات صغيرة بحد أقصى 4 متدربين، حسب التقييم والتوفر.`,
+    `حصص سباحة وثقة مائية في ${name} — فرع المشرف، أبوظبي مع كوتش أيمن، داخل مسبح داخلي دافئ مع حبال مسارات، بحصص خاصة أو مجموعات صغيرة بحد أقصى 4 متدربين، حسب التقييم والتوفر.`,
   heading: (name: string) => `تعليم السباحة في ${name}، أبوظبي`,
   body: (name: string) =>
-    `تدريب سباحة وثقة مائية في موقع ${name} داخل أبوظبي مع كوتش أيمن. تتوفر حصص خاصة أو مجموعات صغيرة بحد أقصى 4 متدربين، ويبدأ المسار بطلب تقييم أولي ثم مراجعة الموعد المناسب حسب التوفر.`,
+    `تدريب سباحة وثقة مائية في ${name} — فرع المشرف، أبوظبي مع كوتش أيمن. تتوفر حصص خاصة أو مجموعات صغيرة بحد أقصى 4 متدربين داخل مسبح داخلي دافئ مع حبال مسارات، ويبدأ المسار بطلب تقييم أولي ثم مراجعة الموعد المناسب حسب التوفر.`,
 } as const;
 
 const copy = {
   ar: {
     breadcrumbAria: "مسار الصفحة",
     breadcrumbCurrent: "تفاصيل موقع التدريب",
-    tagline: "Relax Fix UAE · كوتش أيمن · أبوظبي",
+    tagline: `${PUBLIC_BRAND.ar} · كوتش أيمن · أبوظبي`,
     locationLabel: "موقع التدريب",
-    country: "أبوظبي، الإمارات العربية المتحدة",
-    summary: "كوتش أيمن · تدريب سباحة في أبوظبي · حصص خاصة ومجموعات صغيرة حتى 4 متدربين",
+    country: "المشرف، أبوظبي، الإمارات العربية المتحدة",
+    summary: `كوتش أيمن · تدريب سباحة في أبوظبي · ${PUBLIC_POOL.ar} · حصص خاصة ومجموعات صغيرة حتى 4 متدربين`,
     cta: "احجز تقييمك الأولي المجاني عبر واتساب",
     map: "عرض الموقع على الخريطة",
     faq: "الأسئلة الشائعة",
@@ -32,18 +34,17 @@ const copy = {
     lessonsLink: "دروس السباحة في أبوظبي",
     coachLink: "كوتش أيمن",
     otherLocations: "مواقع تدريب أخرى في أبوظبي",
-    home: "العودة إلى Relax Fix UAE",
+    home: `العودة إلى ${PUBLIC_BRAND.ar}`,
     whatsappMessage: (name: string) =>
       `مرحبًا، أرغب في حجز تقييم أولي مجاني لتعليم السباحة في ${name} - أبوظبي.`,
   },
   en: {
     breadcrumbAria: "Breadcrumb",
     breadcrumbCurrent: "Training location details",
-    tagline: "Relax Fix UAE · Coach Ayman · Abu Dhabi",
+    tagline: `${PUBLIC_BRAND.en} · Coach Ayman · Abu Dhabi`,
     locationLabel: "Training location",
-    country: "Abu Dhabi, United Arab Emirates",
-    summary:
-      "Coach Ayman · Swimming coaching in Abu Dhabi · Private lessons and small groups of up to 4 learners",
+    country: "Al Mushrif, Abu Dhabi, United Arab Emirates",
+    summary: `Coach Ayman · Swimming coaching in Abu Dhabi · ${PUBLIC_POOL.en} · Private lessons and small groups of up to 4 learners`,
     cta: "Book your free initial assessment via WhatsApp",
     map: "View location on Google Maps",
     faq: "FAQ",
@@ -51,7 +52,7 @@ const copy = {
     lessonsLink: "Swimming lessons in Abu Dhabi",
     coachLink: "Coach Ayman",
     otherLocations: "Other training locations in Abu Dhabi",
-    home: "Back to Relax Fix UAE",
+    home: `Back to ${PUBLIC_BRAND.en}`,
     whatsappMessage: (name: string) =>
       `Hello, I would like to book a free initial assessment for swimming lessons at ${name}, Abu Dhabi.`,
   },
@@ -134,7 +135,7 @@ export const Route = createFileRoute("/locations/$locationId")({
             {
               "@type": "ListItem",
               position: 1,
-              name: "Relax Fix UAE",
+              name: PUBLIC_BRAND.ar,
               item: SITE_URL,
             },
             {
@@ -170,7 +171,7 @@ export const Route = createFileRoute("/locations/$locationId")({
         { property: "og:description", content: description },
         { property: "og:type", content: "website" },
         { property: "og:url", content: url },
-        { property: "og:site_name", content: "Relax Fix UAE" },
+        { property: "og:site_name", content: PUBLIC_BRAND.ar },
       ],
       links: [{ rel: "canonical", href: url }],
       scripts: [{ type: "application/ld+json", children: jsonLd }],
@@ -197,7 +198,7 @@ function LocalLocationPage() {
     <main lang={isArabic ? "ar-AE" : "en-AE"} dir={dir} className="mx-auto max-w-3xl px-5 py-12">
       <nav aria-label={text.breadcrumbAria} className="mb-6 text-sm text-muted-foreground">
         <Link to={homeHref} className="font-semibold text-primary hover:underline">
-          Relax Fix UAE
+          {PUBLIC_BRAND[lang]}
         </Link>
         <span aria-hidden="true"> · </span>
         <span>{text.breadcrumbCurrent}</span>

@@ -1,11 +1,24 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+import {
+  PUBLIC_BRAND,
+  PUBLIC_BRAND_DESCRIPTOR,
+  PUBLIC_BRAND_SHORT,
+  PUBLIC_LOCATION,
+  PUBLIC_POOL,
+} from "../platform/public-business-config";
 
 export type Lang = "ar" | "en";
 
 type Dict = Record<string, { ar: string; en: string }>;
 
 export const t = {
-  brand: { ar: "ريلاكس فيكس الإمارات", en: "Relax Fix UAE" },
+  brand: { ar: PUBLIC_BRAND.ar, en: PUBLIC_BRAND.en },
+  brandShort: { ar: PUBLIC_BRAND_SHORT.ar, en: PUBLIC_BRAND_SHORT.en },
+  brandDescriptor: { ar: PUBLIC_BRAND_DESCRIPTOR.ar, en: PUBLIC_BRAND_DESCRIPTOR.en },
+  brandLocation: { ar: PUBLIC_LOCATION.ar, en: PUBLIC_LOCATION.en },
+  brandPool: { ar: PUBLIC_POOL.ar, en: PUBLIC_POOL.en },
+  bookingWhatsapp: { ar: "واتساب الحجز", en: "Booking WhatsApp" },
+  managementPhone: { ar: "هاتف الإدارة", en: "Management phone" },
   tagline: { ar: "تدريب سباحة وثقة مائية في أبوظبي", en: "Swimming & Water Confidence Coaching in Abu Dhabi" },
   slogan: { ar: "كوتش أيمن معكم.. فلا خوف عليكم!", en: "Coach Ayman is with you — fear stays behind." },
   offer: { ar: "احجز تقييمك الأولي المجاني عبر واتساب", en: "Book your free initial assessment via WhatsApp" },
@@ -49,12 +62,12 @@ export const t = {
   feat1d: { ar: "4 أطفال كحد أقصى — توجيه شخصي واهتمام حقيقي لكل طفل.", en: "Max 4 children — personal guidance and real attention for every child." },
   feat2: { ar: "توجيه واضح وآمن", en: "Clear, Safe Guidance" },
   feat2d: { ar: "تركيز على السلامة والتقدم المنظم.", en: "Focus on safety and structured progress." },
-  feat3: { ar: "داخل مدرسة ICS المشرف", en: "Inside ICS Al Mushrif" },
-  feat3d: { ar: "مسابح دافئة ونظيفة داخل مدرسة ICS المشرف في أبوظبي.", en: "Warm, clean pools inside ICS Al Mushrif in Abu Dhabi." },
+  feat3: { ar: "داخل ICS المشرف — فرع المشرف", en: "Inside ICS Al Mushrif — Al Mushrif Branch" },
+  feat3d: { ar: "مسبح داخلي دافئ مع حبال مسارات داخل ICS المشرف — فرع المشرف، أبوظبي.", en: "A warm indoor pool with lane ropes inside ICS Al Mushrif — Al Mushrif Branch, Abu Dhabi." },
   feat4: { ar: "تقدم منظم في السباحة", en: "Structured Swimming Progress" },
   feat4d: { ar: "نبدأ من الخوف من الماء حتى السباحة الحرة.", en: "From water fear to freestyle swimming." },
   contactWA: { ar: "تابع على واتساب الحجز", en: "Continue on booking WhatsApp" },
-  footer: { ar: "© 2026 ريلاكس فيكس الإمارات. جميع الحقوق محفوظة.", en: "© 2026 Relax Fix UAE. All rights reserved." },
+  footer: { ar: `© 2026 ${PUBLIC_BRAND.ar}. جميع الحقوق محفوظة.`, en: `© 2026 ${PUBLIC_BRAND.en}. All rights reserved.` },
   adminLogin: { ar: "دخول المسؤول", en: "Admin Login" },
   password: { ar: "كلمة المرور", en: "Password" },
   login: { ar: "دخول", en: "Login" },
@@ -74,11 +87,11 @@ export const t = {
   pending: { ar: "قيد الانتظار", en: "Pending" },
   confirmed: { ar: "مؤكد", en: "Confirmed" },
   completed: { ar: "مكتمل", en: "Completed" },
-  heroEyebrow: { ar: "تدريب شخصي • ثقة مائية • أبوظبي", en: "Personal Coaching • Water Confidence • Abu Dhabi" },
-  heroTitle: { ar: "أبوظبي تتعلم السباحة بثقة - مع كوتش أيمن", en: "Abu Dhabi Learns to Swim with Confidence - Coach Ayman" },
+  heroEyebrow: { ar: `${PUBLIC_BRAND.ar} · المشرف، أبوظبي`, en: `${PUBLIC_BRAND.en} · Al Mushrif, Abu Dhabi` },
+  heroTitle: { ar: "تعلّم السباحة بثقة داخل مسبح دافئ في أبوظبي", en: "Learn to Swim with Confidence in a Warm Abu Dhabi Pool" },
   heroBody: {
-    ar: "لسنا ناديًا كبيرًا يضم 15 طفلًا. نحن نقدم تدريبًا خاصًا في مجموعات صغيرة لا تتجاوز 4 أطفال داخل مدرسة ICS المشرف في أبوظبي، مع توجيه واضح وتقدم منظم. احجز تقييمك الأولي المجاني عبر واتساب.",
-    en: "Not a crowded club. Private coaching in small groups of up to 4 children at ICS Al Mushrif in Abu Dhabi, with clear guidance and structured progress. Book your free initial assessment via WhatsApp.",
+    ar: `في ${PUBLIC_BRAND.ar}، يقود كوتش أيمن تدريبًا خاصًا في مجموعات صغيرة لا تتجاوز 4 متدربين داخل ${PUBLIC_POOL.ar} في ICS المشرف — فرع المشرف، أبوظبي. نبدأ من نقطة البداية الحقيقية ونبني الثقة والمهارة بخطوات واضحة. احجز تقييمك الأولي المجاني عبر واتساب.`,
+    en: `At ${PUBLIC_BRAND.en}, Coach Ayman leads private coaching in small groups of up to 4 learners inside a warm indoor pool with lane ropes at ICS Al Mushrif — Al Mushrif Branch, Abu Dhabi. We start from the real starting point and build confidence and skill in clear steps. Book your free initial assessment via WhatsApp.`,
   },
   heroBookCta: { ar: "احجز تقييمك الأولي المجاني عبر واتساب", en: "Book your free initial assessment via WhatsApp" },
   heroLocationsCta: { ar: "شاهد مواقع التدريب", en: "View Training Locations" },
@@ -127,7 +140,8 @@ export const t = {
   programPerformance: { ar: "تطوير الأداء", en: "Technique & Performance" },
   programPerformanceD: { ar: "تحسين التقنية والكفاءة والتحمل حسب المستوى والهدف.", en: "Improve technique, efficiency, and endurance based on your level and goal." },
   coachTitle: { ar: "كوتش أيمن", en: "Coach Ayman" },
-  coachBody: { ar: "أسلوب التدريب يجمع بين الوضوح والانضباط والهدوء. الهدف ليس تنفيذ حركة فقط، بل فهم الماء والسيطرة على الجسم وبناء ثقة يمكن الحفاظ عليها.", en: "The coaching approach combines clarity, discipline, and calm. The goal is not just to copy a movement, but to understand the water, control the body, and build lasting confidence." },
+  coachBody: { ar: `يجمع أسلوب التدريب في ${PUBLIC_BRAND.ar} بين الوضوح والانضباط والهدوء. الهدف ليس تنفيذ حركة فقط، بل فهم الماء والسيطرة على الجسم وبناء ثقة يمكن الحفاظ عليها.`, en: `The coaching approach at ${PUBLIC_BRAND.en} combines clarity, discipline, and calm. The goal is not just to copy a movement, but to understand the water, control the body, and build lasting confidence.` },
+  coachProfileCta: { ar: "تعرّف على كوتش أيمن", en: "Meet Coach Ayman" },
   coachQuote: { ar: "الخوف لا يُكسر بالقوة. يُفهم أولاً، ثم نتحرك خطوة صحيحة بعد خطوة.", en: "Fear is not beaten by force. We understand it first, then take one correct step at a time." },
   wizardIntro: { ar: "أربع خطوات قصيرة تساعدنا على فهمك قبل التواصل.", en: "Four short steps help us understand you before we contact you." },
   requiredHint: { ar: "الحقول المعلّمة بعلامة * مطلوبة قبل المتابعة.", en: "Fields marked with * are required before continuing." },
@@ -159,7 +173,7 @@ export const t = {
   faqQ5: { ar: "كم تستغرق الحصة الواحدة؟", en: "How long is a session?" },
   faqA5: { ar: "مدة الحصة التدريبية العادية 45 دقيقة.", en: "A standard swimming lesson is 45 minutes." },
   faqQ6: { ar: "أين تقام الحصص؟", en: "Where are sessions held?" },
-  faqA6: { ar: "تقام الحصص في موقع واحد معتمد حاليًا في أبوظبي: ICS Al Mushrif.", en: "Sessions are currently held at one approved Abu Dhabi location: ICS Al Mushrif." },
+  faqA6: { ar: "تقام الحصص في موقع واحد معتمد حاليًا في أبوظبي: ICS المشرف — فرع المشرف، أبوظبي.", en: "Sessions are currently held at one approved Abu Dhabi location: ICS Al Mushrif — Al Mushrif Branch, Abu Dhabi." },
   faqQ7: { ar: "هل يعني إرسال النموذج تأكيد الموعد؟", en: "Does submitting the form confirm my appointment?" },
   faqA7: { ar: "لا، إرسال النموذج هو طلب حجز فقط، ولا يعني تأكيد الموعد تلقائيًا. سيتواصل الفريق معك لتأكيد الموعد.", en: "No, submitting the form is a booking request only and does not automatically confirm an appointment. Our team will contact you to confirm." },
 } satisfies Dict;

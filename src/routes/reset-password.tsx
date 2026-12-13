@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 
 export const Route = createFileRoute("/reset-password")({
-  head: () => ({ meta: [{ title: "Reset password — Relax Fix UAE" }] }),
+  head: () => ({ meta: [{ title: "Reset password — Relax Fix Swimming Academy" }] }),
   component: ResetPasswordPage,
 });
 

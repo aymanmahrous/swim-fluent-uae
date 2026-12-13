@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { Mail, ShieldCheck } from "lucide-react";
+import { PUBLIC_BRAND } from "../platform/public-business-config";
 
 type PrivacyLanguage = "ar" | "en";
 
@@ -8,9 +9,9 @@ const PRIVACY_EMAIL = "swimfluentprivacy@gmail.com";
 const copy = {
   ar: {
     title: "معلومات الخصوصية",
-    intro: "توضح هذه الصفحة كيفية استخدام Relax Fix UAE للمعلومات التي يرسلها الزائر عند طلب تقييم أو حجز جلسة.",
+    intro: `توضح هذه الصفحة كيفية استخدام ${PUBLIC_BRAND.ar} للمعلومات التي يرسلها الزائر عند طلب تقييم أو حجز جلسة.`,
     sections: [
-      ["جهة التشغيل", "تُقدَّم الخدمة للجمهور تحت الاسم التشغيلي Relax Fix UAE وبواسطة Coach Ayman في أبوظبي، الإمارات العربية المتحدة."],
+      ["جهة التشغيل", `تُقدَّم الخدمة للجمهور تحت الاسم التشغيلي ${PUBLIC_BRAND.ar} وبواسطة Coach Ayman في أبوظبي، الإمارات العربية المتحدة.`],
       ["المعلومات التي نطلبها", "قد يتضمن نموذج الطلب الاسم، رقم الهاتف، الفئة العامة للمتدرب، منطقة التدريب المفضلة، خبرة السباحة السابقة، الهدف التدريبي، والتاريخ والوقت المطلوبين."],
       ["سبب الاستخدام", "نستخدم المعلومات لمراجعة الطلب، التواصل مع مقدم الطلب، التحقق من ملاءمة الموعد، وتنظيم المتابعة المتعلقة بالخدمة المطلوبة فقط."],
       ["طلبات الأطفال", "يجب أن يقدم طلب الطفل أب أو أم أو ولي أمر بالغ. لا ينبغي إرسال معلومات طبية أو تشخيصية أو حساسة عبر نموذج الحجز العام."],
@@ -25,9 +26,9 @@ const copy = {
   },
   en: {
     title: "Privacy information",
-    intro: "This page explains how Relax Fix UAE uses information submitted when someone requests an assessment or swimming session.",
+    intro: `This page explains how ${PUBLIC_BRAND.en} uses information submitted when someone requests an assessment or swimming session.`,
     sections: [
-      ["Service operator", "The service is presented publicly under the operating name Relax Fix UAE by Coach Ayman in Abu Dhabi, United Arab Emirates."],
+      ["Service operator", `The service is presented publicly under the operating name ${PUBLIC_BRAND.en} by Coach Ayman in Abu Dhabi, United Arab Emirates.`],
       ["Information we request", "The request form may include a name, phone number, broad learner category, preferred coaching area, previous swimming experience, coaching goal, and requested date and time."],
       ["Why we use it", "We use the information to review the request, contact the requester, check appointment suitability, and manage follow-up relating only to the requested service."],
       ["Requests for children", "A request for a child must be submitted by an adult parent or guardian. Medical, diagnostic, or other sensitive information should not be sent through the public booking form."],
@@ -45,14 +46,20 @@ const copy = {
 export function PrivacyPage({ language }: { language: PrivacyLanguage }) {
   const text = copy[language];
   const home = language === "ar" ? "/" : "/en";
-  const privacyMailto = `mailto:${PRIVACY_EMAIL}?subject=Privacy%20request%20-%20Relax%20Fix%20UAE`;
+  const privacyMailto = `mailto:${PRIVACY_EMAIL}?subject=Privacy%20request%20-%20${encodeURIComponent(PUBLIC_BRAND.en)}`;
 
   return (
     <main className="min-h-screen bg-muted/40 px-5 py-12 sm:px-8 sm:py-20">
       <article className="mx-auto max-w-4xl rounded-[2rem] border border-border bg-card p-6 shadow-elegant sm:p-10">
         <div className="flex items-center gap-3 text-primary">
           <ShieldCheck className="h-7 w-7" aria-hidden="true" />
-          <span className="text-sm font-black uppercase tracking-[0.16em]">Relax Fix UAE</span>
+          <span
+            className={`text-sm font-black ${
+              language === "en" ? "uppercase tracking-[0.16em]" : ""
+            }`}
+          >
+            {PUBLIC_BRAND[language]}
+          </span>
         </div>
         <h1 className="mt-5 text-3xl font-black sm:text-5xl">{text.title}</h1>
         <p className="mt-5 text-base leading-8 text-muted-foreground sm:text-lg">{text.intro}</p>

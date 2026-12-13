@@ -54,11 +54,11 @@ import {
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Relax Fix UAE — Coach Ayman | Swimming & Water Confidence Abu Dhabi" },
+      { title: "Relax Fix Swimming Academy — Swimming & Water Confidence Abu Dhabi" },
       {
         name: "description",
         content:
-          "Swimming and water-confidence coaching in Abu Dhabi with Coach Ayman, with a clear assessment and step-by-step training based on each learner’s starting point.",
+          "Swimming and water-confidence coaching at Relax Fix Swimming Academy in Abu Dhabi with Coach Ayman, inside a warm indoor pool with lane ropes at ICS Al Mushrif.",
       },
     ],
   }),
@@ -257,7 +257,7 @@ function Home() {
             <source srcSet={heroWebp} type="image/webp" />
             <img
               src={heroImg}
-              alt="Swimming pool in Abu Dhabi"
+              alt="Warm indoor pool with lane ropes at ICS Al Mushrif, Abu Dhabi"
               className="h-full w-full object-cover object-center"
               width={1024}
               height={1024}
@@ -271,7 +271,11 @@ function Home() {
 
         <div className="relative mx-auto grid min-h-[82vh] max-w-7xl items-center gap-10 px-6 py-20 lg:grid-cols-[1.15fr_.85fr] lg:py-28">
           <div className="max-w-3xl animate-float-in">
-            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs font-bold uppercase tracking-[0.18em] backdrop-blur-xl sm:text-sm">
+            <div
+              className={`mb-6 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs font-bold backdrop-blur-xl sm:text-sm ${
+                lang === "en" ? "uppercase tracking-[0.18em]" : ""
+              }`}
+            >
               <Sparkles className="h-4 w-4 text-gold" /> {tr("heroEyebrow")}
             </div>
             <h1 className="text-balance text-4xl font-black leading-[1.08] sm:text-6xl lg:text-7xl">
@@ -427,7 +431,7 @@ function Home() {
             <source srcSet={heroWebp} type="image/webp" />
             <img
               src={heroImg}
-              alt="Abu Dhabi swimming pool training environment"
+              alt="Warm indoor pool with lane ropes at ICS Al Mushrif, Abu Dhabi"
               className="absolute inset-0 h-full w-full object-cover opacity-75"
               width={1024}
               height={1024}
@@ -437,7 +441,13 @@ function Home() {
           </picture>
           <div className="absolute inset-0 bg-gradient-to-t from-deep via-deep/40 to-transparent" />
           <div className="absolute inset-x-0 bottom-0 p-7 text-white">
-            <div className="text-sm font-bold uppercase tracking-[0.2em] text-aqua">Relax Fix UAE</div>
+            <div className={
+              lang === "en"
+                ? "text-sm font-bold uppercase tracking-[0.2em] text-aqua"
+                : "text-sm font-bold text-aqua"
+            }>
+              {tr("brand")}
+            </div>
             <div className="mt-2 text-3xl font-black">{tr("coachTitle")}</div>
           </div>
         </div>
@@ -451,6 +461,13 @@ function Home() {
           <blockquote className="mt-8 rounded-2xl border-s-4 border-gold bg-muted/60 p-6 text-lg font-bold leading-8">
             “{tr("coachQuote")}”
           </blockquote>
+          <Link
+            to="/coach-ayman"
+            className="mt-6 inline-flex items-center gap-2 rounded-xl border border-primary/25 bg-primary/5 px-5 py-3 text-sm font-black text-primary transition hover:border-primary hover:bg-primary/10"
+          >
+            {tr("coachProfileCta")}
+            <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
+          </Link>
         </div>
       </section>
 
