@@ -8,7 +8,17 @@ import {
   useLocation,
   useRouter,
 } from "@tanstack/react-router";
-import { ChevronDown, Languages, Menu, MessageCircle, Settings2, Waves, X } from "lucide-react";
+import {
+  ChevronDown,
+  Languages,
+  MapPin,
+  Menu,
+  MessageCircle,
+  Phone,
+  Settings2,
+  Waves,
+  X,
+} from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
 import {
   AnalyticsConsentBridge,
@@ -18,8 +28,14 @@ import { ConsentBanner } from "../components/consent-banner";
 import { Toaster } from "../components/ui/sonner";
 import { LangProvider, useLang, type Lang } from "../lib/i18n";
 import { reportLovableError } from "../lib/lovable-error-reporting";
-import { fallbackBusinessSettings, useBusinessSettings } from "../platform/business-settings";
-import { MANAGEMENT_WHATSAPP_E164 } from "../platform/public-business-config";
+import {
+  BOOKING_WHATSAPP_DISPLAY,
+  BOOKING_WHATSAPP_INTERNATIONAL_DISPLAY,
+  MANAGEMENT_WHATSAPP_DISPLAY,
+  MANAGEMENT_WHATSAPP_E164,
+  MANAGEMENT_WHATSAPP_INTERNATIONAL_DISPLAY,
+  operationalWhatsAppUrl,
+} from "../platform/public-business-config";
 import appCss from "../styles.css?url";
 
 const PWA_ENABLED = true;
@@ -144,22 +160,24 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Relax Fix UAE — Coach Ayman | Swimming & Water Confidence Abu Dhabi" },
+      { title: "Relax Fix Swimming Academy — Swimming & Water Confidence Coaching Abu Dhabi" },
       {
         name: "description",
-        content: "Premium swimming and water-confidence coaching in Abu Dhabi with Coach Ayman.",
+        content:
+          "Relax Fix Swimming Academy provides swimming and water-confidence coaching in Abu Dhabi with Coach Ayman at a warm indoor pool with lane ropes in Al Mushrif.",
       },
-      { property: "og:title", content: "Relax Fix UAE — Coach Ayman" },
+      { property: "og:title", content: "Relax Fix Swimming Academy — Abu Dhabi" },
       {
         property: "og:description",
-        content: "Swimming and water-confidence coaching in Abu Dhabi with Coach Ayman.",
+        content:
+          "Swimming and water-confidence coaching in Abu Dhabi with Coach Ayman at ICS Al Mushrif.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "mobile-web-app-capable", content: "yes" },
       { name: "apple-mobile-web-app-capable", content: "yes" },
       { name: "apple-mobile-web-app-status-bar-style", content: "black-translucent" },
-      { name: "apple-mobile-web-app-title", content: "Relax Fix UAE" },
+      { name: "apple-mobile-web-app-title", content: "Relax Fix Swimming Academy" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
@@ -196,8 +214,6 @@ function Nav() {
   const location = useLocation();
   const pathname = location.pathname;
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const settingsQuery = useBusinessSettings();
-  const settings = settingsQuery.data ?? fallbackBusinessSettings;
   const isPublicHome = pathname === "/" || pathname === "/en";
   const publicHome = localizedPublicHome(lang);
   const programLinks = PROGRAM_LINKS.map((link) => ({
@@ -230,14 +246,22 @@ function Nav() {
   return (
     <header className="sticky top-0 z-50 border-b border-border/60 bg-background/90 backdrop-blur-xl">
       <div className="mx-auto flex h-[4.5rem] max-w-7xl items-center justify-between gap-2 px-3 sm:gap-3 sm:px-6">
-        <Link to={publicHome} className="group flex min-w-0 flex-1 items-center gap-2 sm:gap-3">
+        <Link
+          to={publicHome}
+          aria-label={tr("brand")}
+          className="group flex min-w-0 flex-1 items-center gap-2 sm:gap-3"
+        >
           <div className="grid h-9 w-9 shrink-0 place-items-center rounded-2xl gradient-aqua shadow-glow transition group-hover:scale-105 sm:h-10 sm:w-10">
             <Waves className="h-4 w-4 text-white sm:h-5 sm:w-5" />
           </div>
           <div className="min-w-0 leading-tight">
-            <div className="truncate text-sm font-black sm:text-base">{settings.businessName}</div>
+            <div className="truncate text-xs font-black sm:text-base">
+              <span className="lg:hidden">{tr("brandShort")}</span>
+              <span className="hidden lg:inline">{tr("brand")}</span>
+            </div>
             <div className="truncate text-[10px] text-muted-foreground sm:text-xs">
-              {settings.coachName}
+              <span className="lg:hidden">{tr("brandDescriptor")}</span>
+              <span className="hidden lg:inline">{tr("brandLocation")}</span>
             </div>
           </div>
         </Link>
@@ -361,9 +385,6 @@ function Nav() {
 
 function Footer() {
   const { lang, tr } = useLang();
-  const settingsQuery = useBusinessSettings();
-  const settings = settingsQuery.data ?? fallbackBusinessSettings;
-  const canContact = Boolean(settings.whatsappNumber && settings.publicPhone);
   const programLinks = PROGRAM_LINKS.map((link) => ({
     href: lang === "ar" ? link.ar : link.en,
     label: tr(link.label),
@@ -371,18 +392,23 @@ function Footer() {
 
   return (
     <footer className="bg-deep text-white">
-      <div className="mx-auto grid max-w-7xl gap-8 px-6 py-12 md:grid-cols-[1fr_auto] md:items-end">
+      <div className="mx-auto grid max-w-7xl gap-8 px-6 pb-40 pt-12 md:grid-cols-[1fr_auto] md:items-end md:pb-28">
         <div>
           <div className="flex items-center gap-3">
             <div className="grid h-11 w-11 place-items-center rounded-2xl gradient-aqua">
               <Waves className="h-5 w-5" />
             </div>
             <div>
-              <div className="font-black">{settings.businessName}</div>
-              <div className="text-xs text-white/60">{settings.coachName}</div>
+              <div className="font-black">{tr("brand")}</div>
+              <div className="text-xs text-white/60">{tr("coachTitle")}</div>
             </div>
           </div>
           <p className="mt-5 max-w-xl font-bold text-white/80">{tr("slogan")}</p>
+          <p className="mt-3 flex items-center gap-2 text-sm font-bold text-white/70">
+            <MapPin className="h-4 w-4 shrink-0 text-aqua" aria-hidden="true" />
+            {tr("brandLocation")}
+          </p>
+          <p className="mt-1 text-sm text-white/55">{tr("brandPool")}</p>
           <nav
             aria-label={tr("footerPrograms")}
             className="mt-5 flex flex-wrap gap-x-4 gap-y-2 text-sm font-bold text-white/70"
@@ -412,14 +438,40 @@ function Footer() {
           <p className="mt-3 text-xs text-white/45">{tr("footer")}</p>
         </div>
 
-        {canContact && (
+        <div className="grid gap-3 md:justify-items-end">
+          <a
+            href={operationalWhatsAppUrl()}
+            target="_blank"
+            rel="noreferrer"
+            className="flex items-center gap-3 rounded-2xl border border-white/15 bg-white/10 px-5 py-3 transition hover:bg-white/15"
+          >
+            <MessageCircle className="h-5 w-5 shrink-0 text-aqua" aria-hidden="true" />
+            <span className="flex flex-col items-start gap-0.5">
+              <span className="text-xs font-bold text-white/60">{tr("bookingWhatsapp")}</span>
+              <span className="flex flex-wrap items-center gap-x-2 font-black" dir="ltr">
+                <span>{BOOKING_WHATSAPP_DISPLAY}</span>
+                <span className="text-xs font-semibold text-white/55">
+                  {BOOKING_WHATSAPP_INTERNATIONAL_DISPLAY}
+                </span>
+              </span>
+            </span>
+          </a>
           <a
             href={`tel:${MANAGEMENT_WHATSAPP_E164}`}
-            className="inline-flex items-center justify-center gap-2 rounded-2xl border border-white/15 bg-white/10 px-5 py-3 font-black transition hover:bg-white/15"
+            className="flex items-center gap-3 rounded-2xl border border-white/15 px-5 py-3 transition hover:bg-white/10"
           >
-            <MessageCircle className="h-5 w-5 text-aqua" /> {settings.publicPhone}
+            <Phone className="h-5 w-5 shrink-0 text-aqua" aria-hidden="true" />
+            <span className="flex flex-col items-start gap-0.5">
+              <span className="text-xs font-bold text-white/60">{tr("managementPhone")}</span>
+              <span className="flex flex-wrap items-center gap-x-2 font-black" dir="ltr">
+                <span>{MANAGEMENT_WHATSAPP_DISPLAY}</span>
+                <span className="text-xs font-semibold text-white/55">
+                  {MANAGEMENT_WHATSAPP_INTERNATIONAL_DISPLAY}
+                </span>
+              </span>
+            </span>
           </a>
-        )}
+        </div>
       </div>
     </footer>
   );

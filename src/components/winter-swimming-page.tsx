@@ -16,6 +16,9 @@ import { useState } from "react";
 import {
   BOOKING_WHATSAPP_DISPLAY,
   GENERAL_AVAILABILITY,
+  PUBLIC_BRAND,
+  PUBLIC_LOCATION,
+  PUBLIC_POOL,
   TRAINING_LOCATIONS,
 } from "../platform/public-business-config";
 import { emitPublicCtaClick } from "../platform/public-cta-events";
@@ -36,11 +39,11 @@ type WinterAnswerValue = WinterAgeGroup | WinterComfort | WinterGoal;
 
 const copy = {
   ar: {
-    home: "Relax Fix UAE",
+    home: PUBLIC_BRAND.ar,
     breadcrumb: "سباحة الشتاء — المشرف",
     eyebrow: "المشرف · أبوظبي · مسبح داخلي دافئ",
     title: "سباحة الشتاء في مسبح مغطى دافئ — المشرف",
-    body: "تدرّب طوال الشتاء داخل مسبح نصف أولمبي مغطى ودافئ في ICS Al Mushrif بأبوظبي، مع تدريب هادئ ومنظم للأطفال والبالغين وأصحاب الهمم (تدريب مائي ورياضي فقط).",
+    body: `تدرّب طوال الشتاء داخل ${PUBLIC_POOL.ar} في ${PUBLIC_LOCATION.ar}، مع تدريب هادئ ومنظم للأطفال والبالغين وأصحاب الهمم (تدريب مائي ورياضي فقط).`,
     quickCta: "ابدأ التقييم السريع",
     locationCta: "المكان والمواعيد",
     heroPills: [
@@ -103,8 +106,7 @@ const copy = {
       },
     ],
     locationTitle: "المكان والمواعيد",
-    locationBody:
-      "داخل ICS Al Mushrif في أبوظبي. نراجع توفر المسبح والموعد قبل تأكيد الحجز.",
+    locationBody: `داخل ${PUBLIC_LOCATION.ar}، في ${PUBLIC_POOL.ar}. نراجع توفر المسبح والموعد قبل تأكيد الحجز.`,
     hoursTitle: "ساعات التوفر العامة",
     hoursNote:
       "هذه ساعات توفر عامة وليست ضمانًا لتوفر المسبح. لا يُؤكد الموعد إلا بعد مراجعة الجدول والتعارضات.",
@@ -112,11 +114,11 @@ const copy = {
     locationDetailsCta: "تفاصيل موقع المشرف",
   },
   en: {
-    home: "Relax Fix UAE",
+    home: PUBLIC_BRAND.en,
     breadcrumb: "Winter Swimming — Al Mushrif",
     eyebrow: "Al Mushrif · Abu Dhabi · Warm indoor pool",
     title: "Winter Swimming in a Warm Indoor Pool — Al Mushrif",
-    body: "Train all winter in a warm, covered semi-Olympic pool at ICS Al Mushrif in Abu Dhabi, with calm structured coaching for children, adults and People of Determination (aquatic and sports training only).",
+    body: `Train all winter in a warm, covered semi-Olympic pool with lane ropes at ${PUBLIC_LOCATION.en}, with calm structured coaching for children, adults and People of Determination (aquatic and sports training only).`,
     quickCta: "Start the quick assessment",
     locationCta: "Location and hours",
     heroPills: [
@@ -179,8 +181,7 @@ const copy = {
       },
     ],
     locationTitle: "Location and hours",
-    locationBody:
-      "Inside ICS Al Mushrif in Abu Dhabi. Pool availability and the appointment time are reviewed before confirmation.",
+    locationBody: `Inside ${PUBLIC_LOCATION.en}, in a ${PUBLIC_POOL.en.toLowerCase()}. Pool availability and the appointment time are reviewed before confirmation.`,
     hoursTitle: "General availability",
     hoursNote:
       "These are general availability hours, not a guarantee of pool availability. An appointment is confirmed only after the schedule and conflicts are reviewed.",

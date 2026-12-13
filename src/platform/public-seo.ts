@@ -6,6 +6,7 @@ import {
   GENERAL_AVAILABILITY,
   MANAGEMENT_WHATSAPP_E164,
   OPERATIONAL_EMAIL,
+  PUBLIC_BRAND,
   TRAINING_LOCATIONS,
 } from "./public-business-config";
 import { PROGRAM_CAMPAIGNS, type ProgramCampaignId } from "./program-campaigns";
@@ -22,10 +23,10 @@ const COACH_IMAGE_URL = `${SITE_URL}/coach-ayman.webp`;
 
 const pageCopy = {
   ar: {
-    title: "مدرب سباحة أبوظبي | كوتش أيمن | دروس سباحة خاصة للأطفال - المشرف",
+    title: "أكاديمية ريلاكس فيكس للسباحة | تدريب سباحة في المشرف، أبوظبي",
     description:
-      "تعليم السباحة والثقة المائية للأطفال في أبوظبي مع كوتش أيمن، ضمن مجموعات صغيرة بحد أقصى 4 أطفال في موقع تدريب ICS Al Mushrif داخل أبوظبي.",
-    imageAlt: "تعليم السباحة للأطفال في أبوظبي مع كوتش أيمن",
+      "تدريب سباحة وثقة مائية في أكاديمية ريلاكس فيكس للسباحة مع كوتش أيمن داخل مسبح داخلي دافئ مع حبال مسارات في ICS المشرف — فرع المشرف، أبوظبي، ضمن مجموعات صغيرة لا تتجاوز 4 متدربين.",
+    imageAlt: "أكاديمية ريلاكس فيكس للسباحة في أبوظبي مع كوتش أيمن",
     url: `${SITE_URL}/`,
     locale: "ar_AE",
     alternateLocale: "en_AE",
@@ -33,10 +34,10 @@ const pageCopy = {
     serviceName: "تعليم السباحة والثقة المائية للأطفال في أبوظبي",
   },
   en: {
-    title: "Private Swimming Coach Abu Dhabi | Coach Ayman | Kids Swimming Lessons",
+    title: "Relax Fix Swimming Academy | Swimming Lessons in Al Mushrif, Abu Dhabi",
     description:
-      "Kids swimming lessons and water-confidence coaching in Abu Dhabi with Coach Ayman, in small groups of up to four at the verified ICS Al Mushrif training location.",
-    imageAlt: "Kids swimming lessons in Abu Dhabi with Coach Ayman",
+      "Swimming and water-confidence coaching at Relax Fix Swimming Academy with Coach Ayman, inside a warm indoor pool with lane ropes at ICS Al Mushrif — Al Mushrif Branch, Abu Dhabi, in small groups of up to 4 learners.",
+    imageAlt: "Relax Fix Swimming Academy in Abu Dhabi with Coach Ayman",
     url: `${SITE_URL}/en`,
     locale: "en_AE",
     alternateLocale: "ar_AE",
@@ -126,7 +127,7 @@ function structuredData(lang: PublicLanguage) {
       {
         "@type": ["Organization", "LocalBusiness", "SportsActivityLocation"],
         "@id": ORGANIZATION_ID,
-        name: "Relax Fix UAE",
+        name: PUBLIC_BRAND[lang],
         url: SITE_URL,
         image: SOCIAL_IMAGE_URL,
         sameAs: [INSTAGRAM_URL],
@@ -188,7 +189,7 @@ function structuredData(lang: PublicLanguage) {
       {
         "@type": "WebSite",
         "@id": WEBSITE_ID,
-        name: "Relax Fix UAE",
+        name: PUBLIC_BRAND[lang],
         url: SITE_URL,
         publisher: { "@id": ORGANIZATION_ID },
         inLanguage: ["ar-AE", "en-AE"],
@@ -216,28 +217,28 @@ function structuredData(lang: PublicLanguage) {
 
 const contactCopy = {
   ar: {
-    title: "تواصل معنا | Relax Fix UAE — أكاديمية سباحة في أبوظبي",
+    title: "تواصل مع أكاديمية ريلاكس فيكس للسباحة | أكاديمية سباحة في أبوظبي",
     description:
-      "تواصل مع Relax Fix UAE / كوتش أيمن لطلب تقييم سباحة أو حجز دروس للأطفال في أبوظبي. واتساب الحجز والبريد الرسمي فقط — خدمة تدريب سباحة في أبوظبي.",
+      "تواصل مع أكاديمية ريلاكس فيكس للسباحة / كوتش أيمن لطلب تقييم سباحة أو حجز دروس للأطفال في أبوظبي. واتساب الحجز والبريد الرسمي فقط — خدمة تدريب سباحة في أبوظبي.",
     url: `${SITE_URL}/contact`,
     locale: "ar_AE",
     alternateLocale: "en_AE",
     language: "ar-AE",
-    breadcrumbHome: "Relax Fix UAE",
+    breadcrumbHome: PUBLIC_BRAND.ar,
     breadcrumbContact: "تواصل معنا",
-    pageName: "تواصل مع Relax Fix UAE",
+    pageName: "تواصل مع أكاديمية ريلاكس فيكس للسباحة",
   },
   en: {
-    title: "Contact | Relax Fix UAE — Swimming Academy Abu Dhabi",
+    title: "Contact | Relax Fix Swimming Academy Abu Dhabi",
     description:
-      "Contact Relax Fix UAE / Coach Ayman to request a swimming assessment or kids swimming lessons in Abu Dhabi. Booking WhatsApp and the official email only — Abu Dhabi service, not a design studio.",
+      "Contact Relax Fix Swimming Academy / Coach Ayman to request a swimming assessment or kids swimming lessons in Abu Dhabi. Booking WhatsApp and the official email only — Abu Dhabi service, not a design studio.",
     url: `${SITE_URL}/en/contact`,
     locale: "en_AE",
     alternateLocale: "ar_AE",
     language: "en-AE",
-    breadcrumbHome: "Relax Fix UAE",
+    breadcrumbHome: PUBLIC_BRAND.en,
     breadcrumbContact: "Contact",
-    pageName: "Contact Relax Fix UAE",
+    pageName: "Contact Relax Fix Swimming Academy",
   },
 } as const;
 
@@ -289,7 +290,7 @@ export function publicContactHead(lang: PublicLanguage) {
       { property: "og:description", content: copy.description },
       { property: "og:type", content: "website" },
       { property: "og:url", content: copy.url },
-      { property: "og:site_name", content: "Relax Fix UAE" },
+      { property: "og:site_name", content: PUBLIC_BRAND[lang] },
       { property: "og:locale", content: copy.locale },
       { property: "og:locale:alternate", content: copy.alternateLocale },
       { property: "og:image", content: SOCIAL_IMAGE_URL },
@@ -313,32 +314,32 @@ export function publicContactHead(lang: PublicLanguage) {
 
 const winterCopy = {
   ar: {
-    title: "سباحة الشتاء في مسبح مغطى دافئ — المشرف | Relax Fix UAE",
+    title: "سباحة الشتاء في مسبح مغطى دافئ — المشرف | أكاديمية ريلاكس فيكس للسباحة",
     description:
-      "تدريب سباحة الشتاء في مسبح نصف أولمبي مغطى ودافئ داخل ICS Al Mushrif في أبوظبي للأطفال والبالغين وأصحاب الهمم، مع تقييم سريع من 3 أسئلة وحجز عبر واتساب.",
+      "تدريب سباحة الشتاء في مسبح نصف أولمبي مغطى ودافئ مع حبال مسارات داخل ICS المشرف — فرع المشرف، أبوظبي للأطفال والبالغين وأصحاب الهمم، مع تقييم سريع من 3 أسئلة وحجز عبر واتساب.",
     url: `${SITE_URL}/winter-swimming-al-mushrif`,
     locale: "ar_AE",
     alternateLocale: "en_AE",
     language: "ar-AE",
     breadcrumb: "سباحة الشتاء — المشرف",
-    imageAlt: "سباحة الشتاء في مسبح داخلي دافئ في المشرف، أبوظبي",
+    imageAlt: "سباحة الشتاء في مسبح داخلي دافئ مع حبال مسارات في المشرف، أبوظبي",
     serviceName: "تدريب سباحة الشتاء في مسبح داخلي دافئ — المشرف",
     serviceDescription:
-      "تدريب سباحة وثقة مائية للأطفال والبالغين، مع تدريب مائي ورياضي فردي آمن ومنظّم لأصحاب الهمم.",
+      "تدريب سباحة وثقة مائية للأطفال والبالغين داخل مسبح داخلي دافئ مع حبال مسارات، مع تدريب مائي ورياضي فردي آمن ومنظّم لأصحاب الهمم.",
   },
   en: {
-    title: "Winter Swimming in a Warm Indoor Pool — Al Mushrif | Relax Fix UAE",
+    title: "Winter Swimming in a Warm Indoor Pool — Al Mushrif | Relax Fix Swimming Academy",
     description:
-      "Winter swimming coaching in a warm, covered semi-Olympic pool at ICS Al Mushrif, Abu Dhabi, for children, adults and People of Determination, with a 3-question quick assessment and WhatsApp booking.",
+      "Winter swimming coaching in a warm, covered semi-Olympic pool with lane ropes at ICS Al Mushrif — Al Mushrif Branch, Abu Dhabi, for children, adults and People of Determination, with a 3-question quick assessment and WhatsApp booking.",
     url: `${SITE_URL}/en/winter-swimming-al-mushrif`,
     locale: "en_AE",
     alternateLocale: "ar_AE",
     language: "en-AE",
     breadcrumb: "Winter Swimming — Al Mushrif",
-    imageAlt: "Winter swimming in a warm indoor pool in Al Mushrif, Abu Dhabi",
+    imageAlt: "Winter swimming in a warm indoor pool with lane ropes in Al Mushrif, Abu Dhabi",
     serviceName: "Winter Swimming Coaching in a Warm Indoor Pool — Al Mushrif",
     serviceDescription:
-      "Swimming and water-confidence coaching for children and adults, with safe, structured one-to-one aquatic and sports training for People of Determination.",
+      "Swimming and water-confidence coaching for children and adults in a warm indoor pool with lane ropes, with safe, structured one-to-one aquatic and sports training for People of Determination.",
   },
 } as const;
 
@@ -385,7 +386,7 @@ function winterStructuredData(lang: PublicLanguage) {
         "@type": "BreadcrumbList",
         "@id": `${copy.url}#breadcrumb`,
         itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Relax Fix UAE", item: homeUrl },
+          { "@type": "ListItem", position: 1, name: PUBLIC_BRAND[lang], item: homeUrl },
           { "@type": "ListItem", position: 2, name: copy.breadcrumb, item: copy.url },
         ],
       },
@@ -427,7 +428,7 @@ export function publicWinterSwimmingHead(lang: PublicLanguage) {
       { property: "og:description", content: copy.description },
       { property: "og:type", content: "website" },
       { property: "og:url", content: copy.url },
-      { property: "og:site_name", content: "Relax Fix UAE" },
+      { property: "og:site_name", content: PUBLIC_BRAND[lang] },
       { property: "og:locale", content: copy.locale },
       { property: "og:locale:alternate", content: copy.alternateLocale },
       { property: "og:image", content: SOCIAL_IMAGE_URL },
@@ -512,7 +513,7 @@ export function publicProgramHead(campaignId: ProgramCampaignId, lang: PublicLan
         "@type": "BreadcrumbList",
         "@id": `${url}#breadcrumb`,
         itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Relax Fix UAE", item: homeUrl },
+          { "@type": "ListItem", position: 1, name: PUBLIC_BRAND[lang], item: homeUrl },
           { "@type": "ListItem", position: 2, name: copy.breadcrumb, item: url },
         ],
       },
@@ -551,7 +552,7 @@ export function publicProgramHead(campaignId: ProgramCampaignId, lang: PublicLan
       { property: "og:description", content: copy.description },
       { property: "og:type", content: "website" },
       { property: "og:url", content: url },
-      { property: "og:site_name", content: "Relax Fix UAE" },
+      { property: "og:site_name", content: PUBLIC_BRAND[lang] },
       { property: "og:locale", content: lang === "en" ? "en_AE" : "ar_AE" },
       { property: "og:locale:alternate", content: lang === "en" ? "ar_AE" : "en_AE" },
       { property: "og:image", content: SOCIAL_IMAGE_URL },
@@ -592,7 +593,7 @@ export function publicHomeHead(lang: PublicLanguage) {
       { property: "og:description", content: copy.description },
       { property: "og:type", content: "website" },
       { property: "og:url", content: copy.url },
-      { property: "og:site_name", content: "Relax Fix UAE" },
+      { property: "og:site_name", content: PUBLIC_BRAND[lang] },
       { property: "og:locale", content: copy.locale },
       { property: "og:locale:alternate", content: copy.alternateLocale },
       { property: "og:image", content: SOCIAL_IMAGE_URL },

@@ -187,8 +187,8 @@ for (const value of [
 
 assert.ok(store.includes("generalHoursForWeekday"), "Slot generation does not use central hours");
 assert.ok(store.includes('buildWhatsAppMessage(booking: Booking, language: "ar" | "en" = "en")'), "Post-booking WhatsApp message must accept the active language");
-assert.ok(store.includes("طلب تقييم جديد - Relax Fix UAE"), "Arabic post-booking WhatsApp message is missing");
-assert.ok(store.includes("New Assessment Request - Relax Fix UAE"), "English post-booking WhatsApp message is missing");
+assert.ok(store.includes("طلب تقييم جديد - ${PUBLIC_BRAND.ar}"), "Arabic post-booking WhatsApp message is missing");
+assert.ok(store.includes("New Assessment Request - ${PUBLIC_BRAND.en}"), "English post-booking WhatsApp message is missing");
 assert.ok(store.includes("الاسم:"), "Arabic post-booking fields are incomplete");
 assert.ok(analytics.includes("window.dataLayer?.push(arguments)"), "Verified gtag queue protocol fix is missing");
 assert.ok(analytics.includes('"consent", "default"'), "Default denied Consent Mode is missing");

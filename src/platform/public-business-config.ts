@@ -1,14 +1,41 @@
 export const OPERATIONAL_EMAIL = "ayman@relaxfixuae.com";
 
+export const PUBLIC_BRAND = {
+  ar: "أكاديمية ريلاكس فيكس للسباحة",
+  en: "Relax Fix Swimming Academy",
+} as const;
+
+export const PUBLIC_BRAND_SHORT = {
+  ar: "ريلاكس فيكس",
+  en: "Relax Fix",
+} as const;
+
+export const PUBLIC_BRAND_DESCRIPTOR = {
+  ar: "أكاديمية سباحة",
+  en: "Swimming Academy",
+} as const;
+
+export const PUBLIC_LOCATION = {
+  ar: "ICS المشرف — فرع المشرف، أبوظبي",
+  en: "ICS Al Mushrif — Al Mushrif Branch, Abu Dhabi",
+} as const;
+
+export const PUBLIC_POOL = {
+  ar: "مسبح داخلي دافئ مع حبال مسارات",
+  en: "Warm indoor pool with lane ropes",
+} as const;
+
 // Booking and evaluation conversations are handled by the Booking AI number.
 export const BOOKING_WHATSAPP_NUMBER = "971588219130";
 export const BOOKING_WHATSAPP_DISPLAY = "0588 219 130";
+export const BOOKING_WHATSAPP_INTERNATIONAL_DISPLAY = "+971 58 821 9130";
 export const BOOKING_WHATSAPP_E164 = "+971588219130";
 export const BOOKING_WHATSAPP_URL = `https://wa.me/${BOOKING_WHATSAPP_NUMBER}`;
 
 // Management and general-contact display only. Not a booking destination.
 export const MANAGEMENT_WHATSAPP_NUMBER = "971562290270";
 export const MANAGEMENT_WHATSAPP_DISPLAY = "056 229 0270";
+export const MANAGEMENT_WHATSAPP_INTERNATIONAL_DISPLAY = "+971 56 229 0270";
 export const MANAGEMENT_WHATSAPP_E164 = "+971562290270";
 
 // Public booking aliases used by existing CTAs.

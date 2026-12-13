@@ -89,7 +89,7 @@ for (const approved of [
 
 for (const approved of [
   'offer: { ar: "احجز تقييمك الأولي المجاني عبر واتساب", en: "Book your free initial assessment via WhatsApp" }',
-  'faqA6: { ar: "تقام الحصص في موقع واحد معتمد حاليًا في أبوظبي: ICS Al Mushrif.", en: "Sessions are currently held at one approved Abu Dhabi location: ICS Al Mushrif." }',
+  'faqA6: { ar: "تقام الحصص في موقع واحد معتمد حاليًا في أبوظبي: ICS المشرف — فرع المشرف، أبوظبي.", en: "Sessions are currently held at one approved Abu Dhabi location: ICS Al Mushrif — Al Mushrif Branch, Abu Dhabi." }',
   'assessmentValue: { ar: "مناقشة أولية لمعرفة نقطة البداية", en: "Initial conversation to understand your starting point" }',
   'feat1: { ar: "مجموعات صغيرة حقيقية", en: "Truly Small Groups" }',
 ]) {
@@ -183,8 +183,8 @@ for (const [value, language, expected] of [
 }
 
 for (const safeMetadata of [
-  "تعليم السباحة والثقة المائية للأطفال في أبوظبي مع كوتش أيمن، ضمن مجموعات صغيرة بحد أقصى 4 أطفال في موقع تدريب ICS Al Mushrif داخل أبوظبي.",
-  "Kids swimming lessons and water-confidence coaching in Abu Dhabi with Coach Ayman, in small groups of up to four at the verified ICS Al Mushrif training location.",
+  "تدريب سباحة وثقة مائية في أكاديمية ريلاكس فيكس للسباحة مع كوتش أيمن داخل مسبح داخلي دافئ مع حبال مسارات في ICS المشرف — فرع المشرف، أبوظبي، ضمن مجموعات صغيرة لا تتجاوز 4 متدربين.",
+  "Swimming and water-confidence coaching at Relax Fix Swimming Academy with Coach Ayman, inside a warm indoor pool with lane ropes at ICS Al Mushrif — Al Mushrif Branch, Abu Dhabi, in small groups of up to 4 learners.",
 ]) {
   assert.ok(publicSeo.includes(safeMetadata), `Approved safe metadata is missing: ${safeMetadata}`);
 }

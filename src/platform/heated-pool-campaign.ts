@@ -2,6 +2,7 @@ import type { ProgramCampaign } from "./program-campaigns.ts";
 import {
   BOOKING_WHATSAPP_DISPLAY,
   MANAGEMENT_WHATSAPP_DISPLAY,
+  PUBLIC_BRAND,
 } from "./public-business-config.ts";
 
 export const heatedPoolCampaign: ProgramCampaign = {
@@ -12,7 +13,7 @@ export const heatedPoolCampaign: ProgramCampaign = {
   },
   seo: {
     ar: {
-      title: "مسبح المشرف الداخلي الدافئ ومعايير السلامة | أبوظبي — Relax Fix UAE",
+      title: `مسبح المشرف الداخلي الدافئ ومعايير السلامة | أبوظبي — ${PUBLIC_BRAND.ar}`,
       description:
         "مسبح نصف أولمبي داخلي مدفأ مع حبال مسارات واضحة داخل ICS Al Mushrif في أبوظبي، مع تدريب هادئ ومنظم للأطفال والبالغين وأصحاب الهمم (تدريب مائي ورياضي فقط)، ومواعيد معتمدة وتقييم سريع من 3 أسئلة وحجز عبر واتساب.",
       breadcrumb: "المسبح الداخلي الدافئ — المشرف",
@@ -22,7 +23,7 @@ export const heatedPoolCampaign: ProgramCampaign = {
         "تدريب سباحة هادئ ومنظم داخل مسبح نصف أولمبي مغطى ومدفأ مع حبال مسارات في ICS Al Mushrif، للأطفال والبالغين وأصحاب الهمم (تدريب مائي ورياضي فقط).",
     },
     en: {
-      title: "Al Mushrif Heated Indoor Pool & Safety Standards | Abu Dhabi — Relax Fix UAE",
+      title: `Al Mushrif Heated Indoor Pool & Safety Standards | Abu Dhabi — ${PUBLIC_BRAND.en}`,
       description:
         "A warm indoor heated semi-Olympic pool with clear lane ropes at ICS Al Mushrif, Abu Dhabi, with calm structured coaching for children, adults and People of Determination (aquatic and sports training only), approved hours, a 3-question assessment and WhatsApp booking.",
       breadcrumb: "Heated Indoor Pool — Al Mushrif",

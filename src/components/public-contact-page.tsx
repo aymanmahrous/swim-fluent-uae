@@ -2,9 +2,12 @@ import { Link } from "@tanstack/react-router";
 import { Mail, MessageCircle } from "lucide-react";
 import {
   BOOKING_WHATSAPP_DISPLAY,
-  MANAGEMENT_WHATSAPP_DISPLAY,
   MANAGEMENT_WHATSAPP_E164,
+  MANAGEMENT_WHATSAPP_INTERNATIONAL_DISPLAY,
   OPERATIONAL_EMAIL,
+  PUBLIC_BRAND,
+  PUBLIC_LOCATION,
+  PUBLIC_POOL,
   operationalWhatsAppUrl,
 } from "../platform/public-business-config";
 import { emitPublicCtaClick } from "../platform/public-cta-events";
@@ -13,10 +16,11 @@ type PublicContactLanguage = "ar" | "en";
 
 const copy = {
   ar: {
-    breadcrumbHome: "Relax Fix UAE",
+    breadcrumbHome: PUBLIC_BRAND.ar,
     breadcrumbCurrent: "تواصل معنا",
     title: "التواصل والحجز",
     body: "يمكنك إرسال طلب التقييم من صفحة الحجز أو التواصل عبر واتساب. إرسال الطلب لا يعني أن الموعد أصبح مؤكدًا.",
+    location: `${PUBLIC_LOCATION.ar} · ${PUBLIC_POOL.ar}`,
     nonMedical:
       "المعلومات العامة لا تمثل تشخيصًا أو علاجًا طبيًا، والحالات الطارئة يجب توجيهها إلى خدمات الطوارئ المختصة.",
     whatsapp: "واتساب الحجز",
@@ -27,10 +31,11 @@ const copy = {
     bookingHref: "/#book" as const,
   },
   en: {
-    breadcrumbHome: "Relax Fix UAE",
+    breadcrumbHome: PUBLIC_BRAND.en,
     breadcrumbCurrent: "Contact",
     title: "Contact and booking",
     body: "Submit an assessment request from the booking form or contact us on WhatsApp. Submitting a request does not confirm an appointment.",
+    location: `${PUBLIC_LOCATION.en} · ${PUBLIC_POOL.en}`,
     nonMedical:
       "General information is not medical diagnosis or treatment; emergencies should go to qualified emergency services.",
     whatsapp: "Booking WhatsApp",
@@ -63,6 +68,7 @@ export function PublicContactPage({ language }: { language: PublicContactLanguag
       <header className="max-w-3xl">
         <h1 className="text-3xl font-black sm:text-5xl">{text.title}</h1>
         <p className="mt-5 leading-8 text-muted-foreground">{text.body}</p>
+        <p className="mt-3 text-sm font-bold text-deep">{text.location}</p>
         <p className="mt-4 text-sm leading-6 text-muted-foreground">{text.nonMedical}</p>
       </header>
 
@@ -84,7 +90,7 @@ export function PublicContactPage({ language }: { language: PublicContactLanguag
           className="flex items-center gap-4 rounded-2xl border border-border bg-card p-5 font-black"
         >
           <span>
-            {text.management}: <span dir="ltr">{MANAGEMENT_WHATSAPP_DISPLAY}</span>
+            {text.management}: <span dir="ltr">{MANAGEMENT_WHATSAPP_INTERNATIONAL_DISPLAY}</span>
           </span>
         </a>
         <a

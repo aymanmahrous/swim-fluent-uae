@@ -57,7 +57,7 @@ export function buildWhatsAppMessage(booking: Booking, language: "ar" | "en" = "
 
   const message =
     language === "ar"
-      ? `طلب تقييم جديد - Relax Fix UAE\n\n` +
+      ? `طلب تقييم جديد - ${PUBLIC_BRAND.ar}\n\n` +
         `الخوف من الماء: ${booking.fearOfWater ? "نعم" : "لا"}\n` +
         `الاسم: ${booking.name}\n` +
         `الهاتف: ${booking.phone}\n` +
@@ -68,7 +68,7 @@ export function buildWhatsAppMessage(booking: Booking, language: "ar" | "en" = "
         `نوع التدريب: ${bookingTrainingLabel(booking.trainingType, "ar")}\n` +
         `التاريخ المطلوب: ${bookingDateLabel(booking.requestedDate, "ar")}\n` +
         `الوقت المبدئي: ${bookingTimeLabel(booking.slot, "ar")}\n`
-      : `New Assessment Request - Relax Fix UAE\n\n` +
+      : `New Assessment Request - ${PUBLIC_BRAND.en}\n\n` +
         `Fear of water: ${booking.fearOfWater ? "Yes" : "No"}\n` +
         `Name: ${booking.name}\n` +
         `Phone: ${booking.phone}\n` +
@@ -82,4 +82,4 @@ export function buildWhatsAppMessage(booking: Booking, language: "ar" | "en" = "
 
   return encodeURIComponent(message);
 }
-import { generalHoursForWeekday } from "../platform/public-business-config.ts";
+import { PUBLIC_BRAND, generalHoursForWeekday } from "../platform/public-business-config.ts";
