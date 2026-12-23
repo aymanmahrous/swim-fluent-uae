@@ -7,14 +7,12 @@ export const platformContact = {
 
 export const platformSeo = {
   ar: {
-    title: "Command Center Hub | إدارة محتوى الأكاديميات الرياضية",
-    description:
-      "نتولى إعداد منشورات أكاديميتك بالعربية والإنجليزية وتصميمها وجدولتها. تراجع كل منشور وتقرر ما يُنشر.",
+    title: "Command Center Hub | منصة باشتراك لأكاديميات الرياضة والسباحة",
+    description: `Command Center Hub منصة برمجية ناشئة باشتراك شهري (B2B SaaS) لأكاديميات الرياضة والسباحة من تطوير ${platformContact.company}.`,
   },
   en: {
-    title: "Command Center Hub | Managed content for sports academies",
-    description:
-      "We write, design and schedule your academy’s posts in Arabic and English. You review each post and decide what goes live.",
+    title: "Command Center Hub | SaaS for Sports and Swimming Academies",
+    description: `Command Center Hub is an early-stage B2B SaaS platform for sports and swimming academies. Built by ${platformContact.company}.`,
   },
 } as const;
 
@@ -26,27 +24,39 @@ export const platformPlans = [
 
 export const platformCopy = {
   ar: {
-    audience: "خدمة مُدارة للأكاديميات الرياضية",
+    audience: "وصول مبكر للأكاديميات المؤسسة",
+    headline: "منصة باشتراك شهري لأكاديميات الرياضة والسباحة",
+    intro: "طوّرت شركة",
+    summary:
+      "هذه المنصة البرمجية الناشئة (B2B SaaS) ليتمكن فريقك من إعداد المحتوى باللغتين ومراجعة التصاميم وجدولة النشر بعد موافقة المالك.",
     demo: "احجز عرضًا توضيحيًا عبر واتساب",
     inquiry:
-      "مرحبًا، أرغب في حجز عرض توضيحي لخدمة Command Center Hub والاستفسار عن الباقات لأكاديميتي.",
-    workflow: "من الفكرة إلى النشر",
-    steps: [
-      "يُنشئ استوديو المحتوى مسودات تلقائيًا بالعربية والإنجليزية من تفاصيل برامجك.",
-      "نصمّم الملصقات بقوالب تحمل شعار الأكاديمية وألوانها.",
-      "يراجع مالك الأكاديمية النص والتصميم ويطلب التعديلات أو يعتمد المنشور.",
-      "نجدول المنشورات المعتمدة وننشرها في المواعيد المتفق عليها.",
+      "مرحبًا، أرغب في حجز عرض توضيحي لمنصة Command Center Hub والاستفسار عن باقات الاشتراك لأكاديميتي.",
+    architecture: "بنية المنصة ووحداتها البرمجية الأساسية",
+    modules: [
+      [
+        "استوديو المحتوى",
+        "يقترح مسودات بالعربية والإنجليزية بمساعدة الذكاء الاصطناعي انطلاقًا من تفاصيل البرنامج.",
+      ],
+      ["استوديو التصميم", "يُنشئ ملصقات تلقائيًا بمقاس 4:5 ويطبّق ضوابط الهوية البصرية والامتثال."],
+      ["مكتبة الوسائط", "تتحقق من حالة الموافقة على استخدام الصور قبل ربطها بالمنشورات."],
+      ["اعتماد المالك", "يشترط موافقة المالك يدويًا قبل الجدولة ويحفظ سجلًا للقرارات."],
+      [
+        "قائمة النشر المجدول",
+        "تفحص المنصة المواعيد دوريًا وترسل المنشورات المعتمدة إلى فيسبوك وإنستغرام عبر Meta.",
+      ],
     ],
-    services: "باقات إدارة المحتوى",
-    popular: "الأكثر طلبًا",
+    plans: "باقات الاشتراك الشهري",
+    growthBadge: "صباحًا ومساءً",
     currency: "درهم",
     month: "شهريًا",
     from: "ابتداءً من",
     offer: "عرض الأكاديميات المؤسسة",
     terms:
       "لأول 3 أكاديميات، يسري سعر العرض لأول 3 أشهر في باقتي Starter وGrowth، ثم يُطبّق السعر الشهري المعتاد.",
+    onboarding: "مساعدة اختيارية في الإعداد والتدريب",
     setup:
-      "رسوم الإعداد والتدريب لمرة واحدة من 750 إلى 1,000 درهم. نُعفي أول 3 أكاديميات مؤسسة من هذه الرسوم.",
+      "تتراوح رسوم المساعدة من 750 إلى 1,000 درهم لمرة واحدة. تُعفى أول 3 أكاديميات مؤسسة من هذه الرسوم.",
     features: {
       Starter: [
         "8–10 منشورات شهريًا باللغتين تحمل هوية الأكاديمية",
@@ -64,55 +74,72 @@ export const platformCopy = {
       "Multi-Branch": [
         "فرعان أو أكثر",
         "هوية بصرية لكل فرع",
-        "إعداد مخصص لنظام Coach Brain",
-        "أولوية في الدعم وإعداد وتدريب شاملان",
+        "إعدادات Coach Brain مخصصة",
+        "أولوية في الدعم",
       ],
     },
     quote: "نحدّد السعر حسب عدد الفروع.",
     ask: "استفسر عن الباقة",
-    caseLabel: "دراسة حالة فعلية في المشرف، أبوظبي",
+    caseLabel: "العميل الأول · المشرف، أبوظبي",
     academy: "أكاديمية ريلاكس فيكس للسباحة",
-    example:
-      "تستخدم الأكاديمية نظام Command Center Hub لإعداد منشورات برامج السباحة بالعربية والإنجليزية. يراجع المالك تفاصيل البرنامج في الملصق والنص قبل اعتماد المنشور للجدولة.",
+    example: `الأكاديمية هي أول جهة تستخدم Command Center Hub فعليًا في عملياتها اليومية. يُعدّ فريقها منشورات برامج السباحة باللغتين، ويراجع المالك النص والتصميم قبل الجدولة. الأكاديمية عميل للمنصة، وتتولى شركة ${platformContact.company} تطوير البرمجيات.`,
     stages: ["إعداد الهوية", "محتوى باللغتين", "اعتماد المالك", "النشر التلقائي"],
     faqTitle: "الأسئلة الشائعة",
     faq: [
-      ["هل أحتاج إلى مهارات تقنية؟", "لا. نتولى الإعداد وإدارة العمل الأسبوعي بالكامل."],
+      [
+        "هل أحتاج إلى مهارات تقنية؟",
+        "لا. يمكنك مراجعة المحتوى الأسبوعي وتعديله واعتماده من لوحة التحكم.",
+      ],
       [
         "هل يُنشر أي محتوى دون موافقتي؟",
-        "لا. لا نجدول أي منشور أو ننشره قبل اعتماد مالك الأكاديمية.",
+        "لا. تمنع المنصة جدولة المنشور ونشره قبل اعتماد مالك الأكاديمية.",
       ],
-      ["كم من الوقت أحتاج أسبوعيًا؟", "حوالي 10 دقائق لمراجعة المنشورات واعتمادها."],
+      ["كم من الوقت أحتاج أسبوعيًا؟", "يعتمد الوقت على عدد المنشورات والتعديلات المطلوبة."],
       [
         "كيف نبدأ وكيف تتم الفوترة للأكاديميات المؤسسة؟",
-        `تصدر الفاتورة من ${platformContact.company}. تشاركنا الشعار والصور وبيانات التواصل وتمنحنا صلاحيات الوصول إلى الصفحات. نبدأ خلال الأسبوع الأول دون الحاجة إلى الدفع بالبطاقة عبر الموقع.`,
+        `تصدر الفاتورة من ${platformContact.company}. عند الانضمام إلى برنامج الوصول المبكر، تحتاج الأكاديمية إلى شعارها وصورها وبيانات التواصل وصلاحيات الصفحات. لا يلزم الدفع بالبطاقة عبر الموقع.`,
       ],
     ],
     management: "الإدارة",
-    operator: "تشغّل الخدمة شركة",
+    operator: "تطوير شركة",
   },
   en: {
-    audience: "Managed content for sports academies",
+    audience: "Early access for founding academies",
+    headline: "Subscription software for sports and swimming academies",
+    intro: "Built by",
+    summary:
+      "this early-stage B2B SaaS platform lets your team draft bilingual posts, review artwork and schedule publishing after owner approval.",
     demo: "Book a demo on WhatsApp",
     inquiry:
-      "Hello, I’d like to book a Command Center Hub demo and ask about plans for my academy.",
-    workflow: "From brief to publication",
-    steps: [
-      "The automated content studio drafts Arabic and English posts from your programme details.",
-      "We design posters using templates with your academy’s logo and colours.",
-      "The academy owner reviews the copy and artwork, requests edits or approves the post.",
-      "We schedule approved posts and publish them at the agreed times.",
+      "Hello, I’d like to book a Command Center Hub demo and ask about subscription plans for my academy.",
+    architecture: "Platform Architecture & Core Software Modules",
+    modules: [
+      ["Content studio", "AI helps draft Arabic and English posts from your programme details."],
+      [
+        "Visual studio",
+        "Automatically creates 4:5 branded posters and applies brand and compliance checks.",
+      ],
+      ["Media library", "Checks consent status before linking photos to posts."],
+      [
+        "Owner approval",
+        "Requires manual owner approval before scheduling and records decisions in an audit trail.",
+      ],
+      [
+        "Publishing queue",
+        "An automated pulse checks for scheduled posts and sends approved content to Facebook and Instagram through Meta.",
+      ],
     ],
-    services: "Managed service plans",
-    popular: "Most Popular",
+    plans: "Monthly software subscriptions",
+    growthBadge: "Morning & evening",
     currency: "AED",
     month: "/ month",
     from: "From",
     offer: "Founding Offer",
     terms:
       "The first 3 academies get the founding rate on Starter or Growth for the first 3 months. Standard monthly pricing applies after that.",
+    onboarding: "Optional Assisted Onboarding",
     setup:
-      "The one-time setup and onboarding fee of AED 750–1,000 is waived for the first 3 Founding Academies.",
+      "The one-time fee of AED 750–1,000 covers setup and training. It is waived for the first 3 Founding Academies.",
     features: {
       Starter: [
         "8–10 branded bilingual posts per month",
@@ -130,34 +157,36 @@ export const platformCopy = {
       "Multi-Branch": [
         "2+ branches",
         "Brand identity for each branch",
-        "Dedicated Coach Brain setup",
-        "Priority support and full onboarding",
+        "Dedicated Coach Brain configuration",
+        "Priority support",
       ],
     },
     quote: "Custom quote based on branch count.",
     ask: "Ask about this plan",
-    caseLabel: "Live case study in Al Mushrif, Abu Dhabi",
+    caseLabel: "Customer #1 · Al Mushrif, Abu Dhabi",
     academy: "Relax Fix Swimming Academy",
-    example:
-      "The academy uses Command Center Hub to prepare swimming programme posts in Arabic and English. The owner checks programme details in both the poster and caption before approving a post for scheduling.",
+    example: `${platformContact.company} built Command Center Hub and launched its first production deployment at Relax Fix Swimming Academy. The academy uses it daily to draft bilingual posts and review artwork before the owner approves scheduling.`,
     stages: ["Brand Setup", "Bilingual Content", "Owner Approval", "Automated Publishing"],
     faqTitle: "Frequently asked questions",
     faq: [
-      ["Do I need technical skills?", "No. We manage the setup and weekly workflow for you."],
+      [
+        "Do I need technical skills?",
+        "No. You can review, edit and approve weekly posts in the dashboard.",
+      ],
       [
         "Does anything publish without my approval?",
-        "No. The academy owner must approve each post before we schedule or publish it.",
+        "No. The academy owner must approve each post before the platform can schedule or publish it.",
       ],
       [
         "How much time does it take per week?",
-        "Allow about 10 minutes to review and approve posts.",
+        "Review time depends on the number of posts and the edits you make.",
       ],
       [
         "How do onboarding and billing work for early academies?",
-        `${platformContact.company} issues the invoice. Share your logo, photos and contact details, then grant page access. We launch in Week 1. No self-serve card checkout is required.`,
+        `${platformContact.company} issues the invoice. Early access requires your logo, photos, contact details and page permissions. No online card payment is required.`,
       ],
     ],
     management: "Management",
-    operator: "Operated by",
+    operator: "Software by",
   },
 } as const;
