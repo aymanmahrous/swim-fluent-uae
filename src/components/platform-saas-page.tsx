@@ -4,6 +4,7 @@ import { Link } from "@tanstack/react-router";
 import {
   ArrowRight,
   Check,
+  FolderCheck,
   CalendarCheck,
   Globe,
   Images,
@@ -15,10 +16,9 @@ import {
   platformContact as contact,
   platformCopy,
   platformPlans,
-  platformSeo,
 } from "../lib/platform-saas-content";
 
-const icons = [Languages, Images, ShieldCheck, CalendarCheck];
+const icons = [Languages, Images, FolderCheck, ShieldCheck, CalendarCheck];
 
 export function PlatformSaasPage({ language }: { language: keyof typeof platformCopy }) {
   const { lang, setLang } = useLang();
@@ -61,9 +61,14 @@ export function PlatformSaasPage({ language }: { language: keyof typeof platform
                 <bdi lang="en">
                   Command Center <span className="text-gold">Hub</span>
                 </bdi>
+                <span className="mt-4 block text-2xl leading-snug sm:text-3xl">
+                  {copy.headline}
+                </span>
               </h1>
               <p className="my-7 max-w-lg text-lg leading-8 text-white/90">
-                {platformSeo[language].description}
+                {copy.intro} <bdi lang="en">{contact.company}</bdi>
+                {ar ? " " : ", "}
+                {copy.summary}
               </p>
               <a
                 href={inquiryLink()}
@@ -74,14 +79,17 @@ export function PlatformSaasPage({ language }: { language: keyof typeof platform
               </a>
             </div>
             <section className="rounded-[2rem] border border-white/20 bg-white/5 p-6 sm:p-8">
-              <h2 className="text-2xl font-black">{copy.workflow}</h2>
+              <h2 className="text-2xl font-black">{copy.architecture}</h2>
               <ol className="mt-5 divide-y divide-white/20">
-                {copy.steps.map((step, index) => {
+                {copy.modules.map(([name, detail], index) => {
                   const Icon = icons[index];
                   return (
-                    <li key={step} className="flex gap-4 py-4 leading-7 last:pb-0">
+                    <li key={name} className="flex gap-4 py-4 leading-7 last:pb-0">
                       <Icon className="mt-1 shrink-0 text-aqua" aria-hidden="true" />
-                      {step}
+                      <div>
+                        <h3 className="font-bold">{name}</h3>
+                        <p className="text-sm leading-6 text-white/85">{detail}</p>
+                      </div>
                     </li>
                   );
                 })}
@@ -92,10 +100,11 @@ export function PlatformSaasPage({ language }: { language: keyof typeof platform
       </div>
       <div className="mx-auto max-w-6xl space-y-12 px-5 py-14 sm:px-8">
         <section>
-          <h2 className="text-3xl font-black text-deep">{copy.services}</h2>
+          <h2 className="text-3xl font-black text-deep">{copy.plans}</h2>
           <div className="mt-5 rounded-2xl bg-gold/15 p-5 leading-7 text-deep">
             <h3 className="font-black">{copy.offer}</h3>
             <p>{copy.terms}</p>
+            <h3 className="mt-3 font-black">{copy.onboarding}</h3>
             <p>{copy.setup}</p>
           </div>
           <div className="mt-7 grid gap-5 lg:grid-cols-3">
@@ -110,7 +119,7 @@ export function PlatformSaasPage({ language }: { language: keyof typeof platform
                   </h3>
                   {name === "Growth" && (
                     <span className="rounded-full bg-gold px-3 py-1 text-xs font-bold text-deep">
-                      {copy.popular}
+                      {copy.growthBadge}
                     </span>
                   )}
                 </div>

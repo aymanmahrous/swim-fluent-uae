@@ -1,7 +1,12 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { platformContact, platformCopy, platformPlans } from "../src/lib/platform-saas-content.ts";
+import {
+  platformContact,
+  platformCopy,
+  platformPlans,
+  platformSeo,
+} from "../src/lib/platform-saas-content.ts";
 
 test("platform demo and management contacts stay separate", () => {
   assert.deepEqual(platformContact, {
@@ -38,6 +43,33 @@ for (const [language, path] of [
   ["en", "/en/platform"],
 ]) {
   const copy = platformCopy[language];
+  test(`${path} distinguishes the software developer from the first academy customer`, () => {
+    const seo = platformSeo[language];
+    assert.match(seo.title, /^Command Center Hub/);
+    assert.match(seo.description, /^Command Center Hub.*B2B SaaS/);
+    assert.ok(seo.description.includes(platformContact.company));
+    assert.match(copy.headline, /Subscription software|اشتراك شهري/);
+    assert.match(copy.summary, /B2B SaaS/);
+    assert.match(copy.audience, /Early access|وصول مبكر/);
+    assert.match(copy.caseLabel, /Customer #1|العميل الأول/);
+    assert.match(copy.academy, /Relax Fix Swimming Academy|أكاديمية ريلاكس فيكس للسباحة/);
+    assert.match(copy.example, /first production deployment.*daily|أول جهة.*اليومية/);
+    assert.ok(copy.example.includes(platformContact.company));
+    assert.match(copy.onboarding, /Optional Assisted Onboarding|مساعدة اختيارية/);
+    assert.doesNotMatch(
+      JSON.stringify([copy, seo]),
+      /done.for.you|agency|managed (content|service)|services company|خدمة مُدارة/i,
+    );
+  });
+  test(`${path} describes five working modules and publishing safeguards`, () => {
+    assert.equal(copy.modules.length, 5);
+    const modules = copy.modules.map((parts) => parts.join(" "));
+    assert.match(modules[0], /AI.*Arabic and English|بالعربية والإنجليزية.*الذكاء الاصطناعي/);
+    assert.match(modules[1], /4:5.*(brand and compliance|الهوية البصرية والامتثال)/);
+    assert.match(modules[2], /consent status|حالة الموافقة/);
+    assert.match(modules[3], /manual owner approval.*audit trail|موافقة المالك يدويًا.*سجل/);
+    assert.match(modules[4], /automated pulse.*Meta|دوريًا.*Meta/);
+  });
   test(`${path} has a self-canonical and reciprocal language links`, () => {
     const route = source(`routes${path}.tsx`);
     assert.ok(route.includes(`createFileRoute("${path}")`));
@@ -69,10 +101,10 @@ for (const [language, path] of [
     const [setup, approval, time, billing] = copy.faq.map(([, answer]) => answer);
     assert.match(setup, /weekly|الأسبوعي/);
     assert.match(approval, /owner must approve|اعتماد مالك الأكاديمية/);
-    assert.match(time, /10 (minutes|دقائق)/);
+    assert.match(time, /number of posts|عدد المنشورات/);
     assert.ok(billing.includes(platformContact.company));
-    assert.match(billing, /Week 1|الأسبوع الأول/);
-    assert.match(billing, /No self-serve|دون الحاجة/);
+    assert.match(billing, /Early access|الوصول المبكر/);
+    assert.match(billing, /No online card payment|لا يلزم الدفع بالبطاقة/);
     assert.equal(copy.stages.length, 4);
   });
 }
