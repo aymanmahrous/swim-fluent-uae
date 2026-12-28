@@ -33,8 +33,6 @@ export function PlatformSaasPage({ language }: { language: keyof typeof platform
     const message = plan ? copy.inquiry + "\n" + plan : copy.inquiry;
     return contact.demo + "?text=" + encodeURIComponent(message);
   };
-  const price = (amount: string) =>
-    ar ? amount + " " + copy.currency : copy.currency + " " + amount;
 
   return (
     <article id="platform-saas" lang={language} dir={ar ? "rtl" : "ltr"} className="bg-muted/40">
@@ -101,14 +99,9 @@ export function PlatformSaasPage({ language }: { language: keyof typeof platform
       <div className="mx-auto max-w-6xl space-y-12 px-5 py-14 sm:px-8">
         <section>
           <h2 className="text-3xl font-black text-deep">{copy.plans}</h2>
-          <div className="mt-5 rounded-2xl bg-gold/15 p-5 leading-7 text-deep">
-            <h3 className="font-black">{copy.offer}</h3>
-            <p>{copy.terms}</p>
-            <h3 className="mt-3 font-black">{copy.onboarding}</h3>
-            <p>{copy.setup}</p>
-          </div>
+          <p className="mt-3 text-deep">{copy.onboarding}</p>
           <div className="mt-7 grid gap-5 lg:grid-cols-3">
-            {platformPlans.map(({ name, monthly, founding }) => (
+            {platformPlans.map((name) => (
               <section
                 key={name}
                 className={`flex flex-col rounded-3xl border bg-card p-6 shadow-elegant ${name === "Growth" ? "border-primary ring-1 ring-primary" : "border-border"}`}
@@ -123,22 +116,6 @@ export function PlatformSaasPage({ language }: { language: keyof typeof platform
                     </span>
                   )}
                 </div>
-                <p className="mt-5 text-deep">
-                  {!founding && <span>{copy.from} </span>}
-                  <strong className="text-2xl">{price(monthly)}</strong> {copy.month}
-                </p>
-                <p className="mt-2 font-bold text-primary lg:min-h-14">
-                  {founding ? (
-                    <>
-                      {copy.offer} ·{" "}
-                      <span className="inline-block">
-                        {price(founding)} {copy.month}
-                      </span>
-                    </>
-                  ) : (
-                    copy.quote
-                  )}
-                </p>
                 <ul className="my-5 flex-1 space-y-3 border-t border-border pt-5">
                   {copy.features[name].map((feature) => (
                     <li key={feature} className="flex gap-2">

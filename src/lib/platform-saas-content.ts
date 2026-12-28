@@ -17,9 +17,9 @@ export const platformSeo = {
 } as const;
 
 export const platformPlans = [
-  { name: "Starter", monthly: "990", founding: "690" },
-  { name: "Growth", monthly: "1,890", founding: "1,290" },
-  { name: "Multi-Branch", monthly: "3,490", founding: null },
+  "Starter",
+  "Growth",
+  "Multi-Branch",
 ] as const;
 
 export const platformCopy = {
@@ -31,7 +31,7 @@ export const platformCopy = {
       "هذه المنصة البرمجية الناشئة (B2B SaaS) ليتمكن فريقك من إعداد المحتوى باللغتين ومراجعة التصاميم وجدولة النشر بعد موافقة المالك.",
     demo: "احجز عرضًا توضيحيًا عبر واتساب",
     inquiry:
-      "مرحبًا، أرغب في حجز عرض توضيحي لمنصة Command Center Hub والاستفسار عن باقات الاشتراك لأكاديميتي.",
+      "مرحبًا، أرغب في حجز عرض توضيحي لمنصة Command Center Hub والاستفسار عن أسعار باقات الاشتراك والإعداد لأكاديميتي.",
     architecture: "بنية المنصة ووحداتها البرمجية الأساسية",
     modules: [
       [
@@ -48,15 +48,7 @@ export const platformCopy = {
     ],
     plans: "باقات الاشتراك الشهري",
     growthBadge: "صباحًا ومساءً",
-    currency: "درهم",
-    month: "شهريًا",
-    from: "ابتداءً من",
-    offer: "عرض الأكاديميات المؤسسة",
-    terms:
-      "لأول 3 أكاديميات، يسري سعر العرض لأول 3 أشهر في باقتي Starter وGrowth، ثم يُطبّق السعر الشهري المعتاد.",
     onboarding: "مساعدة اختيارية في الإعداد والتدريب",
-    setup:
-      "تتراوح رسوم المساعدة من 750 إلى 1,000 درهم لمرة واحدة. تُعفى أول 3 أكاديميات مؤسسة من هذه الرسوم.",
     features: {
       Starter: [
         "8–10 منشورات شهريًا باللغتين تحمل هوية الأكاديمية",
@@ -78,8 +70,7 @@ export const platformCopy = {
         "أولوية في الدعم",
       ],
     },
-    quote: "نحدّد السعر حسب عدد الفروع.",
-    ask: "استفسر عن الباقة",
+    ask: "اسأل عبر واتساب عن سعر باقة",
     caseLabel: "العميل الأول · المشرف، أبوظبي",
     academy: "أكاديمية ريلاكس فيكس للسباحة",
     example: `الأكاديمية هي أول جهة تستخدم Command Center Hub فعليًا في عملياتها اليومية. يُعدّ فريقها منشورات برامج السباحة باللغتين، ويراجع المالك النص والتصميم قبل الجدولة. الأكاديمية عميل للمنصة، وتتولى شركة ${platformContact.company} تطوير البرمجيات.`,
@@ -111,7 +102,7 @@ export const platformCopy = {
       "this early-stage B2B SaaS platform lets your team draft bilingual posts, review artwork and schedule publishing after owner approval.",
     demo: "Book a demo on WhatsApp",
     inquiry:
-      "Hello, I’d like to book a Command Center Hub demo and ask about subscription plans for my academy.",
+      "Hello, I’d like to book a Command Center Hub demo and ask about subscription and setup pricing for my academy.",
     architecture: "Platform Architecture & Core Software Modules",
     modules: [
       ["Content studio", "AI helps draft Arabic and English posts from your programme details."],
@@ -131,15 +122,7 @@ export const platformCopy = {
     ],
     plans: "Monthly software subscriptions",
     growthBadge: "Morning & evening",
-    currency: "AED",
-    month: "/ month",
-    from: "From",
-    offer: "Founding Offer",
-    terms:
-      "The first 3 academies get the founding rate on Starter or Growth for the first 3 months. Standard monthly pricing applies after that.",
     onboarding: "Optional Assisted Onboarding",
-    setup:
-      "The one-time fee of AED 750–1,000 covers setup and training. It is waived for the first 3 Founding Academies.",
     features: {
       Starter: [
         "8–10 branded bilingual posts per month",
@@ -161,8 +144,7 @@ export const platformCopy = {
         "Priority support",
       ],
     },
-    quote: "Custom quote based on branch count.",
-    ask: "Ask about this plan",
+    ask: "Ask on WhatsApp about pricing for",
     caseLabel: "Customer #1 · Al Mushrif, Abu Dhabi",
     academy: "Relax Fix Swimming Academy",
     example: `${platformContact.company} built Command Center Hub and launched its first production deployment at Relax Fix Swimming Academy. The academy uses it daily to draft bilingual posts and review artwork before the owner approves scheduling.`,

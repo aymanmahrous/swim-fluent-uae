@@ -30,12 +30,8 @@ test("no retired UAE contacts appear in either platform page", () => {
   }
 });
 
-test("only Starter and Growth have introductory AED rates", () => {
-  assert.deepEqual(platformPlans, [
-    { name: "Starter", monthly: "990", founding: "690" },
-    { name: "Growth", monthly: "1,890", founding: "1,290" },
-    { name: "Multi-Branch", monthly: "3,490", founding: null },
-  ]);
+test("public plans list names without rates", () => {
+  assert.deepEqual(platformPlans, ["Starter", "Growth", "Multi-Branch"]);
 });
 
 for (const [language, path] of [
@@ -87,10 +83,14 @@ for (const [language, path] of [
       );
     }
   });
-  test(`${path} describes founding eligibility, setup and plan deliverables`, () => {
-    assert.equal(copy.currency, language === "ar" ? "درهم" : "AED");
-    assert.match(copy.terms, /3 .*3 /);
-    assert.match(copy.setup, /750.*1,000.*3 /);
+  test(`${path} directs price questions to WhatsApp without public rates or discounts`, () => {
+    assert.doesNotMatch(
+      JSON.stringify([copy, platformSeo[language]]),
+      /AED|درهم|خصم|تُعفى|عرض الأكاديميات|discount|waived|founding (rate|offer)|990|690|1,890|1,290|3,490|750|1,000/i,
+    );
+    assert.match(copy.ask, /WhatsApp.*pricing|واتساب.*سعر/);
+    assert.match(copy.inquiry, /pricing|أسعار/);
+    assert.match(source("components/platform-saas-page.tsx"), /href=\{inquiryLink\(name\)\}/);
     assert.match(copy.features.Starter.join(" "), /8–10.*1 |8–10.*فرع واحد/);
     assert.match(copy.features.Growth.join(" "), /14–20.*4 .*WhatsApp|14–20.*4 .*واتساب/);
     assert.match(copy.features["Multi-Branch"].join(" "), /Coach Brain/);
