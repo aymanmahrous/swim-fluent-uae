@@ -46,7 +46,6 @@ const expectedRedirects = new Map([
   ["/en/pricing", "/en#programs"],
   ["/najda-street", "/locations/ics-mushrif"],
   ["/locations/najda-street", "/locations/ics-mushrif"],
-  ["/locations/ics-al-falah", "/locations/ics-mushrif"],
   ["/locations/ics-khalifa", "/locations/ics-mushrif"],
   ["/m", "/"],
 ]);

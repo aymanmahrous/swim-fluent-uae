@@ -144,7 +144,7 @@ test("the new Al Mushrif conversion pages use the approved paths and parent FAQ"
   }
 });
 
-test("new conversion page copy stays within the approved Al Mushrif academy truth", () => {
+test("campaigns keep the two Mushrif pages specific and the parent guide covers all active branches", () => {
   const newCampaignIds = [
     "private-swimming-al-mushrif",
     "parent-swim-guide-abu-dhabi",
@@ -159,7 +159,14 @@ test("new conversion page copy stays within the approved Al Mushrif academy trut
     const copy = JSON.stringify(campaign);
 
     assert.match(copy, /ICS Al Mushrif/);
-    assert.doesNotMatch(copy, /Al Falah|Khalifa City|Al Danah|ICS Al Najda/);
+    assert.doesNotMatch(copy, /Khalifa|Najda|خليفة|النجدة/i);
+    if (campaignId === "parent-swim-guide-abu-dhabi") {
+      assert.match(copy, /Al Mushrif, Al Danah and Al Falah/);
+      assert.match(copy, /المشرف والدانة والفلاح/);
+      assert.doesNotMatch(copy, /Mushrif only|المشرف فقط/i);
+    } else {
+      assert.doesNotMatch(copy, /Al Falah|Al Danah|الفلاح|الدانة/);
+    }
     assert.doesNotMatch(copy, forbiddenClaims);
     assert.doesNotMatch(copy, staticPrice);
     assert.doesNotMatch(copy, /testimonial|شهادة عميل/iu);

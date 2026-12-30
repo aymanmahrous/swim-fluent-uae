@@ -33,11 +33,11 @@ export function RevenueSections() {
         pod: "للأطفال من أصحاب الهمم: تدريب مائي ورياضي فردي آمن ومنظّم.",
         bookingNote: "لا نعرض أسعارًا ثابتة على الموقع. نوضح تفاصيل البرنامج المناسب بعد مراجعة الهدف ونقطة البداية والتوفر.",
         assessmentCta: "احجز تقييمك الأولي المجاني عبر واتساب",
-        locationFacility: "مسبح داخلي دافئ مع حبال مسارات + توفر محدود",
-        locationsTrust: "داخل ICS المشرف — فرع المشرف، أبوظبي — بيئة آمنة ومغلقة للأطفال",
-        locationsEyebrow: "أبوظبي · المشرف",
-        locations: "موقع التدريب",
-        locationsIntro: "موقع التدريب المعتمد حاليًا هو ICS المشرف — فرع المشرف، أبوظبي، داخل مسبح داخلي دافئ مع حبال مسارات. أرسل طلب تقييم أولي وسنراجع مستوى المتدرب وتوفر الموقع والموعد قبل تأكيد الحجز.",
+        locationFacility: "مسبح داخلي دافئ شبه أولمبي",
+        locationsTrust: "المشرف والدانة والفلاح · المواعيد نفسها في الفروع الثلاثة",
+        locationsEyebrow: "أبوظبي",
+        locations: "فروع التدريب",
+        locationsIntro: "اختر الفرع الأقرب إليك لتعليم السباحة للأطفال والكبار. أرسل طلب تقييم أولي وسنراجع مستوى المتدرب وتوفر الموقع والموعد قبل تأكيد الحجز.",
         swimmingLessonsLink: "دروس السباحة في أبوظبي",
         coachLink: "كوتش أيمن",
         locationDetails: "تفاصيل موقع التدريب",
@@ -60,11 +60,11 @@ export function RevenueSections() {
         pod: "For People of Determination: safe, structured one-to-one aquatic and sports training.",
         bookingNote: "We do not publish static prices on the website. Program details are shared after reviewing the goal, starting point and availability.",
         assessmentCta: "Book your free initial assessment via WhatsApp",
-        locationFacility: "Warm indoor pool with lane ropes + limited availability",
-        locationsTrust: "Inside ICS Al Mushrif — Al Mushrif Branch, Abu Dhabi — a safe, enclosed environment for children",
-        locationsEyebrow: "Abu Dhabi · Al Mushrif",
-        locations: "Training location",
-        locationsIntro: "The currently approved training location is ICS Al Mushrif — Al Mushrif Branch, Abu Dhabi, in a warm indoor pool with lane ropes. Submit an initial assessment request and we will review the learner’s level, location availability and appointment time before confirming the booking.",
+        locationFacility: "Warm indoor semi-Olympic pool",
+        locationsTrust: "Al Mushrif, Al Danah and Al Falah share the same training hours.",
+        locationsEyebrow: "Abu Dhabi",
+        locations: "Training locations",
+        locationsIntro: "Choose your nearest branch for kids’ and adults’ swimming lessons. Submit an initial assessment request and we will review the learner’s level, location availability and appointment time before confirming the booking.",
         swimmingLessonsLink: "Swimming lessons in Abu Dhabi",
         coachLink: "Coach Ayman",
         locationDetails: "Training location details",
@@ -151,7 +151,7 @@ export function RevenueSections() {
                   <div className="grid h-12 w-12 place-items-center rounded-2xl bg-primary/10 text-primary"><MapPin className="h-6 w-6" aria-hidden="true" /></div>
                   <span className={`rounded-full px-3 py-1 text-xs font-black ${status.className}`}>{isArabic ? status.ar : status.en}</span>
                 </div>
-                <h3 className="mt-5 text-xl font-black">{location.displayName}</h3>
+                <h3 className="mt-5 text-xl font-black">{isArabic ? location.branchAr : location.displayName}</h3>
                 <div className="mt-4 space-y-2 text-sm leading-6 text-muted-foreground">
                   <p>{isArabic ? GENERAL_AVAILABILITY.weekend.ar : GENERAL_AVAILABILITY.weekend.en}</p>
                   <p>{isArabic ? GENERAL_AVAILABILITY.weekdays.ar : GENERAL_AVAILABILITY.weekdays.en}</p>
@@ -159,7 +159,7 @@ export function RevenueSections() {
                 </div>
                 <div className="mt-6 grid gap-2">
                   <Link
-                    to="/locations/$locationId"
+                    to={isArabic ? "/locations/$locationId" : "/en/locations/$locationId"}
                     params={{ locationId: location.id }}
                     className="inline-flex items-center justify-center rounded-xl border border-primary/25 bg-primary/5 px-4 py-3 text-sm font-black text-primary transition hover:border-primary hover:bg-primary/10"
                   >

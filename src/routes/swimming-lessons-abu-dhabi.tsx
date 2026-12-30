@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   PUBLIC_BRAND,
-  PUBLIC_LOCATION,
+  PUBLIC_BRANCHES,
   PUBLIC_POOL,
   TRAINING_LOCATIONS,
   operationalWhatsAppUrl,
@@ -13,7 +13,7 @@ import { useLang } from "../lib/i18n";
 const PAGE_URL = `${SITE_URL}/swimming-lessons-abu-dhabi`;
 const TITLE = "Swimming Lessons Abu Dhabi | Kids & Beginners | Relax Fix Swimming Academy";
 const DESCRIPTION =
-  "Swimming lessons in Abu Dhabi at Relax Fix Swimming Academy with Coach Ayman for kids, beginners and water-confidence learners. Private coaching and small groups of up to 4 at ICS Al Mushrif — Al Mushrif Branch.";
+  "Swimming lessons in Abu Dhabi at Relax Fix Swimming Academy with Coach Ayman for kids, beginners and water-confidence learners. Private coaching and small groups of up to 4 in Al Mushrif, Al Danah and Al Falah.";
 
 const copy = {
   ar: {
@@ -22,7 +22,7 @@ const copy = {
     eyebrow: "كوتش أيمن · أبوظبي · العربية والإنجليزية",
     title: "دروس السباحة في أبوظبي للأطفال والمبتدئين وبناء الثقة المائية",
     intro:
-      `تقدّم ${PUBLIC_BRAND.ar} تدريب السباحة في أبوظبي مع كوتش أيمن. يتوفر التدريب كحصص خاصة أو مجموعات صغيرة بحد أقصى 4 متدربين في ${PUBLIC_LOCATION.ar}، داخل ${PUBLIC_POOL.ar}، مع تقييم واضح لنقطة البداية ومراجعة التوفر قبل تأكيد الحجز.`,
+      `تقدّم ${PUBLIC_BRAND.ar} تدريب السباحة في أبوظبي مع كوتش أيمن. يتوفر التدريب كحصص خاصة أو مجموعات صغيرة بحد أقصى 4 متدربين في ${PUBLIC_BRANCHES.ar}، داخل ${PUBLIC_POOL.ar}، مع تقييم واضح لنقطة البداية ومراجعة التوفر قبل تأكيد الحجز.`,
     primaryCta: "احجز تقييمك الأولي المجاني عبر واتساب",
     programs: "استكشف البرامج",
     coach: "تعرّف على كوتش أيمن",
@@ -48,7 +48,7 @@ const copy = {
     answers: [
       {
         title: "أين أجد دروس سباحة قريبة مني في أبوظبي؟",
-        body: `تذكر ${PUBLIC_BRAND.ar} حاليًا موقع تدريب ${PUBLIC_LOCATION.ar}. أخبرنا بمنطقتك ويمكننا مساعدتك في تأكيد الموقع قبل مراجعة التوفر.`,
+        body: `تقدّم ${PUBLIC_BRAND.ar} حصصها في ${PUBLIC_BRANCHES.ar}. أخبرنا بمنطقتك ويمكننا مساعدتك في تأكيد الموقع قبل مراجعة التوفر.`,
       },
       {
         title: "هل توجد دروس سباحة للمبتدئين تمامًا؟",
@@ -75,7 +75,7 @@ const copy = {
     eyebrow: "Coach Ayman · Abu Dhabi · Arabic & English",
     title: "Swimming Lessons in Abu Dhabi for Kids, Beginners & Water Confidence",
     intro:
-      `Relax Fix Swimming Academy provides swimming coaching in Abu Dhabi with Coach Ayman. Coaching is available as private lessons or small groups of up to 4 learners at ${PUBLIC_LOCATION.en}, in a warm indoor pool with lane ropes, with a clear starting-point assessment and availability check before a booking is confirmed.`,
+      `Relax Fix Swimming Academy provides swimming coaching in Abu Dhabi with Coach Ayman. Coaching is available as private lessons or small groups of up to 4 learners at ${PUBLIC_BRANCHES.en}, in a warm indoor pool with lane ropes, with a clear starting-point assessment and availability check before a booking is confirmed.`,
     primaryCta: "Book your free initial assessment via WhatsApp",
     programs: "View programs",
     coach: "Meet Coach Ayman",
@@ -102,7 +102,7 @@ const copy = {
     answers: [
       {
         title: "Where can I find swimming lessons near me in Abu Dhabi?",
-        body: `Relax Fix Swimming Academy currently lists training at ${PUBLIC_LOCATION.en}. Tell us your area and we can help confirm the location before checking availability.`,
+        body: `Relax Fix Swimming Academy currently lists training at ${PUBLIC_BRANCHES.en}. Tell us your area and we can help confirm the location before checking availability.`,
       },
       {
         title: "Are there swimming lessons for complete beginners?",
@@ -258,7 +258,7 @@ function SwimmingLessonsAbuDhabiPage() {
           {TRAINING_LOCATIONS.map((location) => (
             <Link
               key={location.id}
-              to="/locations/$locationId"
+              to={isArabic ? "/locations/$locationId" : "/en/locations/$locationId"}
               params={{ locationId: location.id }}
               className="rounded-2xl border border-border bg-card p-5 transition hover:border-primary hover:bg-primary/5"
             >

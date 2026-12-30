@@ -24,6 +24,11 @@ const expectedUrls = [
   "https://www.relaxfixuae.com/swimming-lessons-abu-dhabi",
   "https://www.relaxfixuae.com/coach-ayman",
   "https://www.relaxfixuae.com/locations/ics-mushrif",
+  "https://www.relaxfixuae.com/en/locations/ics-mushrif",
+  "https://www.relaxfixuae.com/locations/ics-al-danah",
+  "https://www.relaxfixuae.com/en/locations/ics-al-danah",
+  "https://www.relaxfixuae.com/locations/ics-al-falah",
+  "https://www.relaxfixuae.com/en/locations/ics-al-falah",
 ];
 const prohibitedPathPrefixes = ["/admin", "/staff", "/os", "/api"];
 
