@@ -108,6 +108,7 @@ import { Route as ArToolsIndexRouteImport } from './routes/ar/tools/index'
 import { Route as ArToolsSplatRouteImport } from './routes/ar/tools/$'
 import { Route as EnAuthIndexRouteImport } from './routes/en/auth/index'
 import { Route as EnAuthSplatRouteImport } from './routes/en/auth/$'
+import { Route as EnLocationsLocationIdRouteImport } from './routes/en/locations.$locationId'
 import { Route as EnServicesIndexRouteImport } from './routes/en/services/index'
 import { Route as EnServicesSplatRouteImport } from './routes/en/services/$'
 import { Route as EnToolsIndexRouteImport } from './routes/en/tools/index'
@@ -618,6 +619,11 @@ const EnAuthSplatRoute = EnAuthSplatRouteImport.update({
   path: '/auth/$',
   getParentRoute: () => EnRoute,
 } as any)
+const EnLocationsLocationIdRoute = EnLocationsLocationIdRouteImport.update({
+  id: '/locations/$locationId',
+  path: '/locations/$locationId',
+  getParentRoute: () => EnRoute,
+} as any)
 const EnServicesIndexRoute = EnServicesIndexRouteImport.update({
   id: '/services/',
   path: '/services/',
@@ -736,6 +742,7 @@ export interface FileRoutesByFullPath {
   '/ar/auth/$': typeof ArAuthSplatRoute
   '/ar/tools/$': typeof ArToolsSplatRoute
   '/en/auth/$': typeof EnAuthSplatRoute
+  '/en/locations/$locationId': typeof EnLocationsLocationIdRoute
   '/en/services/$': typeof EnServicesSplatRoute
   '/en/tools/$': typeof EnToolsSplatRoute
   '/ar/auth/': typeof ArAuthIndexRoute
@@ -840,6 +847,7 @@ export interface FileRoutesByTo {
   '/ar/auth/$': typeof ArAuthSplatRoute
   '/ar/tools/$': typeof ArToolsSplatRoute
   '/en/auth/$': typeof EnAuthSplatRoute
+  '/en/locations/$locationId': typeof EnLocationsLocationIdRoute
   '/en/services/$': typeof EnServicesSplatRoute
   '/en/tools/$': typeof EnToolsSplatRoute
   '/ar/auth': typeof ArAuthIndexRoute
@@ -946,6 +954,7 @@ export interface FileRoutesById {
   '/ar/auth/$': typeof ArAuthSplatRoute
   '/ar/tools/$': typeof ArToolsSplatRoute
   '/en/auth/$': typeof EnAuthSplatRoute
+  '/en/locations/$locationId': typeof EnLocationsLocationIdRoute
   '/en/services/$': typeof EnServicesSplatRoute
   '/en/tools/$': typeof EnToolsSplatRoute
   '/ar/auth/': typeof ArAuthIndexRoute
@@ -1053,6 +1062,7 @@ export interface FileRouteTypes {
     | '/ar/auth/$'
     | '/ar/tools/$'
     | '/en/auth/$'
+    | '/en/locations/$locationId'
     | '/en/services/$'
     | '/en/tools/$'
     | '/ar/auth/'
@@ -1157,6 +1167,7 @@ export interface FileRouteTypes {
     | '/ar/auth/$'
     | '/ar/tools/$'
     | '/en/auth/$'
+    | '/en/locations/$locationId'
     | '/en/services/$'
     | '/en/tools/$'
     | '/ar/auth'
@@ -1262,6 +1273,7 @@ export interface FileRouteTypes {
     | '/ar/auth/$'
     | '/ar/tools/$'
     | '/en/auth/$'
+    | '/en/locations/$locationId'
     | '/en/services/$'
     | '/en/tools/$'
     | '/ar/auth/'
@@ -2041,6 +2053,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EnAuthSplatRouteImport
       parentRoute: typeof EnRoute
     }
+    '/en/locations/$locationId': {
+      id: '/en/locations/$locationId'
+      path: '/locations/$locationId'
+      fullPath: '/en/locations/$locationId'
+      preLoaderRoute: typeof EnLocationsLocationIdRouteImport
+      parentRoute: typeof EnRoute
+    }
     '/en/services/': {
       id: '/en/services/'
       path: '/services'
@@ -2089,6 +2108,7 @@ interface EnRouteChildren {
   EnVideoRoute: typeof EnVideoRoute
   EnWinterSwimmingAlMushrifRoute: typeof EnWinterSwimmingAlMushrifRoute
   EnAuthSplatRoute: typeof EnAuthSplatRoute
+  EnLocationsLocationIdRoute: typeof EnLocationsLocationIdRoute
   EnServicesSplatRoute: typeof EnServicesSplatRoute
   EnToolsSplatRoute: typeof EnToolsSplatRoute
   EnAuthIndexRoute: typeof EnAuthIndexRoute
@@ -2113,6 +2133,7 @@ const EnRouteChildren: EnRouteChildren = {
   EnVideoRoute: EnVideoRoute,
   EnWinterSwimmingAlMushrifRoute: EnWinterSwimmingAlMushrifRoute,
   EnAuthSplatRoute: EnAuthSplatRoute,
+  EnLocationsLocationIdRoute: EnLocationsLocationIdRoute,
   EnServicesSplatRoute: EnServicesSplatRoute,
   EnToolsSplatRoute: EnToolsSplatRoute,
   EnAuthIndexRoute: EnAuthIndexRoute,

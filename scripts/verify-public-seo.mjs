@@ -40,7 +40,11 @@ for (const needle of [
   'as: "image"',
   'type: "image/avif"',
   'fetchPriority: "high"',
-  '"@type": ["Organization", "LocalBusiness", "SportsActivityLocation"]',
+  '"@type": "Organization"',
+  '"@type": ["SportsActivityLocation", "LocalBusiness"]',
+  'hasMap: location.shortUrl',
+  'telephone: MANAGEMENT_WHATSAPP_E164',
+  'telephone: BOOKING_WHATSAPP_E164',
   '"@type": "Person"',
   '"@type": "Service"',
   '"@type": "WebSite"',
@@ -160,7 +164,7 @@ for (const needle of [
   "privateAquatic30MinutesAED: 150",
   "privateAquatic60MinutesAED: 250",
   'DISPLAY_NAME_OWNER_APPROVED = "ICS Al Najda"',
-  'displayName: "ICS Al Falah"',
+  'displayName: "Al Falah"',
   'displayName: "ICS Khalifa"',
   'displayName: "ICS Al Mushrif"',
   "isPublic: false",
@@ -174,7 +178,7 @@ for (const needle of [
 for (const needle of ["971551378660", "0551 378 660"]) {
   forbidText(publicConfig, needle, "retired management contact number");
 }
-for (const needle of ["najda-street", "ics-al-falah", "ics-khalifa"]) {
+for (const needle of ["najda-street", "ics-khalifa"]) {
   const block = publicConfig.slice(publicConfig.indexOf(`id: "${needle}"`));
   const end = block.indexOf("  },");
   const locationBlock = block.slice(0, end);
@@ -183,21 +187,18 @@ for (const needle of ["najda-street", "ics-al-falah", "ics-khalifa"]) {
     throw new Error(`${needle}: closed branch must remain non-public and non-bookable`);
   }
 }
-const mushrifBlock = publicConfig.slice(publicConfig.indexOf('id: "ics-mushrif"'));
-const mushrifEnd = mushrifBlock.indexOf("  },");
-checks += 1;
-if (!mushrifBlock.slice(0, mushrifEnd).includes("isPublic: true")) {
-  throw new Error("ics-mushrif: the approved active branch must remain public");
+const activeBranches = ["ics-mushrif", "ics-al-danah", "ics-al-falah"];
+for (const id of activeBranches) {
+  const block = publicConfig.split(`id: "${id}"`)[1]?.split("  },")[0] ?? "";
+  for (const flag of ["isPublic", "bookingEnabled", "localSeoEnabled"]) {
+    requireText(block, `${flag}: true`, id);
+  }
 }
 
-for (const publicSurface of [
-  await text("src/components/revenue-sections.tsx"),
-  await text("src/components/chatbot-preview.tsx"),
-  await text("src/platform/public-seo.ts"),
-  await text("src/platform/booking-automation.ts"),
-]) {
-  forbidText(publicSurface, "ICS Al Danah", "public Al Danah removal");
-  forbidText(publicSurface, "ics-al-danah", "public Al Danah removal");
+for (const source of [revenueSections, seo, await text("src/components/chatbot-preview.tsx"), await text("src/platform/booking-automation.ts")]) {
+  for (const forbidden of ["ICS Al Najda", "najda-street", "ICS Khalifa", "ics-khalifa"]) {
+    forbidText(source, forbidden, "inactive branches");
+  }
 }
 
 const i18n = await text("src/lib/i18n.tsx");
@@ -359,7 +360,7 @@ for (const needle of [
 ]) {
   requireText(sitemap, needle, "public sitemap");
 }
-for (const needle of ["/os", "/staff", "/admin", "/api/", "/locations/najda-street", "/locations/ics-al-falah", "/locations/ics-khalifa"]) {
+for (const needle of ["/os", "/staff", "/admin", "/api/", "/locations/najda-street", "/locations/ics-khalifa"]) {
   forbidText(sitemap, needle, "public sitemap");
 }
 const sitemapRoute = await text("src/routes/sitemap[.]xml.ts");
@@ -369,7 +370,7 @@ for (const needle of ["https://www.relaxfixuae.com/kids-swimming-al-mushrif</loc
   requireText(sitemapRoute, needle, "server program sitemap");
 }
 requireText(sitemapRoute, "https://www.relaxfixuae.com/locations/ics-mushrif</loc>", "server sitemap");
-for (const needle of ["/locations/najda-street", "/locations/ics-al-falah", "/locations/ics-khalifa"]) {
+for (const needle of ["/locations/najda-street", "/locations/ics-khalifa"]) {
   forbidText(sitemapRoute, needle, "server sitemap");
 }
 
@@ -393,7 +394,7 @@ for (const needle of [
 ]) {
   requireText(vercel, needle, "security and private-route headers");
 }
-for (const source of ["/najda-street", "/locations/najda-street", "/locations/ics-al-falah", "/locations/ics-khalifa"]) {
+for (const source of ["/najda-street", "/locations/najda-street", "/locations/ics-khalifa"]) {
   const redirectBlock = vercel.slice(vercel.indexOf(`"source": "${source}"`));
   checks += 1;
   if (!redirectBlock.slice(0, 160).includes('"destination": "/locations/ics-mushrif"') || !redirectBlock.slice(0, 160).includes('"permanent": true')) {
@@ -414,8 +415,17 @@ const publicHome = await text("src/components/public-home.tsx");
 requireText(publicHome, "freeAssessmentHref", "free assessment WhatsApp CTA");
 requireText(publicHome, "buildWhatsAppMessage(booking, lang)", "localized post-booking WhatsApp message");
 
-const locationRoute = await text("src/routes/locations.$locationId.tsx");
-requireText(locationRoute, "otherLocations.length > 0", "single-branch location page avoids an empty other-locations section");
+for (const prefix of ["", "en/"]) {
+  const route = await text(`src/routes/${prefix}locations.$locationId.tsx`);
+  requireText(route, `createFileRoute("/${prefix}locations/$locationId")`, "localized branch");
+  for (const id of activeBranches) {
+    const path = `/${prefix}locations/${id}`;
+    requireText(sitemap, `${path}</loc>`, "active branch");
+    forbidText(vercel, `"source": "${path}"`, "active branch must not redirect");
+  }
+}
+const locationRoute = await text("src/components/local-location-page.tsx");
+requireText(locationRoute, "otherLocations.length > 0", "location page avoids an empty other-locations section");
 
 const publicHomeUx = await text("src/components/public-home.tsx");
 for (const needle of [

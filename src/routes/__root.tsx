@@ -52,6 +52,8 @@ function localizedPublicHome(language: Lang): "/" | "/en" {
 }
 
 function localizedLanguageSwitchTarget(pathname: string): string | null {
+  if (pathname.startsWith("/locations/")) return `/en${pathname}`;
+  if (pathname.startsWith("/en/locations/")) return pathname.slice(3);
   if (pathname === "/") return "/en";
   if (pathname === "/en") return "/";
   if (pathname === "/privacy") return "/en/privacy";
@@ -164,13 +166,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         name: "description",
         content:
-          "Relax Fix Swimming Academy provides swimming and water-confidence coaching in Abu Dhabi with Coach Ayman at a warm indoor pool with lane ropes in Al Mushrif.",
+          "Relax Fix Swimming Academy provides swimming and water-confidence coaching in Abu Dhabi with Coach Ayman at a warm indoor pool with lane ropes in Al Mushrif, Al Danah and Al Falah.",
       },
       { property: "og:title", content: "Relax Fix Swimming Academy — Abu Dhabi" },
       {
         property: "og:description",
         content:
-          "Swimming and water-confidence coaching in Abu Dhabi with Coach Ayman at ICS Al Mushrif.",
+          "Swimming and water-confidence coaching in Abu Dhabi with Coach Ayman in Al Mushrif, Al Danah and Al Falah.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

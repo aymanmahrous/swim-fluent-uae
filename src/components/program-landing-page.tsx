@@ -565,7 +565,7 @@ export function ProgramLandingPage({
               {text.mapCta}
             </a>
             <Link
-              to="/locations/$locationId"
+              to={isArabic ? "/locations/$locationId" : "/en/locations/$locationId"}
               params={{ locationId: location.id }}
               className="inline-flex items-center justify-center rounded-xl border border-border px-4 py-3 text-sm font-black hover:bg-muted"
             >

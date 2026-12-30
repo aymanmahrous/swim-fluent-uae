@@ -23,26 +23,26 @@ const COACH_IMAGE_URL = `${SITE_URL}/coach-ayman.webp`;
 
 const pageCopy = {
   ar: {
-    title: "أكاديمية ريلاكس فيكس للسباحة | تدريب سباحة في المشرف، أبوظبي",
+    title: "أكاديمية ريلاكس فيكس للسباحة | تعليم السباحة في أبوظبي",
     description:
-      "تدريب سباحة وثقة مائية في أكاديمية ريلاكس فيكس للسباحة مع كوتش أيمن داخل مسبح داخلي دافئ مع حبال مسارات في ICS المشرف — فرع المشرف، أبوظبي، ضمن مجموعات صغيرة لا تتجاوز 4 متدربين.",
+      "تدريب سباحة وثقة مائية في أكاديمية ريلاكس فيكس للسباحة مع كوتش أيمن داخل مسبح داخلي دافئ مع حبال مسارات في المشرف والدانة والفلاح بأبوظبي، ضمن مجموعات صغيرة لا تتجاوز 4 متدربين.",
     imageAlt: "أكاديمية ريلاكس فيكس للسباحة في أبوظبي مع كوتش أيمن",
     url: `${SITE_URL}/`,
     locale: "ar_AE",
     alternateLocale: "en_AE",
     language: "ar-AE",
-    serviceName: "تعليم السباحة والثقة المائية للأطفال في أبوظبي",
+    serviceName: "تعليم السباحة والثقة المائية للأطفال والكبار في أبوظبي",
   },
   en: {
-    title: "Relax Fix Swimming Academy | Swimming Lessons in Al Mushrif, Abu Dhabi",
+    title: "Relax Fix Swimming Academy | Swimming Lessons in Abu Dhabi",
     description:
-      "Swimming and water-confidence coaching at Relax Fix Swimming Academy with Coach Ayman, inside a warm indoor pool with lane ropes at ICS Al Mushrif — Al Mushrif Branch, Abu Dhabi, in small groups of up to 4 learners.",
+      "Swimming and water-confidence coaching at Relax Fix Swimming Academy with Coach Ayman, inside a warm indoor pool with lane ropes in Al Mushrif, Al Danah and Al Falah in Abu Dhabi, in small groups of up to 4 learners.",
     imageAlt: "Relax Fix Swimming Academy in Abu Dhabi with Coach Ayman",
     url: `${SITE_URL}/en`,
     locale: "en_AE",
     alternateLocale: "ar_AE",
     language: "en-AE",
-    serviceName: "Kids Swimming Lessons and Water Confidence Coaching in Abu Dhabi",
+    serviceName: "Swimming Lessons and Water Confidence for Kids and Adults in Abu Dhabi",
   },
 } as const;
 
@@ -69,13 +69,29 @@ const openingHoursSpecification = [
   },
 ] as const;
 
-function locationEntity(location: (typeof TRAINING_LOCATIONS)[number]) {
-  const url = `${SITE_URL}/locations/${location.id}`;
+export function locationEntity(
+  location: Pick<(typeof TRAINING_LOCATIONS)[number], "id" | "displayName" | "branchAr" | "shortUrl">,
+  lang: PublicLanguage,
+) {
+  const canonical = `${SITE_URL}/locations/${location.id}`;
+  const url = lang === "ar" ? canonical : `${SITE_URL}/en/locations/${location.id}`;
   return {
-    "@type": "Place",
-    "@id": `${url}#location`,
-    name: location.displayName,
-    alternateName: location.googleMapsObservedName,
+    "@type": ["SportsActivityLocation", "LocalBusiness"],
+    "@id": `${canonical}#location`,
+    name: `${PUBLIC_BRAND[lang]} — ${lang === "ar" ? location.branchAr : location.displayName}`,
+    alternateName: lang === "ar" ? location.displayName : location.branchAr,
+    description: lang === "ar"
+      ? "تعليم السباحة للأطفال والكبار في مسبح داخلي دافئ شبه أولمبي بأبوظبي."
+      : "Swimming lessons for children and adults in a warm indoor semi-Olympic pool in Abu Dhabi.",
+    parentOrganization: { "@id": ORGANIZATION_ID },
+    telephone: MANAGEMENT_WHATSAPP_E164,
+    email: OPERATIONAL_EMAIL,
+    contactPoint: {
+      "@type": "ContactPoint",
+      contactType: "reservations",
+      telephone: BOOKING_WHATSAPP_E164,
+    },
+    openingHoursSpecification,
     url,
     hasMap: location.shortUrl,
     address: {
@@ -119,13 +135,13 @@ function faqStructuredData(lang: PublicLanguage) {
 function structuredData(lang: PublicLanguage) {
   const copy = pageCopy[lang];
   const publicLocations = TRAINING_LOCATIONS.filter((location) => location.localSeoEnabled);
-  const locationNodes = publicLocations.map(locationEntity);
+  const locationNodes = publicLocations.map((location) => locationEntity(location, lang));
 
   return {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": ["Organization", "LocalBusiness", "SportsActivityLocation"],
+        "@type": "Organization",
         "@id": ORGANIZATION_ID,
         name: PUBLIC_BRAND[lang],
         url: SITE_URL,
@@ -168,7 +184,7 @@ function structuredData(lang: PublicLanguage) {
         "@type": "Service",
         "@id": SERVICE_ID,
         name: copy.serviceName,
-        serviceType: "Kids swimming lessons and water confidence coaching",
+        serviceType: "Swimming lessons and water confidence coaching for kids and adults",
         provider: { "@id": ORGANIZATION_ID },
         areaServed: publicLocations.map((location) => ({
           "@id": `${SITE_URL}/locations/${location.id}#location`,

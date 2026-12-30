@@ -12,7 +12,7 @@ const PAGE_URL = `${SITE_URL}/coach-ayman`;
 const COACH_IMAGE_URL = `${SITE_URL}/coach-ayman.webp`;
 const TITLE = "Coach Ayman | Swimming Coach in Abu Dhabi | Relax Fix Swimming Academy";
 const DESCRIPTION =
-  "Meet Coach Ayman, swimming coach in Abu Dhabi at Relax Fix Swimming Academy. Private and small-group lessons at the approved ICS Al Mushrif training location.";
+  "Meet Coach Ayman, swimming coach in Abu Dhabi at Relax Fix Swimming Academy. Private and small-group lessons in Al Mushrif, Al Danah and Al Falah.";
 
 const copy = {
   ar: {
@@ -276,7 +276,7 @@ function CoachAymanPage() {
           {TRAINING_LOCATIONS.map((location) => (
             <Link
               key={location.id}
-              to="/locations/$locationId"
+              to={isArabic ? "/locations/$locationId" : "/en/locations/$locationId"}
               params={{ locationId: location.id }}
               className="rounded-2xl border border-border bg-card p-5 transition hover:border-primary hover:bg-primary/5"
             >

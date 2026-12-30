@@ -6,7 +6,7 @@ import {
   MANAGEMENT_WHATSAPP_INTERNATIONAL_DISPLAY,
   OPERATIONAL_EMAIL,
   PUBLIC_BRAND,
-  PUBLIC_LOCATION,
+  PUBLIC_BRANCHES,
   PUBLIC_POOL,
   operationalWhatsAppUrl,
 } from "../platform/public-business-config";
@@ -20,7 +20,7 @@ const copy = {
     breadcrumbCurrent: "تواصل معنا",
     title: "التواصل والحجز",
     body: "يمكنك إرسال طلب التقييم من صفحة الحجز أو التواصل عبر واتساب. إرسال الطلب لا يعني أن الموعد أصبح مؤكدًا.",
-    location: `${PUBLIC_LOCATION.ar} · ${PUBLIC_POOL.ar}`,
+    location: `${PUBLIC_BRANCHES.ar} · ${PUBLIC_POOL.ar}`,
     nonMedical:
       "المعلومات العامة لا تمثل تشخيصًا أو علاجًا طبيًا، والحالات الطارئة يجب توجيهها إلى خدمات الطوارئ المختصة.",
     whatsapp: "واتساب الحجز",
@@ -35,7 +35,7 @@ const copy = {
     breadcrumbCurrent: "Contact",
     title: "Contact and booking",
     body: "Submit an assessment request from the booking form or contact us on WhatsApp. Submitting a request does not confirm an appointment.",
-    location: `${PUBLIC_LOCATION.en} · ${PUBLIC_POOL.en}`,
+    location: `${PUBLIC_BRANCHES.en} · ${PUBLIC_POOL.en}`,
     nonMedical:
       "General information is not medical diagnosis or treatment; emergencies should go to qualified emergency services.",
     whatsapp: "Booking WhatsApp",

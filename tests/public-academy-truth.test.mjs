@@ -29,14 +29,18 @@ const booking = {
   status: "pending",
 };
 
-test("only ICS Al Mushrif is public and bookable", () => {
+test("only the three approved branches have booking, local SEO and their own Maps links", () => {
   assert.deepEqual(
-    TRAINING_LOCATIONS.map((location) => location.id),
-    ["ics-mushrif"],
+    TRAINING_LOCATIONS.map(({ id, displayName, branchAr, shortUrl }) => [id, displayName, branchAr, shortUrl]),
+    [
+      ["ics-mushrif", "ICS Al Mushrif", "فرع المشرف", "https://maps.app.goo.gl/Rgu2vKH7JDigAQQx6?g_st=ac"],
+      ["ics-al-danah", "ICS Al Danah", "فرع الدانة", "https://maps.app.goo.gl/2ezLYdDSGLqeVkoNA"],
+      ["ics-al-falah", "Al Falah", "فرع الفلاح", "https://maps.app.goo.gl/b5LULVrArcD8BwhF9?g_st=ac"],
+    ],
   );
-  assert.equal(TRAINING_LOCATIONS[0].displayName, "ICS Al Mushrif");
-  assert.equal(TRAINING_LOCATIONS[0].bookingEnabled, true);
-  assert.equal(TRAINING_LOCATIONS[0].localSeoEnabled, true);
+  for (const branch of TRAINING_LOCATIONS) {
+    assert.ok(branch.bookingEnabled && branch.localSeoEnabled);
+  }
 });
 
 test("booking and management WhatsApp numbers remain separated", () => {

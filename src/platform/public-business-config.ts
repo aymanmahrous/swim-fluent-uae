@@ -76,11 +76,12 @@ export type TrainingLocationStatus =
 export type TrainingLocation = {
   id: string;
   displayName: string;
+  branchAr?: string;
   googleMapsObservedName: string;
   shortUrl: string;
   resolvedUrl: string;
   placeId: string | null;
-  verificationStatus: "verified-browser-redirect" | "owner-approved-hidden-duplicate";
+  verificationStatus: "verified-browser-redirect" | "owner-approved";
   lastVerifiedAt: string;
   isPublic: boolean;
   bookingEnabled: boolean;
@@ -108,21 +109,6 @@ export const TRAINING_LOCATION_REGISTRY: readonly TrainingLocation[] = [
     status: "temporarily-unavailable",
   },
   {
-    id: "ics-al-falah",
-    displayName: "ICS Al Falah",
-    googleMapsObservedName: "International Community Schools - ICS Al Falah City",
-    shortUrl: "https://maps.app.goo.gl/b5LULVrArcD8BwhF9?g_st=ac",
-    resolvedUrl:
-      "https://www.google.com/maps/place/International+Community+Schools+-+ICS+Al+Falah+City+-+Suhail+Bilqaz+Al+Muhairi+St+-+Al+Falah+-+1E+-+Abu+Dhabi",
-    placeId: null,
-    verificationStatus: "verified-browser-redirect",
-    lastVerifiedAt: "2026-07-20T08:27:00+04:00",
-    isPublic: false,
-    bookingEnabled: false,
-    localSeoEnabled: false,
-    status: "temporarily-unavailable",
-  },
-  {
     id: "ics-khalifa",
     displayName: "ICS Khalifa",
     googleMapsObservedName: "International Community Schools - ICS Khalifa City",
@@ -140,6 +126,7 @@ export const TRAINING_LOCATION_REGISTRY: readonly TrainingLocation[] = [
   {
     id: "ics-mushrif",
     displayName: "ICS Al Mushrif",
+    branchAr: "فرع المشرف",
     googleMapsObservedName: "International Community Schools - ICS Mushrif",
     shortUrl: "https://maps.app.goo.gl/Rgu2vKH7JDigAQQx6?g_st=ac",
     resolvedUrl:
@@ -155,23 +142,46 @@ export const TRAINING_LOCATION_REGISTRY: readonly TrainingLocation[] = [
   {
     id: "ics-al-danah",
     displayName: "ICS Al Danah",
+    branchAr: "فرع الدانة",
     googleMapsObservedName: GOOGLE_MAPS_NAME,
     shortUrl: "https://maps.app.goo.gl/2ezLYdDSGLqeVkoNA",
     resolvedUrl:
       "https://www.google.com/maps/place/F9PG%2BR56+ICS+Al+Danah+-+International+Community+School+-+Al+Najda+st+-+Al+Danah+-+E11+-+Abu+Dhabi",
     placeId: null,
-    verificationStatus: "owner-approved-hidden-duplicate",
+    verificationStatus: "owner-approved",
     lastVerifiedAt: "2026-07-20T08:27:00+04:00",
-    isPublic: false,
-    bookingEnabled: false,
-    localSeoEnabled: false,
-    status: "temporarily-unavailable",
+    isPublic: true,
+    bookingEnabled: true,
+    localSeoEnabled: true,
+    status: "available",
+  },
+  {
+    id: "ics-al-falah",
+    displayName: "Al Falah",
+    branchAr: "فرع الفلاح",
+    googleMapsObservedName: "International Community Schools - ICS Al Falah City",
+    shortUrl: "https://maps.app.goo.gl/b5LULVrArcD8BwhF9?g_st=ac",
+    resolvedUrl:
+      "https://www.google.com/maps/place/International+Community+Schools+-+ICS+Al+Falah+City+-+Suhail+Bilqaz+Al+Muhairi+St+-+Al+Falah+-+1E+-+Abu+Dhabi",
+    placeId: null,
+    verificationStatus: "verified-browser-redirect",
+    lastVerifiedAt: "2026-07-20T08:27:00+04:00",
+    isPublic: true,
+    bookingEnabled: true,
+    localSeoEnabled: true,
+    status: "available",
   },
 ] as const;
 
 export const TRAINING_LOCATIONS = TRAINING_LOCATION_REGISTRY.filter(
-  (location) => location.isPublic,
+  (location): location is TrainingLocation & { branchAr: string } =>
+    location.isPublic && Boolean(location.branchAr),
 );
+
+export const PUBLIC_BRANCHES = {
+  ar: "المشرف والدانة والفلاح بأبوظبي",
+  en: "Al Mushrif, Al Danah and Al Falah, Abu Dhabi",
+} as const;
 
 export function generalHoursForWeekday(weekday: number) {
   return GENERAL_AVAILABILITY.weekend.days.includes(weekday as 0 | 6)

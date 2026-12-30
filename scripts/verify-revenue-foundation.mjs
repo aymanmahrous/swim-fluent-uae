@@ -65,27 +65,18 @@ const registry = Function(
   `return [${registryMatch[1]}]`,
 )("ICS Al Najda", "ICS Al Danah - International Community School");
 const publicLocations = registry.filter((location) => location.isPublic);
-assert.equal(publicLocations.length, 1, "Exactly one location must be public");
-assert.deepEqual(publicLocations.map((location) => location.displayName), ["ICS Al Mushrif"]);
+assert.equal(publicLocations.length, 3, "Exactly three locations must be public");
+assert.deepEqual(publicLocations.map((location) => location.displayName), ["ICS Al Mushrif", "ICS Al Danah", "Al Falah"]);
 assert.equal(new Set(publicLocations.map((location) => location.shortUrl)).size, publicLocations.length, "A public Maps short URL cannot be reused by another public location");
 assert.equal(new Set(publicLocations.map((location) => location.resolvedUrl)).size, publicLocations.length, "A resolved Maps destination cannot be reused by another public location");
-assert.ok(publicLocations.every((location) => !location.displayName.includes("Al Danah")), "Al Danah must not be a public display location");
-
-for (const closedId of ["najda-street", "ics-al-falah", "ics-khalifa"]) {
+assert.ok(publicLocations.every(location => location.bookingEnabled && location.localSeoEnabled));
+for (const closedId of ["najda-street", "ics-khalifa"]) {
   const closed = registry.find((location) => location.id === closedId);
   assert.ok(closed, `Missing closed branch record: ${closedId}`);
   assert.equal(closed.isPublic, false, `${closedId} must not be public`);
   assert.equal(closed.bookingEnabled, false, `${closedId} must not accept bookings`);
   assert.equal(closed.localSeoEnabled, false, `${closedId} must not publish local SEO pages`);
 }
-const mushrif = registry.find((location) => location.id === "ics-mushrif");
-assert.equal(mushrif?.isPublic, true);
-assert.equal(mushrif?.bookingEnabled, true);
-assert.equal(mushrif?.localSeoEnabled, true);
-const hiddenDanah = registry.find((location) => location.id === "ics-al-danah");
-assert.equal(hiddenDanah?.isPublic, false);
-assert.equal(hiddenDanah?.bookingEnabled, false);
-assert.equal(hiddenDanah?.localSeoEnabled, false);
 const najda = registry.find((location) => location.id === "najda-street");
 assert.equal(najda?.displayName, "ICS Al Najda");
 assert.equal(najda?.googleMapsObservedName, "ICS Al Danah - International Community School");
@@ -236,4 +227,4 @@ for (const value of [
   assert.ok(envExample.includes(value), `Missing account/resource separation: ${value}`);
 }
 
-console.log("Revenue, approved-truth, single-branch, free-assessment, localized WhatsApp and automation foundation verification passed.");
+console.log("Revenue, approved-truth, three-branch, free-assessment, localized WhatsApp and automation foundation verification passed.");

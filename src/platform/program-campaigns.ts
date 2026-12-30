@@ -803,7 +803,7 @@ const parentSwimGuide: ProgramCampaign = {
       imageAlt: "دليل الأهل لسباحة الأطفال في مسبح داخلي دافئ في المشرف، أبوظبي",
       serviceName: "دليل الأهل وأسئلة ما قبل التقييم — سباحة الأطفال في المشرف",
       serviceDescription:
-        "دليل للأهل يجمع المكان والمواعيد العامة وخطوات التقييم الأولي والأسئلة الشائعة قبل حجز سباحة الأطفال في ICS Al Mushrif.",
+        "دليل للأهل يجمع المكان والمواعيد العامة وخطوات التقييم الأولي والأسئلة الشائعة قبل حجز سباحة الأطفال في المشرف والدانة والفلاح.",
     },
     en: {
       title: `Parent Guide & Pre-Assessment FAQ in Abu Dhabi | Kids Swimming — ${PUBLIC_BRAND.en}`,
@@ -813,23 +813,23 @@ const parentSwimGuide: ProgramCampaign = {
       imageAlt: "Parent guide for kids swimming in a warm indoor pool in Al Mushrif, Abu Dhabi",
       serviceName: "Parent Guide & Pre-Assessment FAQ — Kids Swimming in Al Mushrif",
       serviceDescription:
-        "A parent guide covering the location, general hours, initial assessment steps and common questions before booking kids swimming at ICS Al Mushrif.",
+        "A parent guide covering the location, general hours, initial assessment steps and common questions before booking kids swimming in Al Mushrif, Al Danah and Al Falah.",
     },
   },
   hero: {
     ar: {
-      eyebrow: "المشرف · أبوظبي · دليل الأهل",
+      eyebrow: "أبوظبي · دليل الأهل",
       title: "دليل الأهل وأسئلة ما قبل التقييم — سباحة الأطفال في أبوظبي",
-      body: "دليل واضح للأهل قبل حجز تقييم سباحة الأطفال داخل مسبح نصف أولمبي مغطى ومدفأ مع حبال مسارات في ICS Al Mushrif بأبوظبي. راجع الأسئلة الشائعة، ثم ابدأ تقييمًا سريعًا من 3 أسئلة للوصول إلى الخطوة الأنسب.",
-      pills: ["أسئلة شائعة قبل التقييم", "المشرف فقط — أبوظبي", "تقييم أولي مجاني عبر واتساب"],
+      body: "دليل واضح للأهل قبل حجز تقييم سباحة الأطفال داخل مسبح نصف أولمبي مغطى ومدفأ مع حبال مسارات في فروعنا الثلاثة بأبوظبي. راجع الأسئلة الشائعة، ثم ابدأ تقييمًا سريعًا من 3 أسئلة للوصول إلى الخطوة الأنسب.",
+      pills: ["أسئلة شائعة قبل التقييم", "ثلاثة فروع في أبوظبي", "تقييم أولي مجاني عبر واتساب"],
     },
     en: {
-      eyebrow: "Al Mushrif · Abu Dhabi · Parent guide",
+      eyebrow: "Abu Dhabi · Parent guide",
       title: "Parent Guide & Pre-Assessment FAQ — Kids Swimming in Abu Dhabi",
-      body: "A clear parent guide before booking a kids swimming assessment in a warm, covered, heated semi-Olympic pool with lane ropes at ICS Al Mushrif in Abu Dhabi. Review the common questions, then start a 3-question assessment to find the suitable next step.",
+      body: "A clear parent guide before booking a kids swimming assessment in a warm, covered, heated semi-Olympic pool with lane ropes at our three branches in Abu Dhabi. Review the common questions, then start a 3-question assessment to find the suitable next step.",
       pills: [
         "Pre-assessment questions",
-        "Al Mushrif only — Abu Dhabi",
+        "Three Abu Dhabi branches",
         "Free initial assessment via WhatsApp",
       ],
     },
@@ -838,7 +838,7 @@ const parentSwimGuide: ProgramCampaign = {
     ar: [
       {
         title: "ماذا يراجع الأهل أولًا",
-        body: "المكان هو ICS Al Mushrif في أبوظبي، والمواعيد المعروضة عامة وتُراجع قبل تأكيد أي موعد.",
+        body: "الفروع في المشرف والدانة والفلاح بأبوظبي، والمواعيد المعروضة عامة وتُراجع قبل تأكيد أي موعد.",
       },
       {
         title: "توقعات واضحة قبل الحجز",
@@ -852,7 +852,7 @@ const parentSwimGuide: ProgramCampaign = {
     en: [
       {
         title: "What parents should review first",
-        body: "The location is ICS Al Mushrif in Abu Dhabi, and the hours shown are general and reviewed before any appointment is confirmed.",
+        body: "Our branches are ICS Al Mushrif, ICS Al Danah and Al Falah in Abu Dhabi, and the hours shown are general and reviewed before any appointment is confirmed.",
       },
       {
         title: "Clear expectations before booking",
@@ -871,8 +871,8 @@ const parentSwimGuide: ProgramCampaign = {
         en: "Where are the kids swimming sessions held?",
       },
       answer: {
-        ar: "داخل ICS Al Mushrif في أبوظبي فقط، في مسبح نصف أولمبي مغطى ومدفأ مع حبال مسارات. لا تُعرض مواقع أخرى على هذه الصفحة.",
-        en: "At ICS Al Mushrif in Abu Dhabi only, in a warm, covered, heated semi-Olympic pool with lane ropes. No other locations are offered on this page.",
+        ar: "في فروع المشرف والدانة والفلاح في أبوظبي، داخل مسابح دافئة شبه أولمبية.",
+        en: "In warm indoor semi-Olympic pools in Al Mushrif, Al Danah and Al Falah, Abu Dhabi.",
       },
     },
     {
